@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" font-family="var(--font-archivo, Archivo), Arial, sans-serif">
+  <defs>
+    <marker id="network-rules-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink, #0b2630)"/></marker>
+    <marker id="network-rules-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--color-fd-primary, #b52c0d)"/></marker>
+  </defs>
+  <path d="M260 16h524v398h-524z" fill="var(--color-fd-accent, #d2e7ec)"/>
+  <path d="M260 408h524v6h-524z" fill="var(--yellow, #f4b72f)"/>
+  <text x="274" y="40" font-size="15" font-weight="700" fill="var(--ink, #0b2630)">Host cluster</text>
+  <path d="M274 56h196v276h-196z" fill="var(--color-fd-card, #ebf3f5)"/>
+  <text x="288" y="80" font-size="15" font-weight="700" fill="var(--ink, #0b2630)">Your project</text>
+  <path d="M570 56h200v126h-200z" fill="var(--color-fd-card, #ebf3f5)"/>
+  <path d="M570 206h200v126h-200z" fill="var(--color-fd-card, #ebf3f5)"/>
+  <path d="M16 96h130v54h-130z" fill="var(--ink, #0b2630)"/>
+  <text x="81" y="128.2" text-anchor="middle" font-size="15" font-weight="700" fill="var(--sky, #bfe2ea)">Internet</text>
+  <path d="M17 265h128v52h-128z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="81" y="287.2" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper-ink, #0b2630)">Private</text>
+  <text x="81" y="305.2" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper-ink, #0b2630)">addresses</text>
+  <path d="M304 96h140v60h-140z" fill="var(--teal, #127f86)"/>
+  <path d="M308 101v50M313 101v50M435 101v50M440 101v50" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="374" y="131.2" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">App</text>
+  <path d="M304 250h140v60h-140z" fill="var(--teal, #127f86)"/>
+  <path d="M308 255v50M313 255v50M435 255v50M440 255v50" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="374" y="285.2" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Database</text>
+  <path d="M600 104h140v54h-140z" fill="var(--teal, #127f86)"/>
+  <path d="M604 109v44M609 109v44M731 109v44M736 109v44" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="670" y="136.2" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Database</text>
+  <path d="M600 254h140v54h-140z" fill="var(--teal, #127f86)"/>
+  <path d="M604 259v44M609 259v44M731 259v44M736 259v44" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="670" y="286.2" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Anything</text>
+  <text x="584" y="80" font-size="15" font-weight="700" fill="var(--ink, #0b2630)">Same workspace</text>
+  <text x="584" y="230" font-size="15" font-weight="700" fill="var(--ink, #0b2630)">Other workspace</text>
+  <path d="M146 108L304 108" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#network-rules-ink)"/>
+  <text x="203" y="99" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">through Traefik</text>
+  <path d="M304 138L146 138" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#network-rules-ink)"/>
+  <text x="203" y="160" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">ports 80, 443,</text>
+  <text x="203" y="177.5" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">5432, 6379</text>
+  <path d="M374 156L374 250" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#network-rules-ink)" marker-start="url(#network-rules-ink)"/>
+  <path d="M444 126L600 126" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#network-rules-ink)"/>
+  <text x="520" y="80" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">if shared with</text>
+  <text x="520" y="97.5" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">workspace</text>
+  <path d="M444 146L520 146L520 281L600 281" fill="none" stroke="var(--color-fd-primary, #b52c0d)" stroke-width="2" marker-end="url(#network-rules-red)"/>
+  <text x="520" y="304" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">blocked</text>
+  <path d="M330 156L330 210L208 210L208 291L146 291" fill="none" stroke="var(--color-fd-primary, #b52c0d)" stroke-width="2" marker-end="url(#network-rules-red)"/>
+  <text x="204" y="314" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">blocked</text>
+  <path d="M274 350h496v42h-496z" fill="var(--ink, #0b2630)"/>
+  <text x="522" y="376.2" text-anchor="middle" font-size="15" font-weight="700" fill="var(--sky, #bfe2ea)">One Linux kernel on each node, shared by all its containers</text>
+</svg>

@@ -1,0 +1,273 @@
+@theme {
+  --font-sans: var(--font-archivo), Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), Menlo, monospace;
+
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+
+  --color-fd-background: #fcfdfd;
+  --color-fd-foreground: #0b2630;
+  --color-fd-muted: #e6f0f2;
+  --color-fd-muted-foreground: #3d5a64;
+  --color-fd-popover: #fcfdfd;
+  --color-fd-popover-foreground: #0b2630;
+  --color-fd-card: #ebf3f5;
+  --color-fd-card-foreground: #0b2630;
+  --color-fd-border: #0b263029;
+  --color-fd-primary: #b52c0d;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #dceaee;
+  --color-fd-secondary-foreground: #0b2630;
+  --color-fd-accent: #d2e7ec;
+  --color-fd-accent-foreground: #0b2630;
+  --color-fd-ring: #5b45c9;
+}
+
+.dark {
+  --color-fd-background: #07131d;
+  --color-fd-foreground: #dfeaea;
+  --color-fd-muted: #10283a;
+  --color-fd-muted-foreground: #a6bcc3;
+  --color-fd-popover: #0d2130;
+  --color-fd-popover-foreground: #dfeaea;
+  --color-fd-card: #0d2130;
+  --color-fd-card-foreground: #dfeaea;
+  --color-fd-border: #9fc3cf33;
+  --color-fd-primary: #ff8f6b;
+  --color-fd-primary-foreground: #0b1a24;
+  --color-fd-secondary: #143042;
+  --color-fd-secondary-foreground: #dfeaea;
+  --color-fd-accent: #19384b;
+  --color-fd-accent-foreground: #eaf4f3;
+  --color-fd-ring: #f4b72f;
+}
+
+@theme static {
+  --color-fd-info: #5b45c9;
+  --color-fd-warning: #f4b72f;
+}
+
+#nd-docs-layout {
+  --code-ground: #0b2630;
+
+  & :is(a, button, summary, [tabindex="0"]):focus-visible {
+    outline: 3px solid var(--color-fd-ring);
+    outline-offset: 2px;
+  }
+}
+
+.dark #nd-docs-layout {
+  --code-ground: #030f16;
+}
+
+/* Sidebar: the sky of the home page, with its hills on the horizon. */
+
+#nd-sidebar {
+  --color-fd-muted-foreground: #24434d;
+  --color-fd-border: #0b263033;
+  isolation: isolate;
+  border: 0;
+  background: var(--sky);
+
+  & p:not(a p) {
+    font-weight: 700;
+  }
+
+  & [data-theme-toggle] {
+    border: 0;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    height: 130px;
+    background: var(--hills);
+    clip-path: polygon(0 62%, 18% 40%, 38% 50%, 62% 14%, 82% 34%, 100% 22%, 100% 100%, 0 100%);
+  }
+}
+
+.dark #nd-sidebar {
+  --color-fd-muted-foreground: #b5c9cf;
+  --color-fd-border: #9fc3cf33;
+}
+
+#nd-sidebar-mobile {
+  border: 0;
+  background: var(--sky);
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active="true"] {
+  background: var(--ink);
+  color: var(--sky);
+
+  &::before {
+    content: none;
+  }
+}
+
+#nd-subnav {
+  border: 0;
+  background: var(--sky);
+}
+
+[data-toc-popover] header {
+  background: var(--color-fd-background);
+}
+
+/* Long text */
+
+#nd-page .prose {
+  font-size: 1.0313rem;
+  line-height: 1.7;
+  max-width: none;
+
+  & :is(h2, h3, h4) {
+    font-stretch: 108%;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  & h2 {
+    margin-top: 2.5em;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  & > :first-child {
+    margin-top: 0;
+  }
+
+  & h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  & :is(p, ul, ol) {
+    max-width: 46em;
+  }
+
+  & ul:not([class]) {
+    list-style: square;
+  }
+
+  & li::marker {
+    color: var(--color-fd-primary);
+    font-weight: 700;
+  }
+
+  & :is(p, li, td) a:not([data-card]) {
+    text-decoration-color: var(--color-fd-primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  & :not(pre) > code {
+    border: 0;
+    border-radius: 0;
+    padding: 0.15em 0.4em;
+    background: var(--color-fd-secondary);
+    font-size: 0.875em;
+  }
+}
+
+/* A table is a cargo manifest: ruled lines, no box. */
+
+#nd-page .prose table {
+  border: 0;
+  background: none;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+
+  & :is(th, td) {
+    border: 0;
+    border-bottom: 1px solid var(--color-fd-border);
+    padding: 0.7rem 1rem 0.7rem 0;
+    background: none;
+    vertical-align: top;
+  }
+
+  & th {
+    border-bottom: 3px solid var(--color-fd-foreground);
+    font-weight: 700;
+  }
+
+  & td:first-child {
+    font-weight: 600;
+  }
+}
+
+/* Code sits on the dark hull in both themes, so it uses the dark syntax colours. */
+
+#nd-page figure.shiki {
+  --color-fd-muted-foreground: #b5c9cf;
+  --color-fd-accent: #ffffff26;
+  --color-fd-accent-foreground: #ffffff;
+  --color-fd-ring: #f4b72f;
+  border: 0;
+  background: var(--code-ground);
+  color: #eaf4f3;
+
+  & code span {
+    color: var(--shiki-dark);
+  }
+}
+
+/* Callouts carry the hazard tape from the home page. */
+
+#nd-page [style*="--callout-color"] {
+  border: 0;
+  padding: 1rem 1.25rem 1rem 0;
+  font-size: 0.9688rem;
+  line-height: 1.6;
+  gap: 1rem;
+
+  & > [role="none"] {
+    flex: none;
+    width: 14px;
+    margin-block: -1rem;
+    background: var(--callout-color);
+  }
+
+  & > svg {
+    display: none;
+  }
+
+  & > div:last-child > div {
+    color: inherit;
+  }
+}
+
+#nd-page [style*="--color-fd-warning"] > [role="none"] {
+  background: repeating-linear-gradient(135deg, #f4b72f 0 10px, #0b2630 10px 20px);
+}
+
+/* Previous and next page */
+
+#nd-page > .\@container > a {
+  border: 0;
+  background: var(--color-fd-card);
+
+  &:hover {
+    background: var(--color-fd-accent);
+  }
+}
+
+/* The table of contents starts under the masthead, then sticks to the top. */
+
+@media (width >= 80rem) {
+  #nd-docs-layout {
+    --masthead: 276px;
+  }
+
+  #nd-toc {
+    margin-top: var(--masthead);
+    padding-top: 28px;
+  }
+}

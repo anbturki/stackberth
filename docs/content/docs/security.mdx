@@ -35,6 +35,12 @@ New projects deny traffic by default.
 | Out | Public internet on ports 80, 443, 5432 and 6379. Private address ranges are blocked |
 | Out | The same workspace's namespaces, on database ports |
 
+<Diagram
+  name="network-rules"
+  alt="An app in your project accepts traffic from the internet through Traefik and may call out on ports 80, 443, 5432 and 6379. It can talk to databases in the same project, and to databases in the same workspace if they are shared with it. Private addresses and other workspaces are blocked. All containers on a node share one Linux kernel, whatever their project."
+  caption="Red arrows are blocked. These rules limit network traffic, not access to the shared kernel."
+/>
+
 ## Known limits
 
 - Images may run as root inside the container. The platform does not force a non-root user, because many images need root.

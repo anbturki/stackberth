@@ -1,0 +1,121 @@
+.masthead {
+  container-type: inline-size;
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--masthead, 0);
+  margin-bottom: 20px;
+  color: var(--ink);
+}
+
+/* The band runs past the reading column to the edges of the main area. */
+.masthead::before {
+  content: "";
+  position: absolute;
+  z-index: -3;
+  inset: 0 -100vw;
+  border-bottom: 8px solid var(--yellow);
+  background: var(--sky);
+}
+
+.boom {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -100vw;
+  width: 300vw;
+  height: 24px;
+}
+
+.hills {
+  position: absolute;
+  z-index: -2;
+  bottom: 8px;
+  left: -100vw;
+  width: 300vw;
+  height: 92px;
+}
+
+.cargo {
+  position: absolute;
+  z-index: -2;
+  right: 0;
+  bottom: 8px;
+  width: 276px;
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: 44px 28px;
+}
+
+.breadcrumb {
+  margin-bottom: 10px;
+}
+
+.breadcrumb * {
+  color: inherit;
+}
+
+.title {
+  max-width: calc(100% - 300px);
+  font-size: clamp(2.1rem, 6cqi, 2.75rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.title:has(wbr) {
+  font-size: clamp(1.75rem, 4.7cqi, 2.75rem);
+}
+
+.description {
+  max-width: min(32em, calc(100% - 300px));
+  margin-top: 12px;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.actions button {
+  border: 0;
+  background: var(--ink);
+  color: var(--sky);
+}
+
+.actions button:hover {
+  background: color-mix(in oklab, var(--ink) 86%, var(--sky));
+  color: var(--sky);
+}
+
+.actions button svg {
+  color: inherit;
+}
+
+@container (max-width: 640px) {
+  .cargo {
+    display: none;
+  }
+
+  .title,
+  .description {
+    max-width: none;
+  }
+
+  .words {
+    padding-block: 44px 32px;
+  }
+}

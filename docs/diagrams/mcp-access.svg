@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="var(--font-archivo, Archivo), Arial, sans-serif">
+  <defs>
+    <marker id="mcp-access-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink, #0b2630)"/></marker>
+  </defs>
+  <path d="M16 16h150v64h-150z" fill="var(--ink, #0b2630)"/>
+  <text x="91" y="45.1" text-anchor="middle" font-size="15" font-weight="700" fill="var(--sky, #bfe2ea)">MCP client</text>
+  <text x="91" y="61.2" text-anchor="middle" font-size="13" fill="var(--sky, #bfe2ea)">opens your browser</text>
+  <path d="M222 16h150v64h-150z" fill="var(--violet, #5b45c9)"/>
+  <path d="M226 21v54M231 21v54M363 21v54M368 21v54" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="297" y="45.1" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Sign in</text>
+  <text x="297" y="61.2" text-anchor="middle" font-size="13" fill="#ffffff">to the console</text>
+  <path d="M428 16h150v64h-150z" fill="var(--violet, #5b45c9)"/>
+  <path d="M432 21v54M437 21v54M569 21v54M574 21v54" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="503" y="45.1" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Consent page</text>
+  <text x="503" y="61.2" text-anchor="middle" font-size="13" fill="#ffffff">choose a workspace</text>
+  <path d="M634 16h150v64h-150z" fill="var(--ink, #0b2630)"/>
+  <text x="709" y="45.1" text-anchor="middle" font-size="15" font-weight="700" fill="var(--sky, #bfe2ea)">MCP client</text>
+  <text x="709" y="61.2" text-anchor="middle" font-size="13" fill="var(--sky, #bfe2ea)">calls tools</text>
+  <path d="M166 48L222 48" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#mcp-access-ink)"/>
+  <path d="M372 48L428 48" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#mcp-access-ink)"/>
+  <path d="M578 48L634 48" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#mcp-access-ink)"/>
+  <text x="606" y="39" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">allow</text>
+  <path d="M709 80L709 152" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#mcp-access-ink)"/>
+  <text x="698" y="121" text-anchor="end" font-size="14" fill="var(--ink, #0b2630)">each call is checked</text>
+  <path d="M16 152h768v252h-768z" fill="var(--color-fd-accent, #d2e7ec)"/>
+  <path d="M16 398h768v6h-768z" fill="var(--yellow, #f4b72f)"/>
+  <text x="30" y="176" font-size="15" font-weight="700" fill="var(--ink, #0b2630)">What each access level allows</text>
+  <path d="M36 192h220v54h-220z" fill="var(--violet, #5b45c9)"/>
+  <path d="M40 197v44M45 197v44M247 197v44M252 197v44" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="146" y="224.2" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">read</text>
+  <text x="272" y="214" font-size="15" fill="var(--ink, #0b2630)">List and read, including logs</text>
+  <path d="M36 258h330v54h-330z" fill="var(--violet, #5b45c9)"/>
+  <path d="M40 263v44M45 263v44M357 263v44M362 263v44" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="201" y="290.2" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">write</text>
+  <text x="382" y="276" font-size="14" fill="var(--ink, #0b2630)">Read, plus create, change, deploy, delete.</text>
+  <text x="382" y="293.5" font-size="14" fill="var(--ink, #0b2630)">Can read database passwords</text>
+  <path d="M36 324h440v54h-440z" fill="var(--violet, #5b45c9)"/>
+  <path d="M40 329v44M45 329v44M467 329v44M472 329v44" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="256" y="356.2" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">admin</text>
+  <text x="492" y="342" font-size="14" fill="var(--ink, #0b2630)">Everything, plus the platform.</text>
+  <text x="492" y="359.5" font-size="14" fill="var(--ink, #0b2630)">Only for a platform admin</text>
+</svg>

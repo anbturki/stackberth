@@ -1,29 +1,4 @@
 .harbour {
-  --sky: #bfe2ea;
-  --hills: #93c4d0;
-  --sea: #0f5563;
-  --wave: #1b6d7c;
-  --ink: #0b2630;
-  --steel: #e2401f;
-  --steel-shade: #a92a10;
-  --quay: #d9d4c8;
-  --quay-shade: #b4ad9d;
-  --paper: #f6f3ea;
-  --paper-shade: #e2ddce;
-  --paper-ink: #0b2630;
-  --yellow: #f4b72f;
-  --hull: #12303b;
-  --cargo-red: #e2401f;
-  --cargo-teal: #127f86;
-  --cargo-violet: #5b45c9;
-  --red: #c5320f;
-  --teal: #127f86;
-  --violet: #5b45c9;
-  --brown: #8a5a00;
-  --navy: #12303b;
-  --on-sea: #f1f7f5;
-  --night-light: 0;
-  --focus: #5b45c9;
   --gutter: clamp(20px, 5vw, 72px);
   background: var(--sky);
   color: var(--ink);
@@ -31,26 +6,6 @@
   font-size: 17px;
   line-height: 1.5;
   overflow-x: clip;
-}
-
-:global(.dark) .harbour {
-  --sky: #0a1b2a;
-  --hills: #12303f;
-  --sea: #062530;
-  --wave: #0e3b48;
-  --ink: #eaf4f3;
-  --steel: #f0532f;
-  --steel-shade: #8f2610;
-  --quay: #2b3a40;
-  --quay-shade: #1c292e;
-  --paper: #f6e6bd;
-  --paper-shade: #e3d2a4;
-  --hull: #030f16;
-  --cargo-red: #f0532f;
-  --cargo-teal: #1a8b91;
-  --cargo-violet: #7a66e6;
-  --night-light: 1;
-  --focus: #f4b72f;
 }
 
 .harbour :is(a, button, input, summary):focus-visible {

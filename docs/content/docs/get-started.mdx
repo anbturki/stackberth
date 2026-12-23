@@ -18,6 +18,12 @@ With Bun, run `bunx stackberth`.
 3. The page downloads Stackberth, starts it and creates your admin account.
 4. Press **Open Stackberth** and sign in with the same email address. No email is sent: the 8-digit code appears on the setup page. It works for 5 minutes and allows 3 attempts.
 
+<Diagram
+  name="get-started"
+  alt="The npx stackberth command opens a setup page that opens only from the printed link. The page writes settings and keys to ~/.stackberth, then downloads and starts four Docker Compose services: web on localhost port 3600, the api, which is not published, Postgres 17 with a Docker volume, and migrate, which updates the tables once and exits."
+  caption="What the command puts on your computer."
+/>
+
 The console runs at `http://localhost:3600`. If you closed the setup page, get the latest code with `npx stackberth code`.
 
 <Callout type="warn">

@@ -34,6 +34,12 @@ ssh -L 4000:127.0.0.1:4000 you@your-server
 | Email | The provider that sends sign-in codes |
 | Connections | Tailscale, app addresses, build storage, GitHub and Google. All optional, and you can add them later |
 
+<Diagram
+  name="self-host"
+  alt="A browser reaches Caddy, or your own proxy, over HTTPS. The proxy sends requests to web on port 3600, which passes them to the api on port 3601. The api uses Postgres 17. An optional Tailscale container connects the api to your clusters."
+  caption="The containers on your server. Dashed boxes depend on your answers."
+/>
+
 The page installs Stackberth, starts it and shows its address. Open it and sign in: the code arrives by email.
 
 To change a setting later, run `npx stackberth` again. Settings that the page does not cover are in `~/.stackberth/.env`: see [Configuration](/docs/reference/configuration). After you edit that file, run `npx stackberth start`.

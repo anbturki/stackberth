@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" font-family="var(--font-archivo, Archivo), Arial, sans-serif">
+  <defs>
+    <marker id="cluster-join-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink, #0b2630)"/></marker>
+  </defs>
+  <path d="M110 70L110 606" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <path d="M400 70L400 606" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <path d="M690 70L690 606" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <path d="M20 16h180v54h-180z" fill="var(--ink, #0b2630)"/>
+  <text x="110" y="48.2" text-anchor="middle" font-size="15" font-weight="700" fill="var(--sky, #bfe2ea)">Platform admin</text>
+  <path d="M310 16h180v54h-180z" fill="var(--violet, #5b45c9)"/>
+  <path d="M314 21v44M319 21v44M481 21v44M486 21v44" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="400" y="48.2" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Console</text>
+  <path d="M601 17h178v52h-178z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="690" y="48.2" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper-ink, #0b2630)">Machine</text>
+  <path d="M110 112L398 112" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-join-ink)"/>
+  <text x="255" y="103" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">create the host, run the bootstrap</text>
+  <path d="M295 130h210v46h-210z" fill="var(--violet, #5b45c9)"/>
+  <path d="M299 135v36M304 135v36M496 135v36M501 135v36" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="400" y="158.2" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Creates Tailscale access</text>
+  <path d="M110 218L688 218" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-join-ink)"/>
+  <text x="255" y="209" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">run the install command</text>
+  <path d="M690 262L402 262" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-join-ink)"/>
+  <text x="545" y="253" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">ask for approval, show a code</text>
+  <path d="M110 306L398 306" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-join-ink)"/>
+  <text x="255" y="297" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">approve the code within 15 minutes</text>
+  <path d="M400 350L688 350" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-join-ink)"/>
+  <text x="545" y="341" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">Tailscale key, works once</text>
+  <path d="M591 371h198v66h-198z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="690" y="401.1" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper-ink, #0b2630)">Joins the tailnet</text>
+  <text x="690" y="417.2" text-anchor="middle" font-size="13" fill="var(--paper-ink, #0b2630)">installs K3s, Cilium, Traefik</text>
+  <path d="M690 480L402 480" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-join-ink)"/>
+  <text x="545" y="471" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">cluster access, join token</text>
+  <path d="M310 498h180v46h-180z" fill="var(--violet, #5b45c9)"/>
+  <path d="M314 503v36M319 503v36M481 503v36M486 503v36" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="400" y="526.2" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Cluster is active</text>
+  <path d="M400 582L688 582" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-join-ink)"/>
+  <text x="545" y="573" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">install the shared addons</text>
+</svg>

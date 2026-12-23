@@ -1,0 +1,37 @@
+.figure {
+  container-type: inline-size;
+  margin-block: 1.75rem;
+}
+
+.drawing {
+  background: var(--color-fd-card);
+}
+
+.drawing svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.narrow {
+  display: none;
+  max-width: 400px;
+  margin-inline: auto;
+}
+
+.caption {
+  margin-top: 0.75rem;
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@container (max-width: 639px) {
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: block;
+  }
+}

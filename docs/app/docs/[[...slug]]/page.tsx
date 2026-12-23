@@ -1,17 +1,21 @@
+import { flattenTree } from "fumadocs-core/page-tree";
 import {
   DocsBody,
-  DocsDescription,
   DocsPage,
-  DocsTitle,
   MarkdownCopyButton,
   ViewOptionsPopover,
 } from "fumadocs-ui/layouts/docs/page";
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Masthead } from "@/components/docs/masthead";
 import { getMDXComponents } from "@/components/mdx";
 import { basePath, getPageImageUrl, gitConfig } from "@/lib/shared";
 import { source } from "@/lib/source";
+
+// The masthead starts at the top edge, so the page's own top padding goes.
+const PAGE_CLASS =
+  "pt-0 md:pt-0 xl:pt-0 md:in-data-[sidebar-collapsed=true]:pt-0 xl:in-data-[sidebar-collapsed=true]:pt-0";
 
 export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
   const params = await props.params;
@@ -21,19 +25,28 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
   const { body: MDX, toc } = await page.data.load();
   const markdownUrl = `${basePath}/llms.mdx${page.url}.md`;
 
+  const berth = flattenTree(source.getPageTree().children).findIndex(
+    (item) => item.url === page.url,
+  );
+
   return (
-    <DocsPage toc={toc} full={page.data.full}>
-      <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription className="mb-0">
-        {page.data.description}
-      </DocsDescription>
-      <div className="flex flex-row gap-2 items-center border-b pb-6">
+    <DocsPage
+      toc={toc}
+      full={page.data.full}
+      breadcrumb={{ enabled: false }}
+      className={PAGE_CLASS}
+    >
+      <Masthead
+        title={page.data.title}
+        description={page.data.description}
+        berth={berth}
+      >
         <MarkdownCopyButton markdownUrl={markdownUrl} />
         <ViewOptionsPopover
           markdownUrl={markdownUrl}
           githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/docs/content/docs/${encodeURI(page.path)}`}
         />
-      </div>
+      </Masthead>
       <DocsBody>
         <MDX
           components={getMDXComponents({

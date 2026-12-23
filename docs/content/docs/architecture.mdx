@@ -5,46 +5,11 @@ description: The parts of the system and how a deployment runs.
 
 ## Overview
 
-```txt
-+-----------------------+
-| Browser or MCP client |
-+-----------+-----------+
-            | HTTPS
-            v
-+-----------------------+
-| TLS reverse proxy     |
-+-----------+-----------+
-            |
-            v
-+-----------------------+
-| web :3600             |
-+-----------+-----------+
-            | /api, /mcp
-            v
-+-----------------------+   SQL   +-----------------------+
-| api :3601             +-------->| Postgres              |
-+-----------+-----------+         +-----------------------+
-            | Kubernetes API, over Tailscale
-            | or Cloudflare Tunnel with Access
-            v
-+---------------------------------------------------------+
-| Host cluster (K3s)                                      |
-|                                                         |
-|  +---------------+  push  +----------------+            |
-|  | BuildKit jobs +------->| Registry (zot) |            |
-|  +---------------+        +-------+--------+            |
-|                                   | pull                |
-|                                   v                     |
-|  +---------------+        +----------------+            |
-|  | Traefik       +------->| App pods       |            |
-|  +---------------+        +-------+--------+            |
-|                                   |                     |
-|                                   v                     |
-|                           +------------------+          |
-|                           | Postgres, Valkey |          |
-|                           +------------------+          |
-+---------------------------------------------------------+
-```
+<Diagram
+  name="architecture"
+  alt="A browser or MCP client reaches a TLS reverse proxy over HTTPS. The proxy sends requests to web on port 3600. Web passes /api and /mcp to the api on port 3601, which keeps all console data in Postgres. The api calls the Kubernetes API of the host cluster over Tailscale or a Cloudflare Tunnel with Access. In the cluster, BuildKit jobs push images to the zot registry, app pods run those images, Traefik sends traffic to the pods, and apps use Postgres and Valkey databases."
+  caption="Violet boxes are Stackberth, light boxes are other software, teal boxes are your apps and databases."
+/>
 
 ## Code
 
