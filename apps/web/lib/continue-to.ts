@@ -21,7 +21,10 @@ export function continueTo(searchParams: SearchParams): string {
   }
   const { next } = searchParams;
   if (typeof next !== "string" || !next.startsWith("/")) return HOME_PATH;
+  if (!URL.canParse(next, PLACEHOLDER_ORIGIN)) return HOME_PATH;
   const target = new URL(next, PLACEHOLDER_ORIGIN);
   if (target.origin !== PLACEHOLDER_ORIGIN) return HOME_PATH;
-  return `${target.pathname}${target.search}`;
+  // A path that starts with two slashes is read by browsers as another site.
+  const path = target.pathname.replace(/^\/+/, "/");
+  return `${path}${target.search}`;
 }

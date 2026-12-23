@@ -1,6 +1,6 @@
 {
   "name": "stackberth-core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Typed clients and manifest builders for running apps on Kubernetes: Cloudflare, Tailscale, Helm, GitHub Apps, registries, Postgres and Valkey.",
   "type": "module",
   "license": "Apache-2.0",

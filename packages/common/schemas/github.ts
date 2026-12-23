@@ -23,6 +23,20 @@ export const githubInstallStateSchema = z.object({
 });
 export type GithubInstallState = z.infer<typeof githubInstallStateSchema>;
 
+export const GITHUB_INSTALL_REQUEST_KIND = "github-install-request";
+
+// Signed once GitHub has confirmed who administers the installation, for
+// installs started on another domain than the App's callback. Carries no GitHub
+// code, so the person who installed the App can approve the workspace first.
+export const githubInstallRequestSchema = z.object({
+  kind: z.literal(GITHUB_INSTALL_REQUEST_KIND),
+  state: githubInstallStateSchema,
+  installationId: z.number().int().positive(),
+  accountLogin: z.string(),
+  exp: z.number().int().positive(),
+});
+export type GithubInstallRequest = z.infer<typeof githubInstallRequestSchema>;
+
 // Setup-action values GitHub appends to the callback URL after an install.
 // "install" = first install on this account.
 // "update"  = user re-ran the install flow to add/remove repos.

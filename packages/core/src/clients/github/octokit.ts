@@ -2,7 +2,11 @@ import { createAppAuth } from "@octokit/auth-app";
 import { RequestError } from "@octokit/request-error";
 import { Octokit } from "@octokit/rest";
 import { pickConfig } from "stackberth-common/config";
-import { type AppInstallation, GithubAppMisconfiguredError } from "./types";
+import {
+  type AppInstallation,
+  GithubAppMisconfiguredError,
+  GithubCodeRejectedError,
+} from "./types";
 
 const config = pickConfig([
   "GITHUB_APP_ID",
@@ -68,9 +72,27 @@ export function octokitForInstallation(installationId: number): Octokit {
   });
 }
 
-// True when the GitHub user who completed the install can see every repository
-// the installation covers. An installation id alone proves nothing: ids are
-// guessable, and the App key can read any of them.
+const REPOS_PER_PAGE = 100;
+
+// Octokit's own error holds the request body, and with it the client secret,
+// so it must never reach a log.
+async function exchangeCode(code: string): Promise<string> {
+  try {
+    const auth = (await appOctokit().auth({ type: "oauth-user", code })) as {
+      token: string;
+    };
+    return auth.token;
+  } catch (err) {
+    if (err instanceof RequestError && err.status === 400) {
+      throw new GithubCodeRejectedError();
+    }
+    throw new Error("GitHub authorization code exchange failed");
+  }
+}
+
+// True when the GitHub user who completed the install administers every
+// repository the installation covers. An installation id alone proves nothing:
+// ids are guessable, and the App key can read any of them.
 export async function userCoversInstallation(input: {
   code: string;
   installationId: number;
@@ -82,27 +104,34 @@ export async function userCoversInstallation(input: {
       "GITHUB_APP_CLIENT_SECRET",
     ]);
   }
-  const { token } = (await appOctokit().auth({
-    type: "oauth-user",
-    code: input.code,
-  })) as { token: string };
-  const request = {
+  const token = await exchangeCode(input.code);
+  const request = () => ({
     signal: AbortSignal.timeout(GITHUB_REQUEST_TIMEOUT_MS),
-  };
+  });
   const asUser = new Octokit({ auth: token });
   try {
-    const [visible, all] = await Promise.all([
-      asUser.apps.listInstallationReposForAuthenticatedUser({
-        installation_id: input.installationId,
-        per_page: 1,
-        request,
-      }),
-      octokitForInstallation(
-        input.installationId,
-      ).apps.listReposAccessibleToInstallation({ per_page: 1, request }),
-    ]);
-    const visibleCount = visible.data.total_count;
-    return visibleCount > 0 && visibleCount >= all.data.total_count;
+    const all = await octokitForInstallation(
+      input.installationId,
+    ).apps.listReposAccessibleToInstallation({
+      per_page: 1,
+      request: request(),
+    });
+    const coveredCount = all.data.total_count;
+    let administered = 0;
+    for (let page = 1; administered < coveredCount; page++) {
+      const { data } =
+        await asUser.apps.listInstallationReposForAuthenticatedUser({
+          installation_id: input.installationId,
+          per_page: REPOS_PER_PAGE,
+          page,
+          request: request(),
+        });
+      const { repositories } = data;
+      if (repositories.length === 0) return false;
+      if (!repositories.every((repo) => repo.permissions?.admin)) return false;
+      administered += repositories.length;
+    }
+    return coveredCount > 0;
   } catch (err) {
     if (err instanceof RequestError && [403, 404].includes(err.status)) {
       return false;

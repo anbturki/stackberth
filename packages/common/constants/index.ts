@@ -24,6 +24,13 @@ export type PlatformRole = (typeof PLATFORM_ROLES)[number];
 // The plugin always prepends the OIDC base scopes (openid/profile/email/
 // offline_access), so only these three are handed to it.
 export const MCP_CONSENT_PATH = "/oauth/consent";
+export const GITHUB_CONNECT_PATH = "/connect/github";
+export const GITHUB_CONNECT_PROBLEM = {
+  expired: "expired",
+  notAdmin: "not-admin",
+} as const;
+export type GithubConnectProblem =
+  (typeof GITHUB_CONNECT_PROBLEM)[keyof typeof GITHUB_CONNECT_PROBLEM];
 
 export const MCP_SCOPES = {
   read: "stackberth:read",

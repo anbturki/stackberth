@@ -7,7 +7,7 @@
     "typescript": "^5.9.3"
   },
   "name": "stackberth",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Install and run Stackberth, a self-hosted app platform, with one command.",
   "type": "module",
   "license": "Apache-2.0",
