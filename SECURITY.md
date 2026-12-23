@@ -21,4 +21,4 @@ Only the latest release gets security fixes. Upgrade before you report, if you c
 
 ## Before you report
 
-The [security page](https://anbturki.github.io/stackberth/docs/security) describes how tenants are separated and lists the known limits.
+The [security page](https://stackberth.aliturki.com/docs/security) describes how tenants are separated and lists the known limits.

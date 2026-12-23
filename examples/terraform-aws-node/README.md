@@ -36,7 +36,7 @@ You need Terraform 1.10 or later and AWS credentials.
    ```
 
 3. Get the addresses with `terraform output nodes`, and connect with `ssh ubuntu@PUBLIC_IP`.
-4. Create a host cluster in the console. Run its install command on the server node and its worker command on the others. See [Clusters](https://anbturki.github.io/stackberth/docs/clusters).
+4. Create a host cluster in the console. Run its install command on the server node and its worker command on the others. See [Clusters](https://stackberth.aliturki.com/docs/clusters).
 
 ## Notes
 
