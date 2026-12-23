@@ -22,6 +22,12 @@ Your workspace's tenant needs an active [cluster](/docs/clusters) first. Each ap
 
 Set up storage with the `REGISTRY_STORAGE_*` and `SOURCE_ARCHIVE_*` variables in [Configuration](/docs/reference/configuration).
 
+<Diagram
+  name="app-deployment"
+  alt="A GitHub push or an upload joins the build queue in the console, which runs one build at a time by default. A BuildKit job in the host cluster builds the Dockerfile and pushes the image to the zot registry. Then the deploy step applies the manifests with server-side apply, and the nodes pull the image to run the app pods. A container image skips the build and goes straight to the deploy step."
+  caption="From source to a running app. A container image skips the build. The nodes pull it from its own registry."
+/>
+
 ## Set up the GitHub App
 
 Create a GitHub App in your account or organization, then fill in these fields.

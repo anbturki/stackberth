@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" font-family="var(--font-archivo, Archivo), Arial, sans-serif">
+  <defs>
+    <marker id="get-started-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink, #0b2630)"/></marker>
+  </defs>
+  <path d="M16 16h768v338h-768z" fill="var(--color-fd-accent, #d2e7ec)"/>
+  <path d="M16 348h768v6h-768z" fill="var(--yellow, #f4b72f)"/>
+  <text x="30" y="40" font-size="15" font-weight="700" fill="var(--ink, #0b2630)">Your computer</text>
+  <path d="M350 60h414v272h-414z" fill="var(--color-fd-card, #ebf3f5)"/>
+  <text x="364" y="84" font-size="15" font-weight="700" fill="var(--ink, #0b2630)">Docker Compose</text>
+  <path d="M36 64h180v54h-180z" fill="var(--violet, #5b45c9)"/>
+  <path d="M40 69v44M45 69v44M207 69v44M212 69v44" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="126" y="96.2" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">npx stackberth</text>
+  <path d="M36 164h180v66h-180z" fill="var(--violet, #5b45c9)"/>
+  <path d="M40 169v56M45 169v56M207 169v56M212 169v56" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="126" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Setup page</text>
+  <text x="126" y="202.1" text-anchor="middle" font-size="13" fill="#ffffff">opens only from</text>
+  <text x="126" y="218.3" text-anchor="middle" font-size="13" fill="#ffffff">the printed link</text>
+  <path d="M37 277h178v54h-178z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="126" y="301.1" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper-ink, #0b2630)">~/.stackberth</text>
+  <text x="126" y="317.2" text-anchor="middle" font-size="13" fill="var(--paper-ink, #0b2630)">settings and keys</text>
+  <path d="M126 118L126 164" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#get-started-ink)"/>
+  <text x="137" y="146" font-size="14" fill="var(--ink, #0b2630)">opens</text>
+  <path d="M126 230L126 276" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#get-started-ink)"/>
+  <text x="137" y="258" font-size="14" fill="var(--ink, #0b2630)">writes</text>
+  <path d="M216 197L350 197" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#get-started-ink)"/>
+  <text x="283" y="167" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">downloads</text>
+  <text x="283" y="184.5" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">and starts</text>
+  <path d="M370 108h150v60h-150z" fill="var(--violet, #5b45c9)"/>
+  <path d="M374 113v50M379 113v50M511 113v50M516 113v50" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="445" y="135.1" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">web</text>
+  <text x="445" y="151.2" text-anchor="middle" font-size="13" fill="#ffffff">localhost:3600</text>
+  <path d="M594 108h150v60h-150z" fill="var(--violet, #5b45c9)"/>
+  <path d="M598 113v50M603 113v50M735 113v50M740 113v50" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="669" y="135.1" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">api :3601</text>
+  <text x="669" y="151.2" text-anchor="middle" font-size="13" fill="#ffffff">not published</text>
+  <path d="M595 237h148v64h-148z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="669" y="266.1" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper-ink, #0b2630)">Postgres 17</text>
+  <text x="669" y="282.2" text-anchor="middle" font-size="13" fill="var(--paper-ink, #0b2630)">a Docker volume</text>
+  <path d="M370 236h150v66h-150z" fill="var(--violet, #5b45c9)"/>
+  <path d="M374 241v56M379 241v56M511 241v56M516 241v56" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="445" y="266.1" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">migrate</text>
+  <text x="445" y="282.2" text-anchor="middle" font-size="13" fill="#ffffff">runs once, then exits</text>
+  <path d="M520 138L594 138" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#get-started-ink)"/>
+  <path d="M669 168L669 236" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#get-started-ink)"/>
+  <text x="680" y="207" font-size="14" fill="var(--ink, #0b2630)">SQL</text>
+  <path d="M520 269L594 269" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#get-started-ink)"/>
+  <text x="557" y="260" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">tables</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 648" font-family="var(--font-archivo, Archivo), Arial, sans-serif">
+  <defs>
+    <marker id="cluster-join-narrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink, #0b2630)"/></marker>
+  </defs>
+  <path d="M12 12h116v48h-116z" fill="var(--ink, #0b2630)"/>
+  <text x="70" y="40.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--sky, #bfe2ea)">Platform admin</text>
+  <text x="140" y="32" font-size="13" fill="var(--ink, #0b2630)">Create the host in the console</text>
+  <text x="140" y="48.2" font-size="13" fill="var(--ink, #0b2630)">and run the bootstrap</text>
+  <path d="M70 60L70 84" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-join-narrow-ink)"/>
+  <path d="M12 84h116v48h-116z" fill="var(--violet, #5b45c9)"/>
+  <path d="M16 89v38M21 89v38M119 89v38M124 89v38" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="70" y="112.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Console</text>
+  <text x="140" y="113" font-size="13" fill="var(--ink, #0b2630)">Creates the Tailscale access</text>
+  <path d="M70 132L70 156" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-join-narrow-ink)"/>
+  <path d="M12 156h116v48h-116z" fill="var(--ink, #0b2630)"/>
+  <text x="70" y="184.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--sky, #bfe2ea)">Platform admin</text>
+  <text x="140" y="176" font-size="13" fill="var(--ink, #0b2630)">Run the install command</text>
+  <text x="140" y="192.2" font-size="13" fill="var(--ink, #0b2630)">on the machine</text>
+  <path d="M70 204L70 228" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-join-narrow-ink)"/>
+  <path d="M13 229h114v46h-114z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="70" y="256.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper-ink, #0b2630)">Machine</text>
+  <text x="140" y="248" font-size="13" fill="var(--ink, #0b2630)">Asks the console for approval</text>
+  <text x="140" y="264.2" font-size="13" fill="var(--ink, #0b2630)">and shows a code</text>
+  <path d="M70 276L70 300" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-join-narrow-ink)"/>
+  <path d="M12 300h116v48h-116z" fill="var(--ink, #0b2630)"/>
+  <text x="70" y="328.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--sky, #bfe2ea)">Platform admin</text>
+  <text x="140" y="320" font-size="13" fill="var(--ink, #0b2630)">Approve the code</text>
+  <text x="140" y="336.2" font-size="13" fill="var(--ink, #0b2630)">within 15 minutes</text>
+  <path d="M70 348L70 372" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-join-narrow-ink)"/>
+  <path d="M12 372h116v48h-116z" fill="var(--violet, #5b45c9)"/>
+  <path d="M16 377v38M21 377v38M119 377v38M124 377v38" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="70" y="400.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Console</text>
+  <text x="140" y="392" font-size="13" fill="var(--ink, #0b2630)">Sends a Tailscale key</text>
+  <text x="140" y="408.2" font-size="13" fill="var(--ink, #0b2630)">that works once</text>
+  <path d="M70 420L70 444" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-join-narrow-ink)"/>
+  <path d="M13 445h114v46h-114z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="70" y="472.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper-ink, #0b2630)">Machine</text>
+  <text x="140" y="464" font-size="13" fill="var(--ink, #0b2630)">Joins the tailnet, then installs</text>
+  <text x="140" y="480.2" font-size="13" fill="var(--ink, #0b2630)">K3s, Cilium and Traefik</text>
+  <path d="M70 492L70 516" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-join-narrow-ink)"/>
+  <path d="M13 517h114v46h-114z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="70" y="544.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper-ink, #0b2630)">Machine</text>
+  <text x="140" y="536" font-size="13" fill="var(--ink, #0b2630)">Sends the cluster access</text>
+  <text x="140" y="552.2" font-size="13" fill="var(--ink, #0b2630)">and the join token</text>
+  <path d="M70 564L70 588" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-join-narrow-ink)"/>
+  <path d="M12 588h116v48h-116z" fill="var(--violet, #5b45c9)"/>
+  <path d="M16 593v38M21 593v38M119 593v38M124 593v38" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="70" y="616.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Console</text>
+  <text x="140" y="608" font-size="13" fill="var(--ink, #0b2630)">Marks the cluster active and</text>
+  <text x="140" y="624.2" font-size="13" fill="var(--ink, #0b2630)">installs the shared addons</text>
+</svg>

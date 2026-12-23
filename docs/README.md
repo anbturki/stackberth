@@ -1,6 +1,6 @@
 # Documentation site
 
-Fumadocs on Next.js, exported as static files. Pages live in `content/docs`.
+Fumadocs on Next.js, exported as static files. Pages live in `content/docs`. Diagrams live in `diagrams`, one wide and one narrow SVG each. Their colours are CSS variables from `app/palette.css`.
 
 ```bash
 bun install

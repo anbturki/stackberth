@@ -27,6 +27,12 @@ The repository has a Terraform example for AWS in [`examples/terraform-aws-node`
 
 These settings are separate. One is for your users' traffic, the other for the console.
 
+<Diagram
+  name="cluster-reach"
+  alt="People reach your apps in one of two ways. With a public IP, DNS points to the nodes and Traefik sends traffic to the app. With a Cloudflare Tunnel, traffic goes through Cloudflare and the tunnel to cloudflared, then Traefik, then the app. The console reaches the Kubernetes API in one of two ways. With tailscale-proxy, the api uses the tailnet and the Tailscale operator's API server proxy. With cf-tunnel-access, it goes through a Cloudflare Access policy and a tunnel to cloudflared."
+  caption="Arrows show the direction of requests. cloudflared opens the tunnel from inside the cluster."
+/>
+
 **Traffic to apps**, set per cluster:
 
 | Value | How it works |
@@ -92,6 +98,12 @@ Changing `APISERVER_REACH_MODE` does not move clusters that already exist.
 </Callout>
 
 ## Create the cluster
+
+<Diagram
+  name="cluster-join"
+  alt="The platform admin creates the host and runs the bootstrap, and the console creates the Tailscale access. The admin runs the install command on the machine. The machine asks the console for approval and shows a code, which the admin approves within 15 minutes. The console sends a Tailscale key that works once. The machine joins the tailnet and installs K3s, Cilium and Traefik, then sends the cluster access and the join token. The console marks the cluster active and installs the shared addons."
+  caption="How the first machine becomes a cluster. The steps below give the details."
+/>
 
 1. Open **Admin > Host clusters** and create a host. Choose the tenant, name, provider, region and reach mode.
 2. For the public IP mode, enter the nodes' public addresses.

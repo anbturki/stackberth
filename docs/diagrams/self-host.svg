@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" font-family="var(--font-archivo, Archivo), Arial, sans-serif">
+  <defs>
+    <marker id="self-host-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink, #0b2630)"/></marker>
+  </defs>
+  <path d="M230 16h554v268h-554z" fill="var(--color-fd-accent, #d2e7ec)"/>
+  <path d="M230 278h554v6h-554z" fill="var(--yellow, #f4b72f)"/>
+  <text x="244" y="40" font-size="15" font-weight="700" fill="var(--ink, #0b2630)">Your server, Docker Compose</text>
+  <path d="M16 76h120v60h-120z" fill="var(--ink, #0b2630)"/>
+  <text x="76" y="111.2" text-anchor="middle" font-size="15" font-weight="700" fill="var(--sky, #bfe2ea)">Browser</text>
+  <path d="M17 195h118v58h-118z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="76" y="229.2" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper-ink, #0b2630)">Clusters</text>
+  <path d="M251 77h128v58h-128z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="315" y="103.1" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper-ink, #0b2630)">Caddy</text>
+  <text x="315" y="119.2" text-anchor="middle" font-size="13" fill="var(--paper-ink, #0b2630)">or your own proxy</text>
+  <path d="M434 76h120v60h-120z" fill="var(--violet, #5b45c9)"/>
+  <path d="M438 81v50M443 81v50M545 81v50M550 81v50" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="494" y="111.2" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">web :3600</text>
+  <path d="M608 76h156v60h-156z" fill="var(--violet, #5b45c9)"/>
+  <path d="M612 81v50M617 81v50M755 81v50M760 81v50" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="686" y="111.2" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">api :3601</text>
+  <path d="M415 195h138v58h-138z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="484" y="221.1" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper-ink, #0b2630)">Tailscale</text>
+  <text x="484" y="237.2" text-anchor="middle" font-size="13" fill="var(--paper-ink, #0b2630)">optional</text>
+  <path d="M625 195h138v58h-138z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="694" y="229.2" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper-ink, #0b2630)">Postgres 17</text>
+  <path d="M136 106L250 106" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#self-host-ink)"/>
+  <text x="180" y="97" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">HTTPS</text>
+  <path d="M380 106L434 106" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#self-host-ink)"/>
+  <path d="M554 106L608 106" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#self-host-ink)"/>
+  <path d="M704 136L704 194" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#self-host-ink)"/>
+  <text x="715" y="170" font-size="14" fill="var(--ink, #0b2630)">SQL</text>
+  <path d="M630 136L630 164L484 164L484 194" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#self-host-ink)"/>
+  <path d="M414 224L136 224" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#self-host-ink)"/>
+  <text x="325" y="215" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">tailnet</text>
+</svg>

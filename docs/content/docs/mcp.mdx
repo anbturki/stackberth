@@ -19,6 +19,16 @@ It uses the Streamable HTTP transport.
 
 You do not need to create a client ID. Clients register themselves, and sign-in uses OAuth with PKCE. Check the return address on the consent screen: a client chooses its own name.
 
+<Diagram
+  name="mcp-access"
+  alt="The MCP client opens your browser. You sign in to the console and choose a workspace on the consent page. After you allow it, the client calls tools and each call is checked. The read level can list and read, including logs. The write level can also create, change, deploy and delete, and can read database passwords. The admin level can do everything, plus platform administration, and works only for a platform admin."
+  caption="Each level includes the ones above it."
+/>
+
+An access token lasts one hour, and the client renews it on its own. Every call checks the user again, so access stops at once when the user is banned or deleted.
+
+After an update from 0.1.0 to 0.1.1, connect each client again once: 0.1.1 cannot use the sign-ins from 0.1.0.
+
 ## Scopes
 
 | Scope | Allows |

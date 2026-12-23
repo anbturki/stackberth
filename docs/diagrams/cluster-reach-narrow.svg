@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 814" font-family="var(--font-archivo, Archivo), Arial, sans-serif">
+  <defs>
+    <marker id="cluster-reach-narrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink, #0b2630)"/></marker>
+  </defs>
+  <text x="12" y="24" font-size="14" font-weight="700" fill="var(--ink, #0b2630)">People to your apps</text>
+  <text x="18" y="58" font-size="13" fill="var(--ink, #0b2630)">Public IP</text>
+  <text x="176" y="58" font-size="13" fill="var(--ink, #0b2630)">Cloudflare Tunnel</text>
+  <path d="M12 222h316v200h-316z" fill="var(--color-fd-accent, #d2e7ec)"/>
+  <path d="M12 416h316v6h-316z" fill="var(--yellow, #f4b72f)"/>
+  <path d="M18 70h146v46h-146z" fill="var(--ink, #0b2630)"/>
+  <text x="91" y="97.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--sky, #bfe2ea)">People</text>
+  <path d="M19 309h144v44h-144z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="91" y="328.4" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper-ink, #0b2630)">Traefik</text>
+  <text x="91" y="343.3" text-anchor="middle" font-size="12" fill="var(--paper-ink, #0b2630)">ports 80, 443</text>
+  <path d="M91 116L91 308" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-reach-narrow-ink)"/>
+  <text x="100" y="156" font-size="13" fill="var(--ink, #0b2630)">DNS points</text>
+  <text x="100" y="172.2" font-size="13" fill="var(--ink, #0b2630)">to the nodes</text>
+  <path d="M18 366h146v46h-146z" fill="var(--teal, #127f86)"/>
+  <path d="M22 371v36M27 371v36M155 371v36M160 371v36" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="91" y="393.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">App</text>
+  <path d="M91 354L91 366" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-reach-narrow-ink)"/>
+  <path d="M176 70h146v46h-146z" fill="var(--ink, #0b2630)"/>
+  <text x="249" y="97.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--sky, #bfe2ea)">People</text>
+  <path d="M177 153h144v44h-144z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="249" y="179.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper-ink, #0b2630)">Cloudflare</text>
+  <path d="M249 116L249 152" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-reach-narrow-ink)"/>
+  <text x="258" y="137" font-size="13" fill="var(--ink, #0b2630)">DNS</text>
+  <path d="M177 251h144v44h-144z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="249" y="277.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper-ink, #0b2630)">cloudflared</text>
+  <path d="M249 198L249 250" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-reach-narrow-ink)"/>
+  <text x="258" y="238" font-size="13" fill="var(--ink, #0b2630)">tunnel</text>
+  <path d="M177 309h144v44h-144z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="249" y="335.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper-ink, #0b2630)">Traefik</text>
+  <path d="M249 296L249 308" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-reach-narrow-ink)"/>
+  <path d="M176 366h146v46h-146z" fill="var(--teal, #127f86)"/>
+  <path d="M180 371v36M185 371v36M313 371v36M318 371v36" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="249" y="393.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">App</text>
+  <path d="M249 354L249 366" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-reach-narrow-ink)"/>
+  <text x="106" y="243" font-size="14" font-weight="700" fill="var(--ink, #0b2630)">Host cluster</text>
+  <text x="12" y="454" font-size="14" font-weight="700" fill="var(--ink, #0b2630)">Console to the Kubernetes API</text>
+  <text x="18" y="488" font-size="13" fill="var(--ink, #0b2630)">tailscale-proxy</text>
+  <text x="176" y="488" font-size="13" fill="var(--ink, #0b2630)">cf-tunnel-access</text>
+  <path d="M12 652h316v150h-316z" fill="var(--color-fd-accent, #d2e7ec)"/>
+  <path d="M12 796h316v6h-316z" fill="var(--yellow, #f4b72f)"/>
+  <path d="M18 500h146v46h-146z" fill="var(--violet, #5b45c9)"/>
+  <path d="M22 505v36M27 505v36M155 505v36M160 505v36" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="91" y="527.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">api</text>
+  <path d="M19 681h144v44h-144z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="91" y="700.4" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper-ink, #0b2630)">Tailscale operator</text>
+  <text x="91" y="715.3" text-anchor="middle" font-size="12" fill="var(--paper-ink, #0b2630)">API server proxy</text>
+  <path d="M91 546L91 680" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-reach-narrow-ink)"/>
+  <text x="100" y="586" font-size="13" fill="var(--ink, #0b2630)">tailnet</text>
+  <path d="M19 745h144v44h-144z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="91" y="771.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper-ink, #0b2630)">Kubernetes API</text>
+  <path d="M91 726L91 744" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-reach-narrow-ink)"/>
+  <path d="M176 500h146v46h-146z" fill="var(--violet, #5b45c9)"/>
+  <path d="M180 505v36M185 505v36M313 505v36M318 505v36" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="249" y="527.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">api</text>
+  <path d="M177 583h144v44h-144z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="249" y="602.4" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper-ink, #0b2630)">Cloudflare</text>
+  <text x="249" y="617.3" text-anchor="middle" font-size="12" fill="var(--paper-ink, #0b2630)">Access policy</text>
+  <path d="M249 546L249 582" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-reach-narrow-ink)"/>
+  <text x="258" y="567" font-size="13" fill="var(--ink, #0b2630)">HTTPS</text>
+  <path d="M177 681h144v44h-144z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="249" y="707.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper-ink, #0b2630)">cloudflared</text>
+  <path d="M249 628L249 680" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-reach-narrow-ink)"/>
+  <text x="258" y="668" font-size="13" fill="var(--ink, #0b2630)">tunnel</text>
+  <path d="M177 745h144v44h-144z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="249" y="771.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper-ink, #0b2630)">Kubernetes API</text>
+  <path d="M249 726L249 744" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#cluster-reach-narrow-ink)"/>
+  <text x="106" y="673" font-size="14" font-weight="700" fill="var(--ink, #0b2630)">Host cluster</text>
+</svg>

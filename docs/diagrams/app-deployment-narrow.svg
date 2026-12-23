@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 640" font-family="var(--font-archivo, Archivo), Arial, sans-serif">
+  <defs>
+    <marker id="app-deployment-narrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink, #0b2630)"/></marker>
+  </defs>
+  <path d="M12 12h96v44h-96z" fill="var(--ink, #0b2630)"/>
+  <text x="60" y="30.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--sky, #bfe2ea)">GitHub</text>
+  <text x="60" y="47.3" text-anchor="middle" font-size="14" font-weight="700" fill="var(--sky, #bfe2ea)">push</text>
+  <path d="M122 12h96v44h-96z" fill="var(--ink, #0b2630)"/>
+  <text x="170" y="38.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--sky, #bfe2ea)">Upload</text>
+  <path d="M232 12h96v44h-96z" fill="var(--ink, #0b2630)"/>
+  <text x="280" y="30.5" text-anchor="middle" font-size="14" font-weight="700" fill="var(--sky, #bfe2ea)">Container</text>
+  <text x="280" y="47.3" text-anchor="middle" font-size="14" font-weight="700" fill="var(--sky, #bfe2ea)">image</text>
+  <path d="M12 92h316v250h-316z" fill="var(--color-fd-accent, #d2e7ec)"/>
+  <path d="M12 336h316v6h-316z" fill="var(--yellow, #f4b72f)"/>
+  <path d="M12 398h316v230h-316z" fill="var(--color-fd-accent, #d2e7ec)"/>
+  <path d="M12 622h316v6h-316z" fill="var(--yellow, #f4b72f)"/>
+  <text x="190" y="116" font-size="14" font-weight="700" fill="var(--ink, #0b2630)">Console</text>
+  <text x="134" y="422" font-size="14" font-weight="700" fill="var(--ink, #0b2630)">Host cluster</text>
+  <path d="M24 130h182v56h-182z" fill="var(--violet, #5b45c9)"/>
+  <path d="M28 135v46M33 135v46M197 135v46M202 135v46" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="115" y="155.4" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Build queue</text>
+  <text x="115" y="170.3" text-anchor="middle" font-size="12" fill="#ffffff">one at a time by default</text>
+  <path d="M156 270h160v52h-160z" fill="var(--violet, #5b45c9)"/>
+  <path d="M160 275v42M165 275v42M307 275v42M312 275v42" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="236" y="293.4" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Deploy step</text>
+  <text x="236" y="308.3" text-anchor="middle" font-size="12" fill="#ffffff">applies the manifests</text>
+  <path d="M60 56L60 130" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#app-deployment-narrow-ink)"/>
+  <path d="M170 56L170 130" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#app-deployment-narrow-ink)"/>
+  <path d="M280 56L280 270" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#app-deployment-narrow-ink)"/>
+  <path d="M25 441h122v54h-122z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="86" y="457.9" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper-ink, #0b2630)">BuildKit job</text>
+  <text x="86" y="472.8" text-anchor="middle" font-size="12" fill="var(--paper-ink, #0b2630)">builds the</text>
+  <text x="86" y="487.8" text-anchor="middle" font-size="12" fill="var(--paper-ink, #0b2630)">Dockerfile</text>
+  <path d="M25 557h122v46h-122z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="86" y="577.4" text-anchor="middle" font-size="14" font-weight="700" fill="var(--paper-ink, #0b2630)">Registry</text>
+  <text x="86" y="592.3" text-anchor="middle" font-size="12" fill="var(--paper-ink, #0b2630)">zot</text>
+  <path d="M204 556h112v48h-112z" fill="var(--teal, #127f86)"/>
+  <path d="M208 561v38M213 561v38M307 561v38M312 561v38" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="260" y="584.9" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">App pods</text>
+  <path d="M50 186L50 440" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#app-deployment-narrow-ink)"/>
+  <path d="M86 496L86 556" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#app-deployment-narrow-ink)"/>
+  <text x="97" y="531" font-size="13" fill="var(--ink, #0b2630)">push</text>
+  <path d="M148 580L204 580" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#app-deployment-narrow-ink)"/>
+  <text x="176" y="571" text-anchor="middle" font-size="13" fill="var(--ink, #0b2630)">pull</text>
+  <path d="M120 440L120 296L156 296" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#app-deployment-narrow-ink)"/>
+  <text x="109" y="362" text-anchor="end" font-size="13" fill="var(--ink, #0b2630)">when</text>
+  <text x="109" y="378.2" text-anchor="end" font-size="13" fill="var(--ink, #0b2630)">pushed</text>
+  <path d="M260 322L260 556" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#app-deployment-narrow-ink)"/>
+  <text x="249" y="362" text-anchor="end" font-size="13" fill="var(--ink, #0b2630)">server-side</text>
+  <text x="249" y="378.2" text-anchor="end" font-size="13" fill="var(--ink, #0b2630)">apply</text>
+</svg>

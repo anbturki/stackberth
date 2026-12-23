@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="var(--font-archivo, Archivo), Arial, sans-serif">
+  <defs>
+    <marker id="architecture-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink, #0b2630)"/></marker>
+  </defs>
+  <path d="M230 16h554v226h-554z" fill="var(--color-fd-accent, #d2e7ec)"/>
+  <path d="M230 236h554v6h-554z" fill="var(--yellow, #f4b72f)"/>
+  <text x="244" y="40" font-size="15" font-weight="700" fill="var(--ink, #0b2630)">Your server</text>
+  <path d="M16 322h768v222h-768z" fill="var(--color-fd-accent, #d2e7ec)"/>
+  <path d="M16 538h768v6h-768z" fill="var(--yellow, #f4b72f)"/>
+  <text x="30" y="346" font-size="15" font-weight="700" fill="var(--ink, #0b2630)">Host cluster (K3s)</text>
+  <path d="M16 56h140v60h-140z" fill="var(--ink, #0b2630)"/>
+  <text x="86" y="82.2" text-anchor="middle" font-size="15" font-weight="700" fill="var(--sky, #bfe2ea)">Browser or</text>
+  <text x="86" y="100.2" text-anchor="middle" font-size="15" font-weight="700" fill="var(--sky, #bfe2ea)">MCP client</text>
+  <path d="M251 57h148v58h-148z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="325" y="83.1" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper-ink, #0b2630)">Reverse proxy</text>
+  <text x="325" y="99.2" text-anchor="middle" font-size="13" fill="var(--paper-ink, #0b2630)">TLS</text>
+  <path d="M470 56h150v60h-150z" fill="var(--violet, #5b45c9)"/>
+  <path d="M474 61v50M479 61v50M611 61v50M616 61v50" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="545" y="83.1" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">web :3600</text>
+  <text x="545" y="99.2" text-anchor="middle" font-size="13" fill="#ffffff">console</text>
+  <path d="M470 160h150v60h-150z" fill="var(--violet, #5b45c9)"/>
+  <path d="M474 165v50M479 165v50M611 165v50M616 165v50" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="545" y="195.2" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">api :3601</text>
+  <path d="M251 161h148v58h-148z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="325" y="187.1" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper-ink, #0b2630)">Postgres</text>
+  <text x="325" y="203.2" text-anchor="middle" font-size="13" fill="var(--paper-ink, #0b2630)">all console data</text>
+  <path d="M156 86L250 86" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#architecture-ink)"/>
+  <text x="193" y="77" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">HTTPS</text>
+  <path d="M400 86L470 86" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#architecture-ink)"/>
+  <path d="M545 116L545 160" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#architecture-ink)"/>
+  <text x="556" y="143" font-size="14" fill="var(--ink, #0b2630)">/api, /mcp</text>
+  <path d="M470 190L400 190" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#architecture-ink)"/>
+  <text x="435" y="181" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">SQL</text>
+  <path d="M545 220L545 322" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#architecture-ink)"/>
+  <text x="556" y="272" font-size="14" fill="var(--ink, #0b2630)">Kubernetes API, over Tailscale</text>
+  <text x="556" y="289.5" font-size="14" fill="var(--ink, #0b2630)">or Cloudflare Tunnel with Access</text>
+  <path d="M37 367h148v58h-148z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="111" y="401.2" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper-ink, #0b2630)">BuildKit jobs</text>
+  <path d="M243 367h148v58h-148z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="317" y="393.1" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper-ink, #0b2630)">Registry</text>
+  <text x="317" y="409.2" text-anchor="middle" font-size="13" fill="var(--paper-ink, #0b2630)">zot</text>
+  <path d="M448 366h130v60h-130z" fill="var(--teal, #127f86)"/>
+  <path d="M452 371v50M457 371v50M569 371v50M574 371v50" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="513" y="401.2" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">App pods</text>
+  <path d="M624 366h140v60h-140z" fill="var(--teal, #127f86)"/>
+  <path d="M628 371v50M633 371v50M755 371v50M760 371v50" stroke="#000" stroke-opacity=".28" stroke-width="2"/>
+  <text x="694" y="393.1" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Databases</text>
+  <text x="694" y="409.2" text-anchor="middle" font-size="13" fill="#ffffff">Postgres, Valkey</text>
+  <path d="M449 467h128v52h-128z" fill="var(--paper, #f6f3ea)" stroke="var(--ink, #0b2630)" stroke-width="2"/>
+  <text x="513" y="490.1" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper-ink, #0b2630)">Traefik</text>
+  <text x="513" y="506.2" text-anchor="middle" font-size="13" fill="var(--paper-ink, #0b2630)">ingress</text>
+  <path d="M186 396L242 396" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#architecture-ink)"/>
+  <text x="214" y="387" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">push</text>
+  <path d="M392 396L448 396" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#architecture-ink)"/>
+  <text x="420" y="387" text-anchor="middle" font-size="14" fill="var(--ink, #0b2630)">pull</text>
+  <path d="M578 396L624 396" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#architecture-ink)"/>
+  <path d="M513 466L513 426" fill="none" stroke="var(--ink, #0b2630)" stroke-width="2" marker-end="url(#architecture-ink)"/>
+</svg>
