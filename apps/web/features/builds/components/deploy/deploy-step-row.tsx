@@ -2,7 +2,7 @@ import {
   type BuildStep,
   buildStepDisplayName,
   type SourceKind,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import { cn } from "@/lib/utils";
 import { stepDescription, stepMeta } from "./deploy-copy";
 import { StatusIcon } from "./status-icon";

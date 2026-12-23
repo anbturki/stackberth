@@ -1,12 +1,12 @@
 "use client";
 
-import {
-  PLATFORM_ADMIN_ROLE,
-  PLATFORM_USER_ROLE,
-} from "@aliturki/stackberth-common/constants";
 import { ShieldCheck, User as UserIcon } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import {
+  PLATFORM_ADMIN_ROLE,
+  PLATFORM_USER_ROLE,
+} from "stackberth-common/constants";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { EmptyState } from "@/components/page/empty-state";
 import { Button } from "@/components/ui/button";

@@ -1,7 +1,7 @@
-import type { HostClusterBootstrapState } from "@aliturki/stackberth-common/constants";
 import { ChevronRight, HardDrive } from "lucide-react";
 import { headers } from "next/headers";
 import Link from "next/link";
+import type { HostClusterBootstrapState } from "stackberth-common/constants";
 import { EmptyState } from "@/components/page/empty-state";
 import { PageHeader } from "@/components/page/page-header";
 import { BootstrapStatePill } from "@/features/admin-host-clusters/components/bootstrap-state-pill";

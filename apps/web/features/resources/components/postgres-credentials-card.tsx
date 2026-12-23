@@ -1,13 +1,10 @@
 "use client";
 
-import type {
-  ManagedService,
-  PostgresSpec,
-} from "@aliturki/stackberth-common/schemas";
 import { RefreshCw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import type { ManagedService, PostgresSpec } from "stackberth-common/schemas";
 import { KvField, KvSecretField } from "@/components/common/kv-field";
 import { SectionHeader } from "@/components/page/section";
 import {

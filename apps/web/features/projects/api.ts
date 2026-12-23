@@ -1,4 +1,4 @@
-import type { CreateTemplateInstanceInput } from "@aliturki/stackberth-common/schemas";
+import type { CreateTemplateInstanceInput } from "stackberth-common/schemas";
 import {
   createTemplateInstance,
   type ListProjectOptions,

@@ -1,4 +1,11 @@
 import {
+  environmentsRepository,
+  type ManagedServiceRow,
+  managedServicesRepository,
+  organizationsRepository,
+  projectsRepository,
+} from "@stackberth/db";
+import {
   type CreateManagedServiceInput,
   MANAGED_SERVICE_KIND,
   MANAGED_SERVICE_STATUS,
@@ -9,15 +16,8 @@ import {
   type RedisSpec,
   SCOPE_REACH_CAPABLE_KINDS,
   type UpdateManagedServiceInput,
-} from "@aliturki/stackberth-common/schemas";
-import { generateStrongPassword } from "@aliturki/stackberth-common/utils/password";
-import {
-  environmentsRepository,
-  type ManagedServiceRow,
-  managedServicesRepository,
-  organizationsRepository,
-  projectsRepository,
-} from "@aliturki/stackberth-db";
+} from "stackberth-common/schemas";
+import { generateStrongPassword } from "stackberth-common/utils/password";
 import { isUniqueViolation } from "../lib/db-errors";
 import { ConflictError, errorMessage, NotFoundError } from "../lib/errors";
 import {

@@ -11,7 +11,7 @@ export function Hero() {
       <Backdrop />
       <div className={styles.grid}>
         <div className={styles.words}>
-          <h1>Dock your apps on servers you own.</h1>
+          <h1>Be your own cloud provider.</h1>
           <p>
             Stackberth is an open source platform that runs your apps and
             databases on your own servers.

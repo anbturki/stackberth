@@ -1,10 +1,10 @@
-import { config } from "@aliturki/stackberth-common/config";
+import { config } from "stackberth-common/config";
 import {
   archiveExtension,
   archiveFormatFromFileName,
   type SourceInspectResult,
-} from "@aliturki/stackberth-common/schemas";
-import { sourceStore } from "@aliturki/stackberth-core/clients";
+} from "stackberth-common/schemas";
+import { sourceStore } from "stackberth-core/clients";
 import { BadRequestError, InternalError, NotFoundError } from "../lib/errors";
 import {
   DEFAULT_BUILD_CONTEXT,

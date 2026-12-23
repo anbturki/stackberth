@@ -7,19 +7,16 @@
 // their execution is exercised in the live walk, not here. Idempotent: seeds by stable
 // id, cleans by org cascade. Needs DATABASE_URL + STACKBERTH_CREDENTIALS_ENC_KEY.
 
-import {
-  MCP_SCOPES,
-  PLATFORM_TENANT_ID,
-} from "@aliturki/stackberth-common/constants";
-import { closeDb, getDb } from "@aliturki/stackberth-db";
+import { closeDb, getDb } from "@stackberth/db";
 import {
   member,
   organization,
   providerCredentials,
   template,
   user,
-} from "@aliturki/stackberth-db/schema";
+} from "@stackberth/db/schema";
 import { eq } from "drizzle-orm";
+import { MCP_SCOPES, PLATFORM_TENANT_ID } from "stackberth-common/constants";
 import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";

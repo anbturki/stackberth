@@ -1,12 +1,12 @@
 ---
-title: "@aliturki/stackberth-common"
+title: "stackberth-common"
 description: Shared constants, schemas and configuration.
 ---
 
-The constants, Zod schemas and configuration that the api, the console and `@aliturki/stackberth-core` share.
+The constants, Zod schemas and configuration that the api, the console and `stackberth-core` share.
 
 ```bash
-bun add @aliturki/stackberth-common
+bun add stackberth-common
 ```
 
 It is ESM only.
@@ -25,7 +25,7 @@ It is ESM only.
 ## Check an input
 
 ```ts
-import { createServiceInputSchema } from "@aliturki/stackberth-common/schemas";
+import { createServiceInputSchema } from "stackberth-common/schemas";
 
 const result = createServiceInputSchema.safeParse({
   displayName: "Web",
@@ -43,7 +43,7 @@ if (!result.success) {
 `pickConfig` checks only the variables you name, and only when you read them. You can use it without the settings of the whole platform.
 
 ```ts
-import { pickConfig } from "@aliturki/stackberth-common/config";
+import { pickConfig } from "stackberth-common/config";
 
 const config = pickConfig(["PORT", "MAX_CONCURRENT_BUILDS"]);
 
@@ -55,8 +55,8 @@ const port: number = config.PORT;
 ## Utilities
 
 ```ts
-import { generateStrongPassword } from "@aliturki/stackberth-common/utils/password";
-import { slugify } from "@aliturki/stackberth-common/utils/slugify";
+import { generateStrongPassword } from "stackberth-common/utils/password";
+import { slugify } from "stackberth-common/utils/slugify";
 
 slugify("My App!", "app"); // "my-app"
 generateStrongPassword(); // 32 characters

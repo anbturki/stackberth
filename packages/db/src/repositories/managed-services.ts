@@ -1,9 +1,9 @@
+import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import type {
   OrgId,
   PasswordRotationState,
   PasswordRotationStateName,
-} from "@aliturki/stackberth-common/schemas";
-import { and, desc, eq, isNull, sql } from "drizzle-orm";
+} from "stackberth-common/schemas";
 import { getDb } from "../client";
 import {
   type ManagedServiceInsert,

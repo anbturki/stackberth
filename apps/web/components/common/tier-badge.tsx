@@ -1,7 +1,4 @@
-import {
-  CLUSTER_TIER,
-  type ClusterTier,
-} from "@aliturki/stackberth-common/schemas";
+import { CLUSTER_TIER, type ClusterTier } from "stackberth-common/schemas";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 

@@ -2,7 +2,7 @@ import {
   SERVICE_BUILDER,
   type Service,
   SOURCE_KIND,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import { SectionHeader } from "@/components/page/section";
 import { ArchiveServiceButton } from "./service-archive-button";
 import { ServiceBuildSettingsCard } from "./service-build-settings-card";

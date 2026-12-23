@@ -1,5 +1,5 @@
-import { config } from "@aliturki/stackberth-common/config";
-import { INGRESS_CLASS } from "@aliturki/stackberth-common/constants";
+import { config } from "stackberth-common/config";
+import { INGRESS_CLASS } from "stackberth-common/constants";
 import { provisionTenantRegistry } from "../registry";
 import type { AddonInstaller, AddonPreInstallSecret } from "./types";
 import { ZOT_NAMESPACE, ZOT_SERVICE_PORT } from "./zot-service";

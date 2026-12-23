@@ -1,9 +1,9 @@
-import { config } from "@aliturki/stackberth-common/config";
+import { createClient } from "@duraton/sdk/client";
+import { config } from "stackberth-common/config";
 import type {
   BootstrapEventStatus,
   BootstrapStage,
-} from "@aliturki/stackberth-common/schemas";
-import { createClient } from "@duraton/sdk/client";
+} from "stackberth-common/schemas";
 import { errorMessage } from "../../lib/errors";
 
 const LOG_PREFIX = "[durable-bootstrap-mirror]";

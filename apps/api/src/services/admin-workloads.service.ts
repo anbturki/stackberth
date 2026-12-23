@@ -1,4 +1,4 @@
-import { adminWorkloadsRepository } from "@aliturki/stackberth-db";
+import { adminWorkloadsRepository } from "@stackberth/db";
 import { hostNamespaceFor } from "./deploy-target/namespace";
 
 export type AdminWorkload = {

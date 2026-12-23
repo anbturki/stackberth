@@ -5,8 +5,8 @@
 // row declares - for example traefik or cilium.
 // Pure (no network/DB), so it always runs (no env gate).
 
-import { INGRESS_CLASS } from "@aliturki/stackberth-common/constants";
-import { synthesizeIngress } from "@aliturki/stackberth-core/manifest";
+import { INGRESS_CLASS } from "stackberth-common/constants";
+import { synthesizeIngress } from "stackberth-core/manifest";
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) {

@@ -4,13 +4,13 @@
 // ingressClassName comes from the cluster row (per-cluster) and must match a
 // controller on the target cluster.
 
-import { CLUSTER_ISSUERS } from "@aliturki/stackberth-common/constants";
 import type {
   V1Ingress,
   V1IngressBackend,
   V1IngressRule,
   V1IngressTLS,
 } from "@kubernetes/client-node";
+import { CLUSTER_ISSUERS } from "stackberth-common/constants";
 import {
   interceptorExternalNameSvcName,
   KEDA_INTERCEPTOR_PROXY_PORT,

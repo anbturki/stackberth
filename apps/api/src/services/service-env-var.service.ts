@@ -1,13 +1,3 @@
-import type {
-  BulkPasteServiceEnvVarsResult,
-  ListServiceEnvVarsQuery,
-  OrgId,
-  PutServiceEnvVarsInput,
-  ServiceEnvVar,
-  ServiceEnvVarScope,
-  UpsertServiceEnvVar,
-} from "@aliturki/stackberth-common/schemas";
-import { ENV_VAR_TOTAL_MAX_BYTES_PER_ENV } from "@aliturki/stackberth-common/schemas";
 import {
   decryptValue,
   encryptValue,
@@ -18,7 +8,17 @@ import {
   servicesRepository,
   unwrapOrgDek,
   type ValueAad,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import type {
+  BulkPasteServiceEnvVarsResult,
+  ListServiceEnvVarsQuery,
+  OrgId,
+  PutServiceEnvVarsInput,
+  ServiceEnvVar,
+  ServiceEnvVarScope,
+  UpsertServiceEnvVar,
+} from "stackberth-common/schemas";
+import { ENV_VAR_TOTAL_MAX_BYTES_PER_ENV } from "stackberth-common/schemas";
 import { enforceDedupe, validateUpserts } from "../lib/env-var-policy";
 import { BadRequestError, NotFoundError } from "../lib/errors";
 import { resolveEnvironmentForService } from "../lib/service-environment";

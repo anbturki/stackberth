@@ -1,5 +1,6 @@
 "use client";
 
+import { ExternalLink, Globe, Lock } from "lucide-react";
 import {
   type BuildJob,
   type Environment,
@@ -7,8 +8,7 @@ import {
   type ServiceDeploy,
   type ServiceEnvChangeStrategy,
   SOURCE_KIND,
-} from "@aliturki/stackberth-common/schemas";
-import { ExternalLink, Globe, Lock } from "lucide-react";
+} from "stackberth-common/schemas";
 import { IconTile } from "@/components/common/icon-tile";
 import { useUrlState } from "@/hooks/use-url-state";
 import { useServiceDetail } from "../api";

@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto";
-import { APISERVER_REACH_MODE } from "@aliturki/stackberth-common/constants";
-import { cloudflare, k8s } from "@aliturki/stackberth-core/clients";
 import {
   decryptPayload,
   type HostClusterRow,
   hostClustersRepository,
   organizationsRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { APISERVER_REACH_MODE } from "stackberth-common/constants";
+import { cloudflare, k8s } from "stackberth-core/clients";
 import { BadRequestError, ConflictError, NotFoundError } from "./errors";
 
 export type HostClusterK8sClient = Awaited<

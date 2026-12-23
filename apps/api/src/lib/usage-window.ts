@@ -1,4 +1,4 @@
-import type { GrantResetPeriod } from "@aliturki/stackberth-common/constants";
+import type { GrantResetPeriod } from "stackberth-common/constants";
 
 // Half-open [start, end) usage window in UTC. resetsAt = end (when the current
 // budget rolls over - the Usage page's "window resets <date>"). All metering is

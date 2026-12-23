@@ -2,20 +2,20 @@
 // Seeds a post-login token directly (the interactive PKCE leg needs a browser).
 // Idempotent. Needs DATABASE_URL.
 
-import {
-  MCP_SCOPES,
-  PLATFORM_TENANT_ID,
-  PLATFORM_USER_ROLE,
-} from "@aliturki/stackberth-common/constants";
-import { getDb } from "@aliturki/stackberth-db";
+import { getDb } from "@stackberth/db";
 import {
   mcpWorkspaceSelection,
   member,
   oauthClient,
   organization,
   user,
-} from "@aliturki/stackberth-db/schema";
+} from "@stackberth/db/schema";
 import { eq } from "drizzle-orm";
+import {
+  MCP_SCOPES,
+  PLATFORM_TENANT_ID,
+  PLATFORM_USER_ROLE,
+} from "stackberth-common/constants";
 import { MCP_SERVER_INFO } from "../src/services/mcp";
 import { bearer, issueMcpToken } from "./lib/mcp-token";
 

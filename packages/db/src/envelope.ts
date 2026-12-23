@@ -13,7 +13,7 @@
 // AAD is bound to the row coordinates so a swapped ciphertext (e.g. row id
 // renamed) fails decryption: AAD = `${orgId}|${serviceId}|${environmentId}|${key}`.
 //
-// The crypto runs in @aliturki/stackberth-db so the API layer never sees plaintext key
+// The crypto runs in @stackberth/db so the API layer never sees plaintext key
 // material; only encryptValue/decryptValue cross the boundary.
 
 const KEK_LEN_BYTES = 32;

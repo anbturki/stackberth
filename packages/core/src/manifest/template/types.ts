@@ -1,4 +1,4 @@
-import type { TemplateSpec } from "@aliturki/stackberth-common/schemas";
+import type { TemplateSpec } from "stackberth-common/schemas";
 
 export type TemplateSynthesisInput = {
   instance: {

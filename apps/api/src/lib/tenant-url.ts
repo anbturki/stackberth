@@ -1,6 +1,6 @@
-import { config } from "@aliturki/stackberth-common/config";
-import { TENANT_SUBDOMAIN_ZONE_DEFAULT } from "@aliturki/stackberth-common/constants";
-import type { TenantRow } from "@aliturki/stackberth-db";
+import type { TenantRow } from "@stackberth/db";
+import { config } from "stackberth-common/config";
+import { TENANT_SUBDOMAIN_ZONE_DEFAULT } from "stackberth-common/constants";
 
 export function tenantSubdomainUrl(row: TenantRow): string {
   const zone =

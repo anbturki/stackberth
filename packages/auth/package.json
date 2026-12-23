@@ -1,5 +1,5 @@
 {
-  "name": "@aliturki/stackberth-auth",
+  "name": "@stackberth/auth",
   "private": true,
   "exports": {
     ".": "./src/index.ts",
@@ -14,15 +14,15 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@aliturki/stackberth-common": "workspace:*",
-    "@aliturki/stackberth-core": "workspace:*",
-    "@aliturki/stackberth-db": "workspace:*",
     "@aws-sdk/client-sesv2": "^3.1196.0",
     "@better-auth/mcp": "1.7.16",
     "@better-auth/oauth-provider": "1.7.16",
     "@paralleldrive/cuid2": "^3.3.0",
+    "@stackberth/db": "workspace:*",
     "better-auth": "1.7.16",
     "drizzle-orm": "^0.45.4",
+    "stackberth-common": "workspace:*",
+    "stackberth-core": "workspace:*",
     "zod": "^4.6.7"
   },
   "devDependencies": {

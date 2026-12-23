@@ -1,9 +1,9 @@
+import { Elysia } from "elysia";
 import {
   createManagedServiceInputSchema,
   listManagedServicesQuerySchema,
   updateManagedServiceInputSchema,
-} from "@aliturki/stackberth-common/schemas";
-import { Elysia } from "elysia";
+} from "stackberth-common/schemas";
 import { serializeManagedService } from "../lib/serialize";
 import { authPlugin } from "../plugins/auth.plugin";
 import { managedServiceService } from "../services/managed-service.service";

@@ -5,7 +5,7 @@
 // Kept as a flat record (not the live DB rows) so the synthesizers are
 // pure functions over a stable contract, testable without a DB.
 
-import type { NetworkScope } from "@aliturki/stackberth-common/schemas";
+import type { NetworkScope } from "stackberth-common/schemas";
 
 export type ProbeShape = {
   // HTTP path; when set, synth emits httpGet probe. Falls back to
@@ -32,7 +32,7 @@ export type ServiceManifestInput = {
 
   // Unified reachability. Drives the ingress gate (public only) and whether
   // a workspace reach NetworkPolicy is applied (workspace only). See
-  // NETWORK_SCOPES in @aliturki/stackberth-common.
+  // NETWORK_SCOPES in stackberth-common.
   networkScope: NetworkScope;
 
   // Image. Set by a successful build_job push.

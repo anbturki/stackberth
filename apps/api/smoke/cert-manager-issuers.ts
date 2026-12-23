@@ -4,8 +4,8 @@
 // default is the always-installed httpProd issuer (never a missing DNS-01 one).
 // Pure (no network/DB), so it always runs (no env gate).
 
-import { CLUSTER_ISSUERS } from "@aliturki/stackberth-common/constants";
-import { synthesizeIngress } from "@aliturki/stackberth-core/manifest";
+import { CLUSTER_ISSUERS } from "stackberth-common/constants";
+import { synthesizeIngress } from "stackberth-core/manifest";
 import { certManagerInstaller } from "../src/services/addons/cert-manager";
 
 function assert(cond: unknown, msg: string): asserts cond {

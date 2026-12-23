@@ -8,7 +8,7 @@
 // wired): the `metadata` plugin enabled, `kubernetes` in `pods verified` mode,
 // and the Corefile quoting below (double-quoted answer, backtick `.Meta` arg).
 
-import { STACKBERTH_INTERNAL_SUFFIX } from "@aliturki/stackberth-common/constants";
+import { STACKBERTH_INTERNAL_SUFFIX } from "stackberth-common/constants";
 
 export const STACKBERTH_DNS_BEGIN_MARKER = "# BEGIN stackberth-internal-dns";
 export const STACKBERTH_DNS_END_MARKER = "# END stackberth-internal-dns";

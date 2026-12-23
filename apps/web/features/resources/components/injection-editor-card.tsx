@@ -1,13 +1,13 @@
 "use client";
 
+import { useState } from "react";
+import { Controller } from "react-hook-form";
+import { toast } from "sonner";
 import {
   type ManagedService,
   type UpdateManagedServiceInput,
   updateManagedServiceInputSchema,
-} from "@aliturki/stackberth-common/schemas";
-import { useState } from "react";
-import { Controller } from "react-hook-form";
-import { toast } from "sonner";
+} from "stackberth-common/schemas";
 import { FormError } from "@/components/forms/form-error";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { DEPLOY_STATUS } from "@aliturki/stackberth-common/schemas";
 import type { V1Deployment, V1DeploymentStatus } from "@kubernetes/client-node";
+import { DEPLOY_STATUS } from "stackberth-common/schemas";
 import {
   deriveDeployState,
   shouldAdvanceDeployStatus,

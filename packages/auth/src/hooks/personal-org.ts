@@ -1,9 +1,6 @@
-import { getDb } from "@aliturki/stackberth-db";
-import {
-  member,
-  organization as orgTable,
-} from "@aliturki/stackberth-db/schema";
 import { createId } from "@paralleldrive/cuid2";
+import { getDb } from "@stackberth/db";
+import { member, organization as orgTable } from "@stackberth/db/schema";
 
 const PERSONAL_ORG_SLUG_MAX = 30;
 const FALLBACK_NAME = "Personal";

@@ -7,13 +7,13 @@
 // app) needs a real CF Zero Trust account + a test cluster and is NOT covered
 // here. Pure, no env gate.
 
-import type { CloudflareClient } from "@aliturki/stackberth-core/clients";
-import { cloudflare, k8s } from "@aliturki/stackberth-core/clients";
 import type {
   V1Deployment,
   V1Namespace,
   V1Secret,
 } from "@kubernetes/client-node";
+import type { CloudflareClient } from "stackberth-core/clients";
+import { cloudflare, k8s } from "stackberth-core/clients";
 import {
   resolveHostClusterTunnel,
   TUNNEL_ORIGIN,

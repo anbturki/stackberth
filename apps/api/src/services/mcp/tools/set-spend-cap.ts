@@ -1,6 +1,6 @@
-import { MCP_SCOPES } from "@aliturki/stackberth-common/constants";
-import { spendCapInputSchema } from "@aliturki/stackberth-common/schemas";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { MCP_SCOPES } from "stackberth-common/constants";
+import { spendCapInputSchema } from "stackberth-common/schemas";
 import { spendCapService } from "../../spend-cap.service";
 import type { McpContext } from "../context";
 import { runGuarded } from "./lib/guard";

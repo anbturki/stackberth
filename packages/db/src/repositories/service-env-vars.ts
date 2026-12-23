@@ -6,11 +6,8 @@
 // owns AAD construction + DEK unwrapping). This repo deals only in
 // ciphertext bytea.
 
-import type {
-  OrgId,
-  ServiceEnvVarSource,
-} from "@aliturki/stackberth-common/schemas";
 import { and, eq, inArray, sql } from "drizzle-orm";
+import type { OrgId, ServiceEnvVarSource } from "stackberth-common/schemas";
 import { getDb } from "../client";
 import {
   SERVICE_ENV_NOTIFY_CHANNEL,

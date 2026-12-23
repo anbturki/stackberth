@@ -1,4 +1,4 @@
-import { resolveNamespacePlanSafe } from "@aliturki/stackberth-common/schemas";
+import { resolveNamespacePlanSafe } from "stackberth-common/schemas";
 import { ConflictError } from "../../lib/errors";
 import type { PlanCatalogAdapter } from "./types";
 

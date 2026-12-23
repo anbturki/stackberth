@@ -1,6 +1,6 @@
-import { MCP_SCOPES } from "@aliturki/stackberth-common/constants";
-import { updateResourceOverridesInputSchema } from "@aliturki/stackberth-common/schemas";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { MCP_SCOPES } from "stackberth-common/constants";
+import { updateResourceOverridesInputSchema } from "stackberth-common/schemas";
 import { z } from "zod";
 import { clusterService } from "../../cluster.service";
 import type { McpContext } from "../context";

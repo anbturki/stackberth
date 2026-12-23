@@ -3,14 +3,14 @@
 // DATABASE_URL and BETTER_AUTH_SECRET.
 
 import { createHash, createHmac, randomBytes } from "node:crypto";
+import { getDb } from "@stackberth/db";
+import { oauthClient, session, user } from "@stackberth/db/schema";
+import { eq } from "drizzle-orm";
 import {
   COOKIE_PREFIX,
   MCP_CONSENT_PATH,
   MCP_SCOPES,
-} from "@aliturki/stackberth-common/constants";
-import { getDb } from "@aliturki/stackberth-db";
-import { oauthClient, session, user } from "@aliturki/stackberth-db/schema";
-import { eq } from "drizzle-orm";
+} from "stackberth-common/constants";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";
 const ORIGIN = process.env.STACKBERTH_PUBLIC_ORIGIN ?? BASE;

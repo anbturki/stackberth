@@ -1,3 +1,5 @@
+import { headers } from "next/headers";
+import { notFound } from "next/navigation";
 import {
   APISERVER_REACH_MODE_LABELS,
   type ApiServerReachMode,
@@ -6,14 +8,12 @@ import {
   CLUSTER_REACH_MODE_LABELS,
   type ClusterReachMode,
   type HostClusterBootstrapState,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 import type {
   ClusterTier,
   ResolvedNamespacePlan,
   ResourceOverrides,
-} from "@aliturki/stackberth-common/schemas";
-import { headers } from "next/headers";
-import { notFound } from "next/navigation";
+} from "stackberth-common/schemas";
 import { CompactPageHeader } from "@/components/compact-page-header";
 import { IdChip } from "@/components/id-chip";
 import { AddonsTable } from "@/features/admin-host-clusters/components/addons-table";

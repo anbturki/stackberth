@@ -1,4 +1,10 @@
-import { SLEEP_SCHEDULE } from "@aliturki/stackberth-common/constants";
+import {
+  type EnvironmentRow,
+  environmentsRepository,
+  type ProjectRow,
+  projectsRepository,
+} from "@stackberth/db";
+import { SLEEP_SCHEDULE } from "stackberth-common/constants";
 import {
   type CreateEnvironmentInput,
   type CreateProjectInput,
@@ -8,13 +14,7 @@ import {
   RESERVED_PROJECT_SLUGS,
   type UpdateEnvironmentInput,
   type UpdateProjectInput,
-} from "@aliturki/stackberth-common/schemas";
-import {
-  type EnvironmentRow,
-  environmentsRepository,
-  type ProjectRow,
-  projectsRepository,
-} from "@aliturki/stackberth-db";
+} from "stackberth-common/schemas";
 import { isUniqueViolation } from "../lib/db-errors";
 import { BadRequestError, ConflictError, NotFoundError } from "../lib/errors";
 

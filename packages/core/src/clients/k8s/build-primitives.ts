@@ -1,7 +1,6 @@
 // Build-path cluster primitives (namespace, quota/limits, PriorityClass,
 // node-sysctl DaemonSet) SSA-applied idempotently before the first build.
 
-import { TENANT_EGRESS_BLOCKED_CIDRS } from "@aliturki/stackberth-common/constants";
 import type {
   KubernetesObject,
   V1DaemonSet,
@@ -11,6 +10,7 @@ import type {
   V1PriorityClass,
   V1ResourceQuota,
 } from "@kubernetes/client-node";
+import { TENANT_EGRESS_BLOCKED_CIDRS } from "stackberth-common/constants";
 import { apply } from "./apply";
 import type { K8sClient } from "./client";
 

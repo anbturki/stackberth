@@ -1,6 +1,6 @@
-import { MCP_SCOPES } from "@aliturki/stackberth-common/constants";
-import { updateHostClusterInputSchema } from "@aliturki/stackberth-common/schemas";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { MCP_SCOPES } from "stackberth-common/constants";
+import { updateHostClusterInputSchema } from "stackberth-common/schemas";
 import { z } from "zod";
 import { hostClusterService } from "../../host-cluster.service";
 import type { McpContext } from "../context";

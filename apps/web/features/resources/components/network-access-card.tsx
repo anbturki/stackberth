@@ -1,12 +1,12 @@
 "use client";
 
+import { useState } from "react";
+import { toast } from "sonner";
 import {
   type ManagedService,
   NETWORK_SCOPES,
   type NetworkScope,
-} from "@aliturki/stackberth-common/schemas";
-import { useState } from "react";
-import { toast } from "sonner";
+} from "stackberth-common/schemas";
 import { FormSelect } from "@/components/forms/form-select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";

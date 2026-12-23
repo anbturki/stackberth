@@ -1,6 +1,7 @@
 // Docker Distribution Token Auth spec: https://distribution.github.io/distribution/spec/auth/token/
-import { registry } from "@aliturki/stackberth-core/clients";
+
 import { Elysia } from "elysia";
+import { registry } from "stackberth-core/clients";
 import { hostClusterRowForOrg } from "../lib/host-cluster-registry";
 import { resolveRegistry } from "../services/registry";
 

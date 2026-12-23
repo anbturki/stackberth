@@ -16,7 +16,7 @@ mock.module("./service-deploy.service", () => ({
   buildIngressHost: () => "app-x.example.com",
 }));
 
-mock.module("@aliturki/stackberth-common/config", () => ({
+mock.module("stackberth-common/config", () => ({
   config: {
     CF_TUNNEL_API_TOKEN: "tok",
     CF_ACCOUNT_API_TOKEN: undefined,
@@ -27,7 +27,7 @@ mock.module("@aliturki/stackberth-common/config", () => ({
   },
 }));
 
-mock.module("@aliturki/stackberth-db", () => ({
+mock.module("@stackberth/db", () => ({
   servicesRepository: {
     getById: async () => serviceRow,
     update: async (...args: unknown[]) => updateImpl(...args),
@@ -44,7 +44,7 @@ class FakeCloudflareHttpError extends Error {
   }
 }
 
-mock.module("@aliturki/stackberth-core/clients", () => ({
+mock.module("stackberth-core/clients", () => ({
   cloudflare: {
     createCloudflareClient: () => ({}),
     createCustomHostname: async () => createdHostname,

@@ -1,6 +1,6 @@
-import type { Service } from "@aliturki/stackberth-common/schemas";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import type { Service } from "stackberth-common/schemas";
 import { SourceView } from "@/features/source";
 import { getProjectBySlug, listServices } from "@/lib/api-client";
 

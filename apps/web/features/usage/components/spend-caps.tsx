@@ -1,17 +1,11 @@
 "use client";
 
-import {
-  METER_KIND_UNITS,
-  type MeterKind,
-} from "@aliturki/stackberth-common/constants";
-import type {
-  MeterView,
-  SpendCapView,
-} from "@aliturki/stackberth-common/schemas";
 import { Plus, X } from "lucide-react";
 import { useState } from "react";
 import { Controller } from "react-hook-form";
 import { toast } from "sonner";
+import { METER_KIND_UNITS, type MeterKind } from "stackberth-common/constants";
+import type { MeterView, SpendCapView } from "stackberth-common/schemas";
 import { z } from "zod";
 import { FormError } from "@/components/forms/form-error";
 import { Badge } from "@/components/ui/badge";

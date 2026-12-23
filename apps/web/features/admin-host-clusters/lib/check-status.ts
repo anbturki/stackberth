@@ -1,4 +1,4 @@
-import type { CheckStatus } from "@aliturki/stackberth-common/constants";
+import type { CheckStatus } from "stackberth-common/constants";
 import type { StatusTone } from "@/components/common/status-tone";
 
 export const CHECK_STATUS_TONE: Record<CheckStatus, StatusTone> = {

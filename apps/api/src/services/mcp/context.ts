@@ -1,10 +1,10 @@
-import type { McpSession } from "@aliturki/stackberth-auth/mcp";
+import type { McpSession } from "@stackberth/auth/mcp";
+import { usersRepository } from "@stackberth/db";
 import {
   PLATFORM_ADMIN_ROLE,
   PLATFORM_USER_ROLE,
   type PlatformRole,
-} from "@aliturki/stackberth-common/constants";
-import { usersRepository } from "@aliturki/stackberth-db";
+} from "stackberth-common/constants";
 import { mcpWorkspaceService } from "../mcp-workspace.service";
 
 // organizationId is null until the user selects a workspace; platformRole is

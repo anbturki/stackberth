@@ -9,7 +9,7 @@ export type AddonExtraManifests = {
   waitFor?: string;
 };
 
-import type { HostClusterRow } from "@aliturki/stackberth-db";
+import type { HostClusterRow } from "@stackberth/db";
 
 export type AddonPreInstallSecret = {
   name: string;

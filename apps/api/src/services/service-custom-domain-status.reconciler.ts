@@ -4,8 +4,8 @@
 // (event-driven would replace this if a webhook lands). Fail-safe: no-op when
 // the app zone token is unset.
 
-import { cloudflare } from "@aliturki/stackberth-core/clients";
-import { servicesRepository } from "@aliturki/stackberth-db";
+import { servicesRepository } from "@stackberth/db";
+import { cloudflare } from "stackberth-core/clients";
 import { errorMessage } from "../lib/errors";
 import {
   readCustomDomainEnv,

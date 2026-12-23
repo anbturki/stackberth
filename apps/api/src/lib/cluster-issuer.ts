@@ -1,8 +1,8 @@
-import { config } from "@aliturki/stackberth-common/config";
+import { config } from "stackberth-common/config";
 import {
   CLUSTER_ISSUERS,
   type ClusterIssuer,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 
 // The cert-manager addon installs the DNS-01 issuers only when a CF token is
 // wired (see coreAddonValues); without it only the HTTP-01 pair exists. Pick the

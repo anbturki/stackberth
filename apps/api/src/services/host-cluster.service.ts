@@ -1,11 +1,18 @@
-import { config } from "@aliturki/stackberth-common/config";
+import {
+  clusterNodesRepository,
+  type HostClusterRow,
+  hostClustersRepository,
+  tenantsRepository,
+} from "@stackberth/db";
+import { decryptPayload, encryptPayload } from "@stackberth/db/crypto";
+import { config } from "stackberth-common/config";
 import {
   APISERVER_REACH_MODE,
   CLUSTER_REACH_MODE,
   HOST_CLUSTER_BOOTSTRAP_STATE,
   TAILSCALE_OPERATOR_PROXY_TAG,
   TAILSCALE_OPERATOR_TAG,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 import {
   type AttachKubeconfigInput,
   CLUSTER_TIER,
@@ -17,16 +24,9 @@ import {
   type HostClusterDeleteReport,
   type ResourceOverrides,
   type UpdateHostClusterInput,
-} from "@aliturki/stackberth-common/schemas";
-import { tailscale } from "@aliturki/stackberth-core/clients";
-import { overrideFloorViolation } from "@aliturki/stackberth-core/manifest";
-import {
-  clusterNodesRepository,
-  type HostClusterRow,
-  hostClustersRepository,
-  tenantsRepository,
-} from "@aliturki/stackberth-db";
-import { decryptPayload, encryptPayload } from "@aliturki/stackberth-db/crypto";
+} from "stackberth-common/schemas";
+import { tailscale } from "stackberth-core/clients";
+import { overrideFloorViolation } from "stackberth-core/manifest";
 import { isUniqueViolation } from "../lib/db-errors";
 import {
   BadRequestError,

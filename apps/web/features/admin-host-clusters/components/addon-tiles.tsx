@@ -1,9 +1,9 @@
 "use client";
 
-import type { HostClusterAddonKind } from "@aliturki/stackberth-common/constants";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
+import type { HostClusterAddonKind } from "stackberth-common/constants";
 import { installAddonAction } from "@/app/(admin)/admin/host-clusters/[id]/actions";
 import { Button } from "@/components/ui/button";
 import { AddonForm, NEEDS_INPUT } from "./addon-forms";

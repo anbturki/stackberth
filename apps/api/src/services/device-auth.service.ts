@@ -1,16 +1,16 @@
-import { auth } from "@aliturki/stackberth-auth";
-import { HOST_CLUSTER_BOOTSTRAP_STATE } from "@aliturki/stackberth-common/constants";
-import {
-  CLUSTER_NODE_ROLE,
-  type ClusterNodeRole,
-  type PreflightSummary,
-} from "@aliturki/stackberth-common/schemas";
+import { auth } from "@stackberth/auth";
 import {
   clusterBootstrapTokensRepository,
   deviceAuthIntentsRepository,
   deviceCodesRepository,
   hostClustersRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { HOST_CLUSTER_BOOTSTRAP_STATE } from "stackberth-common/constants";
+import {
+  CLUSTER_NODE_ROLE,
+  type ClusterNodeRole,
+  type PreflightSummary,
+} from "stackberth-common/schemas";
 import { BadRequestError, NotFoundError } from "../lib/errors";
 
 const BOOTSTRAP_TOKEN_TTL_MS = 60 * 60 * 1000;

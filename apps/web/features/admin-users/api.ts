@@ -1,4 +1,4 @@
-import type { PlatformRole } from "@aliturki/stackberth-common/constants";
+import type { PlatformRole } from "stackberth-common/constants";
 import { authClient } from "@/lib/auth-client";
 
 export type AdminUser = {

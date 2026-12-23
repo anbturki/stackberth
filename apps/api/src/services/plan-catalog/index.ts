@@ -1,8 +1,8 @@
 import {
   PLAN_CATALOG_KIND,
   type PlanCatalogKind,
-} from "@aliturki/stackberth-common/constants";
-import type { ResolvedNamespacePlan } from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/constants";
+import type { ResolvedNamespacePlan } from "stackberth-common/schemas";
 import { ConflictError } from "../../lib/errors";
 import { platformDefaultPlanCatalog } from "./platform-default";
 import type { PlanCatalogContext } from "./types";

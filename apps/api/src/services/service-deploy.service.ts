@@ -1,30 +1,4 @@
 import { createHash } from "node:crypto";
-import { SERVICE_CUSTOM_DOMAIN_STATUS } from "@aliturki/stackberth-common/constants";
-import {
-  BUILD_STEP_STATUS,
-  DEPLOY_KIND,
-  DEPLOY_STATUS,
-  DEPLOY_STEP_ORDINAL,
-  type DeployServiceInput,
-  NETWORK_SCOPES,
-  networkScopeSchema,
-  type OrgId,
-  PRODUCTION_ENV_SLUG,
-  RUN_STEP_ORDINAL,
-  SERVICE_BUILDER,
-  SERVICE_ENV_VAR_SCOPE,
-  SOURCE_KIND,
-} from "@aliturki/stackberth-common/schemas";
-import { k8s } from "@aliturki/stackberth-core/clients";
-import {
-  type AppliedManifests,
-  applyServiceManifests,
-  DEFAULT_HPA_TARGET_CPU,
-  DEFAULT_REPLICAS,
-  deriveDeployState,
-  type ServiceManifestInput,
-  shouldAdvanceDeployStatus,
-} from "@aliturki/stackberth-core/manifest";
 import {
   buildStepsRepository,
   decryptValue,
@@ -39,7 +13,33 @@ import {
   servicesRepository,
   tenantsRepository,
   unwrapOrgDek,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { SERVICE_CUSTOM_DOMAIN_STATUS } from "stackberth-common/constants";
+import {
+  BUILD_STEP_STATUS,
+  DEPLOY_KIND,
+  DEPLOY_STATUS,
+  DEPLOY_STEP_ORDINAL,
+  type DeployServiceInput,
+  NETWORK_SCOPES,
+  networkScopeSchema,
+  type OrgId,
+  PRODUCTION_ENV_SLUG,
+  RUN_STEP_ORDINAL,
+  SERVICE_BUILDER,
+  SERVICE_ENV_VAR_SCOPE,
+  SOURCE_KIND,
+} from "stackberth-common/schemas";
+import { k8s } from "stackberth-core/clients";
+import {
+  type AppliedManifests,
+  applyServiceManifests,
+  DEFAULT_HPA_TARGET_CPU,
+  DEFAULT_REPLICAS,
+  deriveDeployState,
+  type ServiceManifestInput,
+  shouldAdvanceDeployStatus,
+} from "stackberth-core/manifest";
 import { ConflictError, errorMessage, NotFoundError } from "../lib/errors";
 import { toTenantFailureMessage } from "../lib/failure-message";
 import {

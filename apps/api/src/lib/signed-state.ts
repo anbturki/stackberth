@@ -7,7 +7,7 @@
 // need JWS headers or alg negotiation - one signer, one alg.
 
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { config } from "@aliturki/stackberth-common/config";
+import { config } from "stackberth-common/config";
 
 const ALG = "sha256";
 

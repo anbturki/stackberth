@@ -1,5 +1,5 @@
-import type { Service } from "@aliturki/stackberth-common/schemas";
 import { FileText, FolderGit2, GitBranch, Package } from "lucide-react";
+import type { Service } from "stackberth-common/schemas";
 import { isUploadSource } from "../source-ref";
 
 export function ServiceSourceCard({ service }: { service: Service }) {

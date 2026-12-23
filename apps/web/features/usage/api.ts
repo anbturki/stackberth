@@ -1,9 +1,9 @@
-import type { MeterKind } from "@aliturki/stackberth-common/constants";
+import type { MeterKind } from "stackberth-common/constants";
 import type {
   LimitIncreaseRequestInput,
   SpendCapInput,
   WorkspaceUsage,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import {
   getWorkspaceUsage,
   removeSpendCap,

@@ -1,8 +1,8 @@
 "use client";
 
-import type { ManagedService } from "@aliturki/stackberth-common/schemas";
 import { useState } from "react";
 import { toast } from "sonner";
+import type { ManagedService } from "stackberth-common/schemas";
 import { KvField, KvSecretField } from "@/components/common/kv-field";
 import { SectionHeader } from "@/components/page/section";
 import { getManagedServiceCredentials } from "@/lib/api-client";

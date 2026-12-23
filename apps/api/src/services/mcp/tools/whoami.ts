@@ -1,5 +1,5 @@
-import { organizationsRepository } from "@aliturki/stackberth-db";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { organizationsRepository } from "@stackberth/db";
 import { capabilities } from "../capability";
 import type { McpContext } from "../context";
 import { runGuarded } from "./lib/guard";

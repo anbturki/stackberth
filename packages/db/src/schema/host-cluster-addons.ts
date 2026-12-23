@@ -1,8 +1,3 @@
-import {
-  ADDON_STATE,
-  HOST_CLUSTER_ADDON_KINDS,
-  HOST_CLUSTER_ADDON_STATES,
-} from "@aliturki/stackberth-common/constants";
 import { createId } from "@paralleldrive/cuid2";
 import { sql } from "drizzle-orm";
 import {
@@ -14,6 +9,11 @@ import {
   timestamp,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
+import {
+  ADDON_STATE,
+  HOST_CLUSTER_ADDON_KINDS,
+  HOST_CLUSTER_ADDON_STATES,
+} from "stackberth-common/constants";
 import { hostCluster } from "./host-clusters";
 
 export const hostClusterAddon = pgTable(

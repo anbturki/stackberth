@@ -1,7 +1,7 @@
 import {
   CLUSTER_REACH_MODE,
   DOCTOR_CATEGORY,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 import { errorMessage } from "../lib/errors";
 import { platformConfigChecks } from "../lib/platform-config-preflight";
 import { reconcileClusterNodes } from "./cluster-node-status-informer.service";

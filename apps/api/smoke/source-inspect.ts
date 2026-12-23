@@ -5,8 +5,8 @@
 // "no Dockerfile" fallback. Pure (no network/DB), so it always runs (no env
 // gate).
 
-import { SOURCE_ARCHIVE_FORMAT } from "@aliturki/stackberth-common/schemas";
 import { gzipSync, strToU8, zipSync } from "fflate";
+import { SOURCE_ARCHIVE_FORMAT } from "stackberth-common/schemas";
 import { DEFAULT_PORT, inspectArchive } from "../src/lib/inspect-archive";
 
 function assert(cond: unknown, msg: string): asserts cond {

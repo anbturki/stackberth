@@ -6,9 +6,9 @@
 // Run inside the api container:
 //   docker compose exec -T api bun apps/api/smoke/tenant-subdomain.ts
 
-import { config } from "@aliturki/stackberth-common/config";
-import { clients } from "@aliturki/stackberth-core";
-import { closeDb, tenantsRepository } from "@aliturki/stackberth-db";
+import { closeDb, tenantsRepository } from "@stackberth/db";
+import { config } from "stackberth-common/config";
+import { clients } from "stackberth-core";
 import { tenantService } from "../src/services/tenant.service";
 
 const SUFFIX = "smoke-tenant-sub";

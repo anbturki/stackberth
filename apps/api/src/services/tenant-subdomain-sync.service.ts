@@ -1,10 +1,10 @@
-import { config } from "@aliturki/stackberth-common/config";
-import { clients } from "@aliturki/stackberth-core";
 import {
   ADVISORY_LOCK_KEYS,
   tenantsRepository,
   withBlockingAdvisoryLock,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { config } from "stackberth-common/config";
+import { clients } from "stackberth-core";
 import {
   safeDeleteDnsRecord,
   safeListDnsRecordsByName,

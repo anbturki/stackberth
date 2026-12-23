@@ -1,4 +1,4 @@
-import { membersRepository } from "@aliturki/stackberth-db";
+import { membersRepository } from "@stackberth/db";
 
 export type WorkspaceSummary = {
   organizationId: string;

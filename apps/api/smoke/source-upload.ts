@@ -5,14 +5,14 @@
 //   3. head -> verifies the object size matches what we sent
 //   4. delete -> head again returns null (cleaned up)
 //
-// No console API / auth needed - it drives the @aliturki/stackberth-core port. Idempotent:
+// No console API / auth needed - it drives the stackberth-core port. Idempotent:
 // a fresh random key each run, deleted at the end.
 //
 // Required env (exits 78 / skip if unset):
 //   SOURCE_ARCHIVE_ENDPOINT, SOURCE_ARCHIVE_BUCKET,
 //   SOURCE_ARCHIVE_ACCESS_KEY_ID, SOURCE_ARCHIVE_SECRET_ACCESS_KEY
 
-import { sourceStore } from "@aliturki/stackberth-core/clients";
+import { sourceStore } from "stackberth-core/clients";
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) throw new Error(msg);

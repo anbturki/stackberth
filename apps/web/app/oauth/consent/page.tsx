@@ -1,9 +1,6 @@
-import {
-  MCP_SCOPES,
-  type McpScope,
-} from "@aliturki/stackberth-common/constants";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { MCP_SCOPES, type McpScope } from "stackberth-common/constants";
 import { AuthShell } from "@/components/layout/auth-shell";
 import { api } from "@/lib/api-client";
 import { getSessionWithOrg } from "@/lib/auth-client";

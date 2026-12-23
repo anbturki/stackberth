@@ -1,17 +1,17 @@
 import {
-  type OrgId,
-  TEMPLATE_ATTACH_TARGET_KIND,
-  type TemplateAttachTarget,
-  type TemplateSpec,
-} from "@aliturki/stackberth-common/schemas";
-import {
   encryptValue,
   type ServiceRow,
   serviceEnvVarsRepository,
   type TemplateInstanceRow,
   templateInstancesRepository,
   unwrapOrgDek,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import {
+  type OrgId,
+  TEMPLATE_ATTACH_TARGET_KIND,
+  type TemplateAttachTarget,
+  type TemplateSpec,
+} from "stackberth-common/schemas";
 
 export function resolveServiceAttachTargets(
   row: TemplateInstanceRow,

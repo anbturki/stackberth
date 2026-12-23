@@ -1,3 +1,4 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
   BulkPasteEnvironmentEnvVarsInput,
   BulkPasteProjectEnvVarsInput,
@@ -5,8 +6,7 @@ import type {
   ProjectEnvVar,
   PutEnvironmentEnvVarsInput,
   PutProjectEnvVarsInput,
-} from "@aliturki/stackberth-common/schemas";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+} from "stackberth-common/schemas";
 import {
   bulkPasteEnvironmentEnvVars,
   bulkPasteProjectEnvVars,

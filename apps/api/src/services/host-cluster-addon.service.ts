@@ -1,19 +1,19 @@
-import { config } from "@aliturki/stackberth-common/config";
-import {
-  ADDON_STATE,
-  type HostClusterAddonKind,
-  RECOMMENDED_NO_INPUT_ADDONS,
-  requiredHostClusterAddons,
-} from "@aliturki/stackberth-common/constants";
-import type { InstallAddonInput } from "@aliturki/stackberth-common/schemas";
-import { helm } from "@aliturki/stackberth-core/clients";
 import {
   type HostClusterAddonEventRow,
   type HostClusterAddonRow,
   hostClusterAddonEventsRepository,
   hostClusterAddonsRepository,
   hostClustersRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { config } from "stackberth-common/config";
+import {
+  ADDON_STATE,
+  type HostClusterAddonKind,
+  RECOMMENDED_NO_INPUT_ADDONS,
+  requiredHostClusterAddons,
+} from "stackberth-common/constants";
+import type { InstallAddonInput } from "stackberth-common/schemas";
+import { helm } from "stackberth-core/clients";
 import { isUniqueViolation } from "../lib/db-errors";
 import { BadRequestError, errorMessage, NotFoundError } from "../lib/errors";
 import {

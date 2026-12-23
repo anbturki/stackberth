@@ -16,6 +16,12 @@
 // owner-refs requires a post-create patch (chicken-egg: Secret must
 // exist before Pod can mount it); deferred to a follow-up.
 
+import type {
+  V1Container,
+  V1Job,
+  V1Pod,
+  V1Volume,
+} from "@kubernetes/client-node";
 import {
   ARCHIVE_IGNORED_DIRS,
   ARCHIVE_JUNK_DS_STORE,
@@ -23,13 +29,7 @@ import {
   SOURCE_ARCHIVE_FORMAT,
   SOURCE_KIND,
   type SourceArchiveFormat,
-} from "@aliturki/stackberth-common/schemas";
-import type {
-  V1Container,
-  V1Job,
-  V1Pod,
-  V1Volume,
-} from "@kubernetes/client-node";
+} from "stackberth-common/schemas";
 import { isNotFound } from "./apply";
 import { BUILD_CPU_REQUEST } from "./build-primitives";
 import type { K8sClient } from "./client";
@@ -225,13 +225,13 @@ function fetchSourceInitContainer(input: UploadBuildInput): V1Container {
         // litter); drop both before the single-wrapper-dir check below, or
         // the extra top-level entry defeats the count and the Dockerfile
         // stays nested. Markers shared with the upload inspector so build +
-        // detection agree (@aliturki/stackberth-common ARCHIVE_JUNK_*).
+        // detection agree (stackberth-common ARCHIVE_JUNK_*).
         `rm -rf ${ARCHIVE_JUNK_MACOSX_DIR}`,
         `find . -name ${ARCHIVE_JUNK_DS_STORE} -delete 2>/dev/null || true`,
         // Drop regenerated/VCS dirs (node_modules, .git) at any depth: they
         // bloat the context and can ship wrong-arch binaries the build is
         // meant to produce. Same set as the upload inspector so detected
-        // paths match what the build sees (@aliturki/stackberth-common ARCHIVE_IGNORED_DIRS).
+        // paths match what the build sees (stackberth-common ARCHIVE_IGNORED_DIRS).
         ...ARCHIVE_IGNORED_DIRS.map(
           (d) =>
             `find . -type d -name ${d} -prune -exec rm -rf {} + 2>/dev/null || true`,

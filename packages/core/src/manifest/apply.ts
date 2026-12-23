@@ -1,5 +1,5 @@
-import { NETWORK_SCOPES } from "@aliturki/stackberth-common/schemas";
 import type { KubernetesObject } from "@kubernetes/client-node";
+import { NETWORK_SCOPES } from "stackberth-common/schemas";
 import type { K8sClient } from "../clients/k8s";
 import {
   apply,

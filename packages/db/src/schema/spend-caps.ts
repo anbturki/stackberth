@@ -1,4 +1,3 @@
-import type { MeterKind } from "@aliturki/stackberth-common/constants";
 import { createId } from "@paralleldrive/cuid2";
 import {
   boolean,
@@ -9,6 +8,7 @@ import {
   timestamp,
   unique,
 } from "drizzle-orm/pg-core";
+import type { MeterKind } from "stackberth-common/constants";
 import { organization } from "./auth";
 
 // A tenant's self-imposed spend cap on one meter (Vercel spend-management model,

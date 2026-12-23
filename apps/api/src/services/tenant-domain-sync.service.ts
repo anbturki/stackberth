@@ -1,9 +1,9 @@
-import { clients } from "@aliturki/stackberth-core";
 import {
   ADVISORY_LOCK_KEYS,
   tenantsRepository,
   withBlockingAdvisoryLock,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { clients } from "stackberth-core";
 
 const HTTP_NOT_FOUND = 404;
 

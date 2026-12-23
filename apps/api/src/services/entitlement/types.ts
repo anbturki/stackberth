@@ -1,5 +1,5 @@
-import type { GrantSet } from "@aliturki/stackberth-common/schemas";
-import type { HostClusterRow } from "@aliturki/stackberth-db";
+import type { HostClusterRow } from "@stackberth/db";
+import type { GrantSet } from "stackberth-common/schemas";
 
 // What an entitlement adapter needs to resolve a tenant's metered grants: the
 // tenant's active host cluster, which carries the plan tier (1:1 per tenant) the

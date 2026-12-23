@@ -1,6 +1,6 @@
-import { MCP_SCOPES } from "@aliturki/stackberth-common/constants";
-import { createEnvironmentInputSchema } from "@aliturki/stackberth-common/schemas";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { MCP_SCOPES } from "stackberth-common/constants";
+import { createEnvironmentInputSchema } from "stackberth-common/schemas";
 import { z } from "zod";
 import { projectService } from "../../project.service";
 import type { McpContext } from "../context";

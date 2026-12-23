@@ -1,6 +1,6 @@
-import { MCP_SCOPES } from "@aliturki/stackberth-common/constants";
-import { github } from "@aliturki/stackberth-core/clients";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { MCP_SCOPES } from "stackberth-common/constants";
+import { github } from "stackberth-core/clients";
 import { z } from "zod";
 import { githubService } from "../../github.service";
 import type { McpContext } from "../context";

@@ -1,7 +1,7 @@
 "use client";
 
-import { STACKBERTH_INTERNAL_SUFFIX } from "@aliturki/stackberth-common/constants";
-import { deriveProjectSlug } from "@aliturki/stackberth-common/schemas";
+import { STACKBERTH_INTERNAL_SUFFIX } from "stackberth-common/constants";
+import { deriveProjectSlug } from "stackberth-common/schemas";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 

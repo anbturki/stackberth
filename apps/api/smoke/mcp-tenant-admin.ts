@@ -12,14 +12,14 @@
 // Idempotent: seeds by stable id / slug prefix, cleans by cascade. Needs
 // DATABASE_URL + STACKBERTH_CREDENTIALS_ENC_KEY (keyring provisioning on create).
 
+import { closeDb, getDb } from "@stackberth/db";
+import { tenant, user } from "@stackberth/db/schema";
+import { eq, like } from "drizzle-orm";
 import {
   MCP_SCOPES,
   PLATFORM_ADMIN_ROLE,
   PLATFORM_USER_ROLE,
-} from "@aliturki/stackberth-common/constants";
-import { closeDb, getDb } from "@aliturki/stackberth-db";
-import { tenant, user } from "@aliturki/stackberth-db/schema";
-import { eq, like } from "drizzle-orm";
+} from "stackberth-common/constants";
 import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";

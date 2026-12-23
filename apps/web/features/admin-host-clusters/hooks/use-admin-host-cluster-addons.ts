@@ -1,8 +1,8 @@
+import { useQuery } from "@tanstack/react-query";
 import {
   ADDON_STATE,
   type HostClusterAddonState,
-} from "@aliturki/stackberth-common/constants";
-import { useQuery } from "@tanstack/react-query";
+} from "stackberth-common/constants";
 import { hostClustersApi, hostClustersKeys } from "../api";
 
 const POLL_INTERVAL_MS = 2_000;

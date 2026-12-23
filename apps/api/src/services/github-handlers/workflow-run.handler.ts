@@ -12,12 +12,9 @@
 // before the workflow_run completed event arrived, or the service
 // doesn't watch this branch.
 
-import { DEPLOY_STATUS } from "@aliturki/stackberth-common/schemas";
-import type { GithubWebhookEventRow } from "@aliturki/stackberth-db";
-import {
-  serviceDeploysRepository,
-  servicesRepository,
-} from "@aliturki/stackberth-db";
+import type { GithubWebhookEventRow } from "@stackberth/db";
+import { serviceDeploysRepository, servicesRepository } from "@stackberth/db";
+import { DEPLOY_STATUS } from "stackberth-common/schemas";
 import { githubStatusService } from "../github-status.service";
 
 type WorkflowRunPayload = {

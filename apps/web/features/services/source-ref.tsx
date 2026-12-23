@@ -1,8 +1,5 @@
-import {
-  SOURCE_KIND,
-  type SourceKind,
-} from "@aliturki/stackberth-common/schemas";
 import { Package } from "lucide-react";
+import { SOURCE_KIND, type SourceKind } from "stackberth-common/schemas";
 
 export function isUploadSource(kind: SourceKind): boolean {
   return kind === SOURCE_KIND.UPLOAD;

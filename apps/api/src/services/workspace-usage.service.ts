@@ -6,14 +6,11 @@
 // while the workspace is still provisioning (no active host), mirroring
 // workspace-limits.service so the consumer shows "being provisioned".
 
-import type {
-  OrgId,
-  WorkspaceUsage,
-} from "@aliturki/stackberth-common/schemas";
+import type { OrgId, WorkspaceUsage } from "stackberth-common/schemas";
 import {
   assembleMeterViews,
   countMetersNearLimit,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import { resolveEntitlement } from "./entitlement";
 import { spendCapService } from "./spend-cap.service";
 import { usageService } from "./usage.service";

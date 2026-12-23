@@ -7,12 +7,9 @@
 // today (default OFF - nothing runs on a timer yet), with an opt-in periodic tick
 // as a pure add later.
 
-import type { MeterKind } from "@aliturki/stackberth-common/constants";
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
-import {
-  servicesRepository,
-  spendCapsRepository,
-} from "@aliturki/stackberth-db";
+import { servicesRepository, spendCapsRepository } from "@stackberth/db";
+import type { MeterKind } from "stackberth-common/constants";
+import type { OrgId } from "stackberth-common/schemas";
 import { errorMessage } from "../lib/errors";
 import { serviceDeployService } from "./service-deploy.service";
 import { spendCapService } from "./spend-cap.service";

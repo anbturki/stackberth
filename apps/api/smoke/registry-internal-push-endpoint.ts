@@ -7,7 +7,7 @@
 // HTTPS to a plain-HTTP endpoint and fail silently. This locks the coupling.
 // Pure (no DB/network).
 
-import { k8s } from "@aliturki/stackberth-core/clients";
+import { k8s } from "stackberth-core/clients";
 import { ZOT_INTERNAL_ENDPOINT } from "../src/services/addons/zot-service";
 
 const { isInternalRegistryRef } = k8s;

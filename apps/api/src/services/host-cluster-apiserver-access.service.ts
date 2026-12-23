@@ -1,11 +1,8 @@
-import { config } from "@aliturki/stackberth-common/config";
-import { APISERVER_REACH_MODE } from "@aliturki/stackberth-common/constants";
-import { cloudflare } from "@aliturki/stackberth-core/clients";
-import {
-  type HostClusterRow,
-  hostClustersRepository,
-} from "@aliturki/stackberth-db";
-import { encryptPayload } from "@aliturki/stackberth-db/crypto";
+import { type HostClusterRow, hostClustersRepository } from "@stackberth/db";
+import { encryptPayload } from "@stackberth/db/crypto";
+import { config } from "stackberth-common/config";
+import { APISERVER_REACH_MODE } from "stackberth-common/constants";
+import { cloudflare } from "stackberth-core/clients";
 import { apiserverTunnelHost } from "../lib/apiserver-host";
 import {
   safeDeleteDnsRecord,

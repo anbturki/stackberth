@@ -1,6 +1,6 @@
-import type { TenantBrand } from "@aliturki/stackberth-common/schemas";
 import { headers } from "next/headers";
 import { cache } from "react";
+import type { TenantBrand } from "stackberth-common/schemas";
 import { config } from "@/lib/config";
 
 export type ResolvedTenant = {
@@ -9,8 +9,8 @@ export type ResolvedTenant = {
 };
 
 // Resolve the tenant brand by asking the API (server-to-server over HTTP).
-// The web app is UI-only: it never imports backend packages (@aliturki/stackberth-core,
-// @aliturki/stackberth-db) - tenant resolution, DB access, and SDKs all live behind the
+// The web app is UI-only: it never imports backend packages (stackberth-core,
+// @stackberth/db) - tenant resolution, DB access, and SDKs all live behind the
 // API. React's cache() dedupes this call within a single server render so
 // layout + page + children share one lookup; the API caches per-host.
 const resolveBrand = cache(async (): Promise<TenantBrand | null> => {

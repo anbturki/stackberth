@@ -1,7 +1,7 @@
 import type {
   CreateHostClusterInput,
   UpdateHostClusterInput,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import {
   createAdminHostCluster,
   deleteAdminHostCluster,

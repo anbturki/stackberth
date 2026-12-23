@@ -4,13 +4,10 @@
 // Deployment references this Secret by name; this reconciler makes that
 // reference resolve and rotates the 24h token every 30 min.
 
-import { HOST_CLUSTER_BOOTSTRAP_STATE } from "@aliturki/stackberth-common/constants";
-import { k8s } from "@aliturki/stackberth-core/clients";
-import { NAMESPACE_ORG_LABEL } from "@aliturki/stackberth-core/manifest";
-import {
-  type HostClusterRow,
-  hostClustersRepository,
-} from "@aliturki/stackberth-db";
+import { type HostClusterRow, hostClustersRepository } from "@stackberth/db";
+import { HOST_CLUSTER_BOOTSTRAP_STATE } from "stackberth-common/constants";
+import { k8s } from "stackberth-core/clients";
+import { NAMESPACE_ORG_LABEL } from "stackberth-core/manifest";
 import { errorMessage } from "../lib/errors";
 import { getHostClusterRegistry } from "../lib/host-cluster-registry";
 import { ensurePullSecret, resolveRegistry } from "./registry";

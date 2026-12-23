@@ -1,20 +1,20 @@
 import {
+  clusterBootstrapEventsRepository,
+  hostClustersRepository,
+} from "@stackberth/db";
+import { Elysia } from "elysia";
+import {
   type HostClusterAddonKind,
   requiredHostClusterAddons,
   VISIBLE_HOST_CLUSTER_ADDONS,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 import {
   attachKubeconfigInputSchema,
   createHostClusterInputSchema,
   hostClusterDeleteReportSchema,
   installAddonInputSchema,
   updateHostClusterInputSchema,
-} from "@aliturki/stackberth-common/schemas";
-import {
-  clusterBootstrapEventsRepository,
-  hostClustersRepository,
-} from "@aliturki/stackberth-db";
-import { Elysia } from "elysia";
+} from "stackberth-common/schemas";
 import * as z from "zod";
 import { errorMessage, NotFoundError } from "../../lib/errors";
 import {

@@ -1,9 +1,9 @@
+import type { TenantRow } from "@stackberth/db";
 import {
   PLATFORM_BRAND_NAME,
   PLATFORM_TENANT_ID,
   PROJECT_URL,
-} from "@aliturki/stackberth-common/constants";
-import type { TenantRow } from "@aliturki/stackberth-db";
+} from "stackberth-common/constants";
 import { escapeHtml } from "./escape";
 
 export const OTP_EMAIL_TYPES = [

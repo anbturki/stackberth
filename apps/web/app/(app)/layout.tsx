@@ -1,7 +1,7 @@
-import { PLATFORM_ADMIN_ROLE } from "@aliturki/stackberth-common/constants";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
+import { PLATFORM_ADMIN_ROLE } from "stackberth-common/constants";
 import { CommandPalette } from "@/components/layout/command-palette";
 import { PoweredByFooter } from "@/components/layout/poweredby-footer";
 import { TenantBrandProvider } from "@/components/tenant/tenant-brand-provider";

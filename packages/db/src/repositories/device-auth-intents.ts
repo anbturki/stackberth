@@ -1,5 +1,5 @@
-import type { PreflightSummary } from "@aliturki/stackberth-common/schemas";
 import { and, eq, gt, sql } from "drizzle-orm";
+import type { PreflightSummary } from "stackberth-common/schemas";
 import { getDb } from "../client";
 import { deviceAuthIntent } from "../schema/device-auth-intents";
 

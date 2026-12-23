@@ -1,3 +1,13 @@
+import { createId } from "@paralleldrive/cuid2";
+import { sql } from "drizzle-orm";
+import {
+  index,
+  jsonb,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+} from "drizzle-orm/pg-core";
 import {
   APISERVER_REACH_MODE_DEFAULT,
   type ApiServerReachMode,
@@ -9,22 +19,12 @@ import {
   type HostClusterBootstrapState,
   REGISTRY_MODE,
   type RegistryMode,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 import {
   CLUSTER_TIER,
   type ClusterTier,
   type ResourceOverrides,
-} from "@aliturki/stackberth-common/schemas";
-import { createId } from "@paralleldrive/cuid2";
-import { sql } from "drizzle-orm";
-import {
-  index,
-  jsonb,
-  pgTable,
-  text,
-  timestamp,
-  uniqueIndex,
-} from "drizzle-orm/pg-core";
+} from "stackberth-common/schemas";
 import { tenant } from "./tenants";
 
 export const hostCluster = pgTable(

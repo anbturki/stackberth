@@ -1,7 +1,7 @@
 "use client";
 
-import { archiveFormatFromFileName } from "@aliturki/stackberth-common/schemas";
 import { useCallback, useState } from "react";
+import { archiveFormatFromFileName } from "stackberth-common/schemas";
 import {
   confirmSourceUpload,
   inspectSourceUpload,

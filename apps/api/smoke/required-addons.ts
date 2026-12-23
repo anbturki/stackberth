@@ -8,7 +8,7 @@ import {
   CORE_HOST_CLUSTER_ADDONS,
   requiredHostClusterAddons,
   VISIBLE_HOST_CLUSTER_ADDONS,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) {

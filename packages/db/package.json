@@ -1,5 +1,5 @@
 {
-  "name": "@aliturki/stackberth-db",
+  "name": "@stackberth/db",
   "private": true,
   "exports": {
     ".": "./src/index.ts",
@@ -14,9 +14,9 @@
   },
   "dependencies": {
     "@paralleldrive/cuid2": "^3.3.0",
-    "@aliturki/stackberth-common": "workspace:*",
     "drizzle-orm": "^0.45.4",
-    "postgres": "^3.4.11"
+    "postgres": "^3.4.11",
+    "stackberth-common": "workspace:*"
   },
   "devDependencies": {
     "@stackberth/typescript-config": "workspace:*",

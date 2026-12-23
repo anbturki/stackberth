@@ -1,11 +1,11 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import {
   MANAGED_SERVICE_STATUS,
   type ManagedServiceStatus,
-} from "@aliturki/stackberth-common/schemas";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+} from "stackberth-common/schemas";
 
 const TERMINAL: readonly ManagedServiceStatus[] = [
   MANAGED_SERVICE_STATUS.HEALTHY,

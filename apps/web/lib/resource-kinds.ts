@@ -1,8 +1,8 @@
+import { Boxes, Database, HardDrive } from "lucide-react";
 import {
   MANAGED_SERVICE_KIND,
   type ManagedServiceKind,
-} from "@aliturki/stackberth-common/schemas";
-import { Boxes, Database, HardDrive } from "lucide-react";
+} from "stackberth-common/schemas";
 
 export type ResourceKindMeta = {
   kind: ManagedServiceKind;

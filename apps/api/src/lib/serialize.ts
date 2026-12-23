@@ -1,9 +1,4 @@
 import {
-  type ProviderCredential,
-  resolveNamespacePlanSafe,
-  rollupPipelineStatus,
-} from "@aliturki/stackberth-common/schemas";
-import {
   type BuildJobRow,
   type BuildStepRow,
   buildStepsRepository,
@@ -21,7 +16,12 @@ import {
   type TemplateRow,
   type TemplateVersionRow,
   type TenantRow,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import {
+  type ProviderCredential,
+  resolveNamespacePlanSafe,
+  rollupPipelineStatus,
+} from "stackberth-common/schemas";
 import {
   tenantCustomDomainUrl,
   tenantPrimaryUrl,

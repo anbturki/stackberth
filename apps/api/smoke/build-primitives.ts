@@ -5,7 +5,7 @@
 // an empty priority class drops the PriorityClass object (matching jobs.ts which
 // omits priorityClassName). Pure (no network/DB), so it always runs (no gate).
 
-import { k8s } from "@aliturki/stackberth-core/clients";
+import { k8s } from "stackberth-core/clients";
 
 const { buildPrimitiveManifests } = k8s;
 

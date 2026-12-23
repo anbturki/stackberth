@@ -4,8 +4,8 @@
 // in-place resize. KRR discovers Prometheus in-cluster via the
 // kube-prometheus-stack service label, so no URL is threaded in here.
 
-import { k8s } from "@aliturki/stackberth-core/clients";
-import type { HostClusterRow } from "@aliturki/stackberth-db";
+import type { HostClusterRow } from "@stackberth/db";
+import { k8s } from "stackberth-core/clients";
 import { errorMessage } from "../lib/errors";
 import type { HostClusterK8sClient } from "../lib/host-cluster-registry";
 import { getHostClusterRegistry } from "../lib/host-cluster-registry";

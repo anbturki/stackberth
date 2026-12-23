@@ -1,11 +1,11 @@
 "use client";
 
+import { FileCode } from "lucide-react";
 import {
   SOURCE_FILE_SKIP_REASON,
   type SourceFile,
   type SourceFileSkipReason,
-} from "@aliturki/stackberth-common/schemas";
-import { FileCode } from "lucide-react";
+} from "stackberth-common/schemas";
 import { CopyButton } from "@/components/copy-button";
 import { CodeViewer } from "./code-viewer";
 import { FileViewerSkeleton } from "./file-viewer-skeleton";

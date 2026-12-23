@@ -5,12 +5,12 @@
 // notification is a follow-up. AI agents reach the same path via the
 // request_limit_increase MCP tool.
 
-import type { LimitIncreaseRequestStatus } from "@aliturki/stackberth-common/constants";
+import { limitIncreaseRequestsRepository } from "@stackberth/db";
+import type { LimitIncreaseRequestStatus } from "stackberth-common/constants";
 import type {
   LimitIncreaseRequestInput,
   OrgId,
-} from "@aliturki/stackberth-common/schemas";
-import { limitIncreaseRequestsRepository } from "@aliturki/stackberth-db";
+} from "stackberth-common/schemas";
 
 export type LimitIncreaseReceipt = {
   id: string;

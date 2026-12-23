@@ -1,6 +1,6 @@
-import { DURABLE_JOB_KIND } from "@aliturki/stackberth-common/constants";
-import { BOOTSTRAP_EVENT_STATUS } from "@aliturki/stackberth-common/schemas";
 import { defineWorkflow } from "@duraton/sdk";
+import { DURABLE_JOB_KIND } from "stackberth-common/constants";
+import { BOOTSTRAP_EVENT_STATUS } from "stackberth-common/schemas";
 import { hostClusterDoctorService } from "../../host-cluster-doctor.service";
 import { bootstrapWatchEventName } from "../bootstrap-mirror";
 import type { ClusterBootstrapWatchPayload } from "../jobs";

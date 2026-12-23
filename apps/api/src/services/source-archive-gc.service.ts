@@ -11,12 +11,9 @@
 // no-op - so concurrent runs across replicas cannot corrupt anything (no
 // leader lock needed, matching the other periodic reconcilers).
 
-import { config } from "@aliturki/stackberth-common/config";
-import { sourceStore } from "@aliturki/stackberth-core/clients";
-import {
-  buildJobsRepository,
-  servicesRepository,
-} from "@aliturki/stackberth-db";
+import { buildJobsRepository, servicesRepository } from "@stackberth/db";
+import { config } from "stackberth-common/config";
+import { sourceStore } from "stackberth-core/clients";
 import { errorMessage } from "../lib/errors";
 
 // Matches the key scheme in source-upload.service.ts (sources/<orgId>/<id>.<ext>).

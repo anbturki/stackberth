@@ -13,8 +13,8 @@ import {
   cpuToMillicores,
   memoryToMi,
   type ResolvedNamespacePlan,
-} from "@aliturki/stackberth-common/schemas";
-import type { k8s } from "@aliturki/stackberth-core/clients";
+} from "stackberth-common/schemas";
+import type { k8s } from "stackberth-core/clients";
 
 const CPU_FLOOR_MILLICORES = 10;
 // Absolute service schema cap; the per-tier ceiling (ceilingFromPlan) is tighter.

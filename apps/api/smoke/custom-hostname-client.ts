@@ -5,11 +5,8 @@
 // regression there would be destructive). Live TLS issuance is NOT covered.
 // Pure, no env gate.
 
-import type {
-  CloudflareClient,
-  CustomHostname,
-} from "@aliturki/stackberth-core/clients";
-import { cloudflare } from "@aliturki/stackberth-core/clients";
+import type { CloudflareClient, CustomHostname } from "stackberth-core/clients";
+import { cloudflare } from "stackberth-core/clients";
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) {

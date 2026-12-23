@@ -1,8 +1,8 @@
+import Link from "next/link";
 import {
   MANAGED_SERVICE_STATUS,
   type ManagedServiceStatus,
-} from "@aliturki/stackberth-common/schemas";
-import Link from "next/link";
+} from "stackberth-common/schemas";
 import { type DotTone, StatusDot } from "@/components/common/status-dot";
 import { formatRelativeTime } from "@/lib/format";
 import { RESOURCE_KIND_META } from "@/lib/resource-kinds";

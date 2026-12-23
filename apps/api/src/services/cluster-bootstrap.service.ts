@@ -1,18 +1,3 @@
-import { config } from "@aliturki/stackberth-common/config";
-import {
-  APISERVER_REACH_MODE,
-  DURABLE_JOB_KIND,
-  HOST_CLUSTER_BOOTSTRAP_STATE,
-} from "@aliturki/stackberth-common/constants";
-import {
-  BOOTSTRAP_EVENT_STATUS,
-  type BootstrapCredentialsResponse,
-  type BootstrapEventStatus,
-  type BootstrapStage,
-  CLUSTER_NODE_ROLE,
-  type HandbackResponse,
-} from "@aliturki/stackberth-common/schemas";
-import { k8s } from "@aliturki/stackberth-core/clients";
 import {
   clusterBootstrapEventsRepository,
   clusterBootstrapTokensRepository,
@@ -21,7 +6,22 @@ import {
   type HostClusterRow,
   hostClustersRepository,
   tenantsRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { config } from "stackberth-common/config";
+import {
+  APISERVER_REACH_MODE,
+  DURABLE_JOB_KIND,
+  HOST_CLUSTER_BOOTSTRAP_STATE,
+} from "stackberth-common/constants";
+import {
+  BOOTSTRAP_EVENT_STATUS,
+  type BootstrapCredentialsResponse,
+  type BootstrapEventStatus,
+  type BootstrapStage,
+  CLUSTER_NODE_ROLE,
+  type HandbackResponse,
+} from "stackberth-common/schemas";
+import { k8s } from "stackberth-core/clients";
 import { apiserverTunnelHost } from "../lib/apiserver-host";
 import {
   BadRequestError,

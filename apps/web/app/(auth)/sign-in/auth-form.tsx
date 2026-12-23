@@ -1,8 +1,8 @@
 "use client";
 
-import { OTP_LENGTH } from "@aliturki/stackberth-common/constants";
 import { useState } from "react";
 import { toast } from "sonner";
+import { OTP_LENGTH } from "stackberth-common/constants";
 import { z } from "zod";
 import { FormField } from "@/components/forms/form-field";
 import { Button } from "@/components/ui/button";

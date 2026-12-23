@@ -1,5 +1,5 @@
-import type { MeterKind } from "@aliturki/stackberth-common/constants";
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
+import type { MeterKind } from "stackberth-common/constants";
+import type { OrgId } from "stackberth-common/schemas";
 
 // What a meter source needs to compute a subject's quantities. The subject is
 // an org (a tenant workspace); the window bounds the rollup. Half-open

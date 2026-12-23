@@ -1,7 +1,7 @@
-import type { ClusterTier } from "@aliturki/stackberth-common/schemas";
 import { Server } from "lucide-react";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import type { ClusterTier } from "stackberth-common/schemas";
 import { StatusBadge } from "@/components/common/status-badge";
 import { TierBadge } from "@/components/common/tier-badge";
 import { DetailField } from "@/components/page/detail-field";

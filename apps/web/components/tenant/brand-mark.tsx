@@ -1,7 +1,7 @@
 "use client";
 
-import { PLATFORM_BRAND_NAME } from "@aliturki/stackberth-common/constants";
 import { useState } from "react";
+import { PLATFORM_BRAND_NAME } from "stackberth-common/constants";
 import { Logo, LogoMark } from "@/components/brand/logo";
 import { useTenantBrand } from "@/components/tenant/tenant-brand-provider";
 

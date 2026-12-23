@@ -1,23 +1,23 @@
-import { config } from "@aliturki/stackberth-common/config";
-import {
-  CLUSTER_REACH_MODE,
-  SERVICE_CUSTOM_DOMAIN_DCV_METHODS,
-  SERVICE_CUSTOM_DOMAIN_STATUS,
-  type ServiceCustomDomainStatus,
-} from "@aliturki/stackberth-common/constants";
-import {
-  type OrgId,
-  serviceCustomDomainStatusSchema,
-  tenantCustomDomainSchema,
-} from "@aliturki/stackberth-common/schemas";
-import { cloudflare } from "@aliturki/stackberth-core/clients";
 import {
   hostClustersRepository,
   organizationsRepository,
   type ServiceRow,
   servicesRepository,
   tenantsRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { config } from "stackberth-common/config";
+import {
+  CLUSTER_REACH_MODE,
+  SERVICE_CUSTOM_DOMAIN_DCV_METHODS,
+  SERVICE_CUSTOM_DOMAIN_STATUS,
+  type ServiceCustomDomainStatus,
+} from "stackberth-common/constants";
+import {
+  type OrgId,
+  serviceCustomDomainStatusSchema,
+  tenantCustomDomainSchema,
+} from "stackberth-common/schemas";
+import { cloudflare } from "stackberth-core/clients";
 import { isUniqueViolation } from "../lib/db-errors";
 import {
   BadRequestError,

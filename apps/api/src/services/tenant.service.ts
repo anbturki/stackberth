@@ -1,22 +1,22 @@
-import * as tenantSvc from "@aliturki/stackberth-auth/tenant";
-import { config } from "@aliturki/stackberth-common/config";
-import {
-  PLATFORM_CONSOLE_HOST,
-  PLATFORM_ROOT_DOMAIN,
-  PLATFORM_TENANT_ID,
-} from "@aliturki/stackberth-common/constants";
-import {
-  type CreateTenantInput,
-  deriveTenantSlug,
-  RESERVED_TENANT_SLUGS,
-  type UpdateTenantInput,
-} from "@aliturki/stackberth-common/schemas";
+import * as tenantSvc from "@stackberth/auth/tenant";
 import {
   notifyTenantChanged,
   type TenantRow,
   tenantKeyringRepository,
   tenantsRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { config } from "stackberth-common/config";
+import {
+  PLATFORM_CONSOLE_HOST,
+  PLATFORM_ROOT_DOMAIN,
+  PLATFORM_TENANT_ID,
+} from "stackberth-common/constants";
+import {
+  type CreateTenantInput,
+  deriveTenantSlug,
+  RESERVED_TENANT_SLUGS,
+  type UpdateTenantInput,
+} from "stackberth-common/schemas";
 import { isUniqueViolation } from "../lib/db-errors";
 import { BadRequestError, ConflictError, NotFoundError } from "../lib/errors";
 import { createWithUniqueSlug } from "../lib/slug";

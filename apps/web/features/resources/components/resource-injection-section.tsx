@@ -1,10 +1,10 @@
 "use client";
 
+import { Controller } from "react-hook-form";
 import type {
   createManagedServiceInputSchema,
   ManagedServiceKind,
-} from "@aliturki/stackberth-common/schemas";
-import { Controller } from "react-hook-form";
+} from "stackberth-common/schemas";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

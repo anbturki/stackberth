@@ -6,7 +6,7 @@
 import {
   type MembershipRow,
   selectHostOrg,
-} from "@aliturki/stackberth-auth/org-resolution";
+} from "@stackberth/auth/org-resolution";
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) {

@@ -13,7 +13,7 @@ import {
   resourceOverridesSchema,
   TIER_SPECS,
   templateSpecSchema,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import {
   overrideFloorViolation,
   synthesizeDeployment,
@@ -21,7 +21,7 @@ import {
   synthesizeNamespaceResourceQuota,
   template,
   valkey,
-} from "@aliturki/stackberth-core/manifest";
+} from "stackberth-core/manifest";
 import { ceilingFromPlan } from "../src/services/capacity/right-size";
 
 function assert(cond: unknown, msg: string): asserts cond {

@@ -1,8 +1,5 @@
-import type {
-  SourceFile,
-  SourceTree,
-} from "@aliturki/stackberth-common/schemas";
 import { useQuery } from "@tanstack/react-query";
+import type { SourceFile, SourceTree } from "stackberth-common/schemas";
 import { getSourceFile, listSourceFiles } from "@/lib/api-client";
 import { unwrapApi } from "@/lib/api-error";
 

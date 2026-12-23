@@ -1,8 +1,8 @@
 "use client";
 
-import type { ServiceEnvVarScope } from "@aliturki/stackberth-common/schemas";
 import { useState } from "react";
 import { toast } from "sonner";
+import type { ServiceEnvVarScope } from "stackberth-common/schemas";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {

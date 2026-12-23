@@ -2,9 +2,9 @@
 // edits overrides for any tenant cluster regardless of their active org.
 // The admin macro guards each handler with the Better Auth role check.
 
-import { updateResourceOverridesInputSchema } from "@aliturki/stackberth-common/schemas";
-import { clustersRepository } from "@aliturki/stackberth-db";
+import { clustersRepository } from "@stackberth/db";
 import { Elysia } from "elysia";
+import { updateResourceOverridesInputSchema } from "stackberth-common/schemas";
 import * as z from "zod";
 import { NotFoundError } from "../../lib/errors";
 import { serializeCluster } from "../../lib/serialize";

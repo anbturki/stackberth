@@ -14,13 +14,7 @@
 // id / slug prefix, cleans children-first by cascade. Needs DATABASE_URL +
 // STACKBERTH_CREDENTIALS_ENC_KEY (tenant keyring provisioning on create).
 
-import {
-  MCP_SCOPES,
-  PLATFORM_ADMIN_ROLE,
-  PLATFORM_TENANT_ID,
-  PLATFORM_USER_ROLE,
-} from "@aliturki/stackberth-common/constants";
-import { closeDb, getDb } from "@aliturki/stackberth-db";
+import { closeDb, getDb } from "@stackberth/db";
 import {
   cluster,
   deviceAuthIntent,
@@ -31,8 +25,14 @@ import {
   project,
   tenant,
   user,
-} from "@aliturki/stackberth-db/schema";
+} from "@stackberth/db/schema";
 import { eq, like } from "drizzle-orm";
+import {
+  MCP_SCOPES,
+  PLATFORM_ADMIN_ROLE,
+  PLATFORM_TENANT_ID,
+  PLATFORM_USER_ROLE,
+} from "stackberth-common/constants";
 import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";

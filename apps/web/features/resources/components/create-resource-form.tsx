@@ -1,5 +1,8 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { toast } from "sonner";
 import {
   type CreateManagedServiceInput,
   createManagedServiceInputSchema,
@@ -7,10 +10,7 @@ import {
   type ManagedServiceKind,
   NETWORK_SCOPES,
   type ProviderCredential,
-} from "@aliturki/stackberth-common/schemas";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { toast } from "sonner";
+} from "stackberth-common/schemas";
 import { FormError } from "@/components/forms/form-error";
 import { FormField } from "@/components/forms/form-field";
 import { Button } from "@/components/ui/button";

@@ -1,7 +1,7 @@
-import type { Environment } from "@aliturki/stackberth-common/schemas";
 import { KeyRound } from "lucide-react";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import type { Environment } from "stackberth-common/schemas";
 import { PageHeader } from "@/components/page/page-header";
 import { getProjectBySlug, listProjectEnvironments } from "@/lib/api-client";
 import { VariablesTabs } from "./variables-tabs";

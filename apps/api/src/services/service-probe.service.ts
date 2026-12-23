@@ -1,4 +1,4 @@
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
+import type { OrgId } from "stackberth-common/schemas";
 import { type HttpProbe, probeHttp } from "../lib/http-probe";
 import { serviceService } from "./service.service";
 

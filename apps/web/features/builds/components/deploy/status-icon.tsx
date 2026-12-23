@@ -1,4 +1,3 @@
-import type { BuildStep } from "@aliturki/stackberth-common/schemas";
 import {
   AlertCircle,
   CheckCircle2,
@@ -6,6 +5,7 @@ import {
   Loader2,
   MinusCircle,
 } from "lucide-react";
+import type { BuildStep } from "stackberth-common/schemas";
 
 export function StatusIcon({ status }: { status: BuildStep["status"] }) {
   if (status === "succeeded")

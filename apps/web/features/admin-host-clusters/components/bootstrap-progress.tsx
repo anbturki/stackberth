@@ -1,11 +1,5 @@
 "use client";
 
-import {
-  AGENT_BOOTSTRAP_STAGES,
-  APISERVER_REACH_BOOTSTRAP_STAGES,
-  BOOTSTRAP_STAGES,
-  type BootstrapStage,
-} from "@aliturki/stackberth-common/schemas";
 import { useQuery } from "@tanstack/react-query";
 import {
   ChevronDown,
@@ -15,6 +9,12 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { useState } from "react";
+import {
+  AGENT_BOOTSTRAP_STAGES,
+  APISERVER_REACH_BOOTSTRAP_STAGES,
+  BOOTSTRAP_STAGES,
+  type BootstrapStage,
+} from "stackberth-common/schemas";
 import { Button } from "@/components/ui/button";
 import { listAdminHostClusterEvents } from "@/lib/api-client";
 import { unwrapApi } from "@/lib/api-error";

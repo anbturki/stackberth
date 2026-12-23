@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  NETWORK_SCOPES,
-  type NetworkScope,
-} from "@aliturki/stackberth-common/schemas";
+import { NETWORK_SCOPES, type NetworkScope } from "stackberth-common/schemas";
 import { FormField } from "@/components/form/form-field";
 import { Input } from "@/components/ui/input";
 import {

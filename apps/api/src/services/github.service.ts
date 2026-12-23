@@ -1,4 +1,11 @@
-import { config } from "@aliturki/stackberth-common/config";
+import {
+  clustersRepository,
+  membersRepository,
+  organizationsRepository,
+  providerCredentialRepository,
+  tenantsRepository,
+} from "@stackberth/db";
+import { config } from "stackberth-common/config";
 import {
   CREDENTIAL_AUTH_METHOD,
   CREDENTIAL_STATUS,
@@ -6,15 +13,8 @@ import {
   type OrgId,
   PROVIDER_KIND,
   type ProviderId,
-} from "@aliturki/stackberth-common/schemas";
-import { github } from "@aliturki/stackberth-core/clients";
-import {
-  clustersRepository,
-  membersRepository,
-  organizationsRepository,
-  providerCredentialRepository,
-  tenantsRepository,
-} from "@aliturki/stackberth-db";
+} from "stackberth-common/schemas";
+import { github } from "stackberth-core/clients";
 import { parseExposePort } from "../lib/dockerfile-expose";
 import {
   BadRequestError,

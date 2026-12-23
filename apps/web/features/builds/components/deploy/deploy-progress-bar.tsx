@@ -1,4 +1,4 @@
-import type { PipelineStatus } from "@aliturki/stackberth-common/schemas";
+import type { PipelineStatus } from "stackberth-common/schemas";
 import { STATUS_TONE_DOT } from "@/components/common/status-tone";
 import { cn } from "@/lib/utils";
 import { isFailed, isSucceeded } from "./deploy-copy";

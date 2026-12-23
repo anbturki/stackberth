@@ -2,7 +2,7 @@ import {
   MCP_SCOPES,
   type McpScope,
   PLATFORM_ADMIN_ROLE,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 import type { McpContext } from "./context";
 
 const SCOPE_RANK: Record<McpScope, number> = {

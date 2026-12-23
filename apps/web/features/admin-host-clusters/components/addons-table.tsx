@@ -1,14 +1,14 @@
 "use client";
 
+import { Sparkles, Trash2 } from "lucide-react";
+import { useMemo, useState, useTransition } from "react";
+import { toast } from "sonner";
 import {
   ADDON_STATE,
   type HostClusterAddonKind,
   type HostClusterAddonState,
   RECOMMENDED_NO_INPUT_ADDONS,
-} from "@aliturki/stackberth-common/constants";
-import { Sparkles, Trash2 } from "lucide-react";
-import { useMemo, useState, useTransition } from "react";
-import { toast } from "sonner";
+} from "stackberth-common/constants";
 import {
   installRecommendedAddonsAction,
   uninstallAddonAction,

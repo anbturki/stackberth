@@ -1,4 +1,4 @@
-import { config } from "@aliturki/stackberth-common/config";
+import { config } from "stackberth-common/config";
 import { BASE_URL_FALLBACK } from "./secret";
 
 export const publicOrigin =

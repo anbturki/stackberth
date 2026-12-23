@@ -3,11 +3,11 @@
 // node_modules/@kubernetes/client-node/dist/gen/models/V1Deployment.d.ts
 // (v1.4.0) and the upstream K8s docs on Deployment conditions.
 
+import type { V1Deployment } from "@kubernetes/client-node";
 import {
   DEPLOY_STATUS,
   type ServiceDeployStatus,
-} from "@aliturki/stackberth-common/schemas";
-import type { V1Deployment } from "@kubernetes/client-node";
+} from "stackberth-common/schemas";
 
 export type DerivedDeployState = {
   status: ServiceDeployStatus;

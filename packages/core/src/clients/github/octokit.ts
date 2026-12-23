@@ -1,7 +1,7 @@
-import { pickConfig } from "@aliturki/stackberth-common/config";
 import { createAppAuth } from "@octokit/auth-app";
 import { RequestError } from "@octokit/request-error";
 import { Octokit } from "@octokit/rest";
+import { pickConfig } from "stackberth-common/config";
 import { type AppInstallation, GithubAppMisconfiguredError } from "./types";
 
 const config = pickConfig([

@@ -11,19 +11,7 @@
 // list_github_branches Octokit calls) are exercised in the live walk, not here.
 // Idempotent. Needs DATABASE_URL + STACKBERTH_CREDENTIALS_ENC_KEY (in api container).
 
-import {
-  MCP_SCOPES,
-  PLATFORM_TENANT_ID,
-} from "@aliturki/stackberth-common/constants";
-import {
-  CREDENTIAL_AUTH_METHOD,
-  PROVIDER_KIND,
-} from "@aliturki/stackberth-common/schemas";
-import {
-  closeDb,
-  getDb,
-  providerCredentialRepository,
-} from "@aliturki/stackberth-db";
+import { closeDb, getDb, providerCredentialRepository } from "@stackberth/db";
 import {
   cluster,
   environment,
@@ -36,8 +24,13 @@ import {
   templateInstance,
   templateVersion,
   user,
-} from "@aliturki/stackberth-db/schema";
+} from "@stackberth/db/schema";
 import { eq } from "drizzle-orm";
+import { MCP_SCOPES, PLATFORM_TENANT_ID } from "stackberth-common/constants";
+import {
+  CREDENTIAL_AUTH_METHOD,
+  PROVIDER_KIND,
+} from "stackberth-common/schemas";
 import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";

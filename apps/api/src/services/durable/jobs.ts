@@ -1,4 +1,4 @@
-import { DURABLE_JOB_KIND } from "@aliturki/stackberth-common/constants";
+import { DURABLE_JOB_KIND } from "stackberth-common/constants";
 import { z } from "zod";
 
 // A job payload crosses a process boundary and may be replayed minutes later

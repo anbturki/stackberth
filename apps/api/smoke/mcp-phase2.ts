@@ -9,12 +9,7 @@
 // credential/rotate, template install/upgrade, github-url) are exercised in the live walk.
 // Idempotent: cleans by org cascade. Needs DATABASE_URL + STACKBERTH_CREDENTIALS_ENC_KEY.
 
-import {
-  MCP_SCOPES,
-  PLATFORM_TENANT_ID,
-} from "@aliturki/stackberth-common/constants";
-import { MANAGED_SERVICE_STATUS } from "@aliturki/stackberth-common/schemas";
-import { closeDb, getDb } from "@aliturki/stackberth-db";
+import { closeDb, getDb } from "@stackberth/db";
 import {
   managedService,
   member,
@@ -24,8 +19,10 @@ import {
   service,
   template,
   user,
-} from "@aliturki/stackberth-db/schema";
+} from "@stackberth/db/schema";
 import { eq } from "drizzle-orm";
+import { MCP_SCOPES, PLATFORM_TENANT_ID } from "stackberth-common/constants";
+import { MANAGED_SERVICE_STATUS } from "stackberth-common/schemas";
 import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";

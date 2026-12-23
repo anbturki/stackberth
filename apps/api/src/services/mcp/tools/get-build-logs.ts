@@ -1,9 +1,6 @@
-import { MCP_SCOPES } from "@aliturki/stackberth-common/constants";
-import {
-  buildJobsRepository,
-  buildStepsRepository,
-} from "@aliturki/stackberth-db";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { buildJobsRepository, buildStepsRepository } from "@stackberth/db";
+import { MCP_SCOPES } from "stackberth-common/constants";
 import { z } from "zod";
 import type { McpContext } from "../context";
 import { McpToolError, runGuarded } from "./lib/guard";

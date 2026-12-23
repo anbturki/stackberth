@@ -1,9 +1,9 @@
+import { Elysia } from "elysia";
 import {
   sourceInspectRequestSchema,
   sourceUploadConfirmSchema,
   sourceUploadRequestSchema,
-} from "@aliturki/stackberth-common/schemas";
-import { Elysia } from "elysia";
+} from "stackberth-common/schemas";
 import { authPlugin } from "../plugins/auth.plugin";
 import { sourceUploadService } from "../services/source-upload.service";
 

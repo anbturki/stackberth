@@ -1,5 +1,5 @@
-import { pickConfig } from "@aliturki/stackberth-common/config";
 import { S3Client } from "@aws-sdk/client-s3";
+import { pickConfig } from "stackberth-common/config";
 
 const config = pickConfig([
   "SOURCE_ARCHIVE_ENDPOINT",

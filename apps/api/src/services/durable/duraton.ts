@@ -1,5 +1,5 @@
-import { DURABLE_DISPATCHER_KIND } from "@aliturki/stackberth-common/constants";
 import { createClient } from "@duraton/sdk/client";
+import { DURABLE_DISPATCHER_KIND } from "stackberth-common/constants";
 import { errorMessage } from "../../lib/errors";
 import { inlineDurableDispatcher } from "./inline";
 import { type DurableJob, durableJobKey } from "./jobs";

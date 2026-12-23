@@ -1,19 +1,19 @@
 import { createPublicKey } from "node:crypto";
-import { config } from "@aliturki/stackberth-common/config";
-import {
-  REGISTRY_MODE,
-  TENANT_APP_ZONE_DEFAULT,
-} from "@aliturki/stackberth-common/constants";
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
-import { k8s, registry } from "@aliturki/stackberth-core/clients";
-import { synthesizeRegistryPullSecret } from "@aliturki/stackberth-core/manifest";
 import {
   decryptPayload,
   type HostClusterRow,
   hostClustersRepository,
   organizationsRepository,
   tenantKeyringRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { config } from "stackberth-common/config";
+import {
+  REGISTRY_MODE,
+  TENANT_APP_ZONE_DEFAULT,
+} from "stackberth-common/constants";
+import type { OrgId } from "stackberth-common/schemas";
+import { k8s, registry } from "stackberth-core/clients";
+import { synthesizeRegistryPullSecret } from "stackberth-core/manifest";
 import { ConflictError, InternalError, NotFoundError } from "../../lib/errors";
 import { ZOT_INTERNAL_ENDPOINT } from "../addons/zot-service";
 

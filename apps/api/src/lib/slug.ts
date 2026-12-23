@@ -1,4 +1,4 @@
-import { slugWithSuffix } from "@aliturki/stackberth-common/utils/slugify";
+import { slugWithSuffix } from "stackberth-common/utils/slugify";
 import { isUniqueViolation } from "./db-errors";
 
 const DEFAULT_MAX_ATTEMPTS = 50;

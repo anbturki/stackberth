@@ -1,8 +1,8 @@
 // Org-scoped project repository. Routes consume via project.service;
 // nothing else touches db for project rows directly.
 
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
 import { and, desc, eq, isNotNull, isNull } from "drizzle-orm";
+import type { OrgId } from "stackberth-common/schemas";
 import { getDb } from "../client";
 import {
   type ProjectInsert,

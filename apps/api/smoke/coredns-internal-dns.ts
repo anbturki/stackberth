@@ -5,12 +5,12 @@
 // plugin on the brace line, and a loud failure when there is no `.` block.
 // Pure (no network/DB), so it always runs (no env gate).
 
-import { STACKBERTH_INTERNAL_SUFFIX } from "@aliturki/stackberth-common/constants";
+import { STACKBERTH_INTERNAL_SUFFIX } from "stackberth-common/constants";
 import {
   buildInternalDnsTemplate,
   STACKBERTH_DNS_BEGIN_MARKER,
   withStackberthInternalDns,
-} from "@aliturki/stackberth-core/manifest";
+} from "stackberth-core/manifest";
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) {

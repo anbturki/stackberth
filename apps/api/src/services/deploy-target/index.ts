@@ -1,7 +1,7 @@
 import {
   DEPLOY_TARGET_KIND,
   type DeployTargetKind,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 import { ConflictError } from "../../lib/errors";
 import { namespaceDeployTarget } from "./namespace";
 import type { DeployTargetContext, ResolvedDeployTarget } from "./types";

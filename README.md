@@ -50,8 +50,8 @@ A trial on your own computer shows you the console. To deploy apps, [set up a se
 | Package                                          | Use                                                                  |
 | ------------------------------------------------ | -------------------------------------------------------------------- |
 | [`stackberth`](packages/stackberth)              | Installs and runs Stackberth                                         |
-| [`@aliturki/stackberth-core`](packages/core)     | Clients for Kubernetes, Cloudflare, Tailscale, GitHub and registries |
-| [`@aliturki/stackberth-common`](packages/common) | Shared schemas, constants and configuration                          |
+| [`stackberth-core`](packages/core)     | Clients for Kubernetes, Cloudflare, Tailscale, GitHub and registries |
+| [`stackberth-common`](packages/common) | Shared schemas, constants and configuration                          |
 
 ## More
 

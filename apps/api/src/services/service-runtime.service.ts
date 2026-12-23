@@ -1,20 +1,17 @@
+import { projectsRepository, servicesRepository } from "@stackberth/db";
 import {
   INSTANCE_PHASE,
   type InstancePhase,
   type ServiceRuntimeState,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 import {
   BUILD_DEPLOY_EMISSION_FAILED_PREFIX,
   BUILD_JOB_STATUS,
   DEPLOY_STATUS,
   IN_FLIGHT_BUILD_JOB_STATUSES,
   type OrgId,
-} from "@aliturki/stackberth-common/schemas";
-import { k8s } from "@aliturki/stackberth-core/clients";
-import {
-  projectsRepository,
-  servicesRepository,
-} from "@aliturki/stackberth-db";
+} from "stackberth-common/schemas";
+import { k8s } from "stackberth-core/clients";
 import { NotFoundError } from "../lib/errors";
 import { hostClientForOrg } from "../lib/host-cluster-registry";
 import { resolveProductionEnvironmentForService } from "../lib/service-environment";

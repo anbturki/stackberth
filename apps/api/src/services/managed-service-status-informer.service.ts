@@ -10,24 +10,24 @@
 // carry the globally-unique SERVICE_OWNERSHIP_LABEL, so the handler resolves
 // the owning row regardless of which cluster streamed the event.
 
-import { HOST_CLUSTER_BOOTSTRAP_STATE } from "@aliturki/stackberth-common/constants";
-import {
-  MANAGED_SERVICE_KIND,
-  MANAGED_SERVICE_STATUS,
-  type OrgId,
-} from "@aliturki/stackberth-common/schemas";
-import { k8s } from "@aliturki/stackberth-core/clients";
-import {
-  postgres,
-  SERVICE_OWNERSHIP_LABEL,
-  valkey,
-} from "@aliturki/stackberth-core/manifest";
 import {
   type HostClusterRow,
   hostClustersRepository,
   type ManagedServiceRow,
   managedServicesRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { HOST_CLUSTER_BOOTSTRAP_STATE } from "stackberth-common/constants";
+import {
+  MANAGED_SERVICE_KIND,
+  MANAGED_SERVICE_STATUS,
+  type OrgId,
+} from "stackberth-common/schemas";
+import { k8s } from "stackberth-core/clients";
+import {
+  postgres,
+  SERVICE_OWNERSHIP_LABEL,
+  valkey,
+} from "stackberth-core/manifest";
 import { errorMessage } from "../lib/errors";
 import { getHostClusterRegistry } from "../lib/host-cluster-registry";
 import {

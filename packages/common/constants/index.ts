@@ -515,7 +515,7 @@ export type SpendCapAlertThreshold =
 //                    weekend wake trigger fires, so it stays down Fri 20:00 ->
 //                    Mon 08:00).
 // The concrete SleepInfo schedule for each is derived in
-// @aliturki/stackberth-core/manifest/sleep-info. Production environments never sleep.
+// stackberth-core/manifest/sleep-info. Production environments never sleep.
 export const SLEEP_SCHEDULES = ["off", "nights", "nights-weekends"] as const;
 export type SleepSchedule = (typeof SLEEP_SCHEDULES)[number];
 export const SLEEP_SCHEDULE = Object.fromEntries(

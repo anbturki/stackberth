@@ -4,7 +4,7 @@
 // string equality, not an operator enum: any value off this list is
 // treated as in-progress.
 
-import { MANAGED_SERVICE_STATUS } from "@aliturki/stackberth-common/schemas";
+import { MANAGED_SERVICE_STATUS } from "stackberth-common/schemas";
 import type { CnpgClusterStatus } from "./types";
 
 const HEALTHY_PHASE = "Cluster in healthy state";

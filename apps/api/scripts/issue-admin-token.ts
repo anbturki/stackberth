@@ -13,15 +13,15 @@
 // Prints ONLY the token on stdout so `TOKEN=$(bun ... )` works; logs go to
 // stderr. Requires the platform admin to exist - run seed-platform.ts first.
 
-import { auth } from "@aliturki/stackberth-auth";
-import { resolveHostOrgId } from "@aliturki/stackberth-auth/org-resolution";
+import { auth } from "@stackberth/auth";
+import { resolveHostOrgId } from "@stackberth/auth/org-resolution";
+import { getDb } from "@stackberth/db";
+import { user as userTable } from "@stackberth/db/schema";
+import { eq } from "drizzle-orm";
 import {
   PLATFORM_ADMIN_ROLE,
   PLATFORM_TENANT_ID,
-} from "@aliturki/stackberth-common/constants";
-import { getDb } from "@aliturki/stackberth-db";
-import { user as userTable } from "@aliturki/stackberth-db/schema";
-import { eq } from "drizzle-orm";
+} from "stackberth-common/constants";
 import { argValue } from "./lib/args";
 
 const email = argValue("--email") ?? process.env.SEED_ADMIN_EMAIL;

@@ -1,7 +1,7 @@
-import { auth } from "@aliturki/stackberth-auth";
-import { loadConfig } from "@aliturki/stackberth-common/config";
 import cors from "@elysiajs/cors";
+import { auth } from "@stackberth/auth";
 import { Elysia } from "elysia";
+import { loadConfig } from "stackberth-common/config";
 
 // Validate env at boot: BETTER_AUTH_SECRET >=32 chars,
 // STACKBERTH_CREDENTIALS_ENC_KEY >=40 chars, etc.

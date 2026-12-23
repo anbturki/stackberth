@@ -8,12 +8,12 @@
 // durable workflow drives the same sequence as memoized steps; the loop below
 // is the inline dispatcher's copy of that sequence.
 
+import { buildStepsRepository } from "@stackberth/db";
 import {
   BUILD_STEP_STATUS,
   type BuildStepStatus,
   ENDPOINT_STEP_ORDINAL,
-} from "@aliturki/stackberth-common/schemas";
-import { buildStepsRepository } from "@aliturki/stackberth-db";
+} from "stackberth-common/schemas";
 import { errorMessage } from "../lib/errors";
 import { sleep } from "../lib/sleep";
 import {

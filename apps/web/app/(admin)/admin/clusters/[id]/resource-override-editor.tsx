@@ -1,11 +1,11 @@
 "use client";
 
+import { useState } from "react";
+import { toast } from "sonner";
 import {
   type ResourceOverrides,
   resourceOverridesSchema,
-} from "@aliturki/stackberth-common/schemas";
-import { useState } from "react";
-import { toast } from "sonner";
+} from "stackberth-common/schemas";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
@@ -71,7 +71,7 @@ export function ResourceOverrideEditor({ clusterId, initial }: Props) {
       <CardContent className="space-y-3">
         <p className="text-xs text-muted-foreground">
           JSON merged onto the tier template. Empty or `null` clears the
-          override. Schema lives in `@aliturki/stackberth-common/schemas`
+          override. Schema lives in `stackberth-common/schemas`
           (resourceOverridesSchema).
         </p>
         <Textarea

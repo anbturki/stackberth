@@ -1,5 +1,5 @@
-import type { TenantBrand } from "@aliturki/stackberth-common/schemas";
-import { hexToAccent } from "@aliturki/stackberth-common/utils/color";
+import type { TenantBrand } from "stackberth-common/schemas";
+import { hexToAccent } from "stackberth-common/utils/color";
 
 export function TenantBrandStyle({ brand }: { brand: TenantBrand | null }) {
   if (!brand?.primaryColor) return null;

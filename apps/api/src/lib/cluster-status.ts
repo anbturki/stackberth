@@ -2,15 +2,9 @@
 // Shared by cluster.service and cluster-events.service to avoid
 // circular imports and duplicated patch-building logic.
 
-import {
-  CLUSTER_STATUS,
-  type ClusterStatus,
-} from "@aliturki/stackberth-common/schemas";
-import type { createCluster } from "@aliturki/stackberth-core/intent";
-import type {
-  ClusterRow,
-  UpdateClusterStatusInput,
-} from "@aliturki/stackberth-db";
+import type { ClusterRow, UpdateClusterStatusInput } from "@stackberth/db";
+import { CLUSTER_STATUS, type ClusterStatus } from "stackberth-common/schemas";
+import type { createCluster } from "stackberth-core/intent";
 
 export function nextStatusFromVerify(
   verify: createCluster.ClusterVerifyResult,

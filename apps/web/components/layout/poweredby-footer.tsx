@@ -1,6 +1,6 @@
 "use client";
 
-import { PROJECT_URL } from "@aliturki/stackberth-common/constants";
+import { PROJECT_URL } from "stackberth-common/constants";
 import { LogoMark } from "@/components/brand/logo";
 import { useTenantBrand } from "@/components/tenant/tenant-brand-provider";
 

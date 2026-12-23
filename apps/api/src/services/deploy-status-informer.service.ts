@@ -9,22 +9,22 @@
 // host_cluster.bootstrapState without an api restart (the first deploy on a
 // freshly-bootstrapped cluster would otherwise stay SYNCING forever).
 
-import { HOST_CLUSTER_BOOTSTRAP_STATE } from "@aliturki/stackberth-common/constants";
-import {
-  DEPLOY_STATUS,
-  type OrgId,
-  type ServiceDeployStatus,
-} from "@aliturki/stackberth-common/schemas";
-import { k8s } from "@aliturki/stackberth-core/clients";
-import {
-  deriveDeployState,
-  shouldAdvanceDeployStatus,
-} from "@aliturki/stackberth-core/manifest";
 import {
   type HostClusterRow,
   hostClustersRepository,
   serviceDeploysRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { HOST_CLUSTER_BOOTSTRAP_STATE } from "stackberth-common/constants";
+import {
+  DEPLOY_STATUS,
+  type OrgId,
+  type ServiceDeployStatus,
+} from "stackberth-common/schemas";
+import { k8s } from "stackberth-core/clients";
+import {
+  deriveDeployState,
+  shouldAdvanceDeployStatus,
+} from "stackberth-core/manifest";
 import { errorMessage } from "../lib/errors";
 import { getHostClusterRegistry } from "../lib/host-cluster-registry";
 

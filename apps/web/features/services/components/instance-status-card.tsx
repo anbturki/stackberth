@@ -1,6 +1,6 @@
 "use client";
 
-import type { InstancePhase } from "@aliturki/stackberth-common/constants";
+import type { InstancePhase } from "stackberth-common/constants";
 
 export type InstanceActivity = {
   at: string | null;

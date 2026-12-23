@@ -1,8 +1,8 @@
+import type { V1NetworkPolicy } from "@kubernetes/client-node";
 import {
   K3S_POD_CIDR,
   TENANT_EGRESS_BLOCKED_CIDRS,
-} from "@aliturki/stackberth-common/constants";
-import type { V1NetworkPolicy } from "@kubernetes/client-node";
+} from "stackberth-common/constants";
 
 // Host-side per-project per-env baseline NetworkPolicies.
 // Declared host-side to sidestep the vCluster v0.34 syncer rewriting

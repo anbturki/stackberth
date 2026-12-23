@@ -1,5 +1,5 @@
-import type { ServiceRuntimeState } from "@aliturki/stackberth-common/constants";
-import type { Service } from "@aliturki/stackberth-common/schemas";
+import type { ServiceRuntimeState } from "stackberth-common/constants";
+import type { Service } from "stackberth-common/schemas";
 
 // Shape of the runtime block GET /api/services/:id enriches on top of
 // the bare Service row. Lives next to the views that consume it.

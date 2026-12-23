@@ -46,7 +46,7 @@ export const service = pgTable(
     installationId: bigint("installation_id", { mode: "number" }),
     defaultBranch: text("default_branch").notNull().default("main"),
     // Build source: "git" (clone repoFullName) or "upload" (fetch the
-    // tenant-uploaded archive at archiveKey). See SOURCE_KIND in @aliturki/stackberth-common.
+    // tenant-uploaded archive at archiveKey). See SOURCE_KIND in stackberth-common.
     sourceKind: text("source_kind").notNull().default("git"),
     // Object-storage key of the uploaded source archive. Null for git sources.
     archiveKey: text("archive_key"),
@@ -61,13 +61,13 @@ export const service = pgTable(
     // live from Cloudflare, not stored. See SERVICE_CUSTOM_DOMAIN_STATUS.
     customDomainCfHostnameId: text("custom_domain_cf_hostname_id"),
     customDomainStatus: text("custom_domain_status"),
-    // Unified reachability. See NETWORK_SCOPES in @aliturki/stackberth-common.
+    // Unified reachability. See NETWORK_SCOPES in stackberth-common.
     //   public    - Ingress synthesized at a tenant-zone hostname
     //   project   - ClusterIP only; same-namespace ingress (baseline)
     //   workspace - + reach NetworkPolicy allowing same-org namespaces
     networkScope: text("network_scope").notNull().default("public"),
     // How an env-var change on this service is reflected in the running
-    // pod. See SERVICE_ENV_CHANGE_STRATEGY enum in @aliturki/stackberth-common.
+    // pod. See SERVICE_ENV_CHANGE_STRATEGY enum in stackberth-common.
     //   redeploy - same image, refreshed env values (fast)
     //   rebuild  - new build_job, build-scope vars baked in (slow)
     //   manual   - no-op; user clicks Deploy to apply
@@ -121,7 +121,7 @@ export const service = pgTable(
     ),
     index("service_project_idx").on(t.projectId),
     // Defense-in-depth bounds mirroring the zod refines in
-    // @aliturki/stackberth-common/schemas/service.ts. Zod is the wire-side gate;
+    // stackberth-common/schemas/service.ts. Zod is the wire-side gate;
     // these CHECKs protect rows written through any future code path
     // that bypasses the service layer (e.g. direct migrations,
     // admin scripts).

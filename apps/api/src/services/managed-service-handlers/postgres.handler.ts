@@ -1,22 +1,22 @@
 import {
+  type ManagedServiceRow,
+  managedServicesRepository,
+  projectsRepository,
+} from "@stackberth/db";
+import {
   MANAGED_SERVICE_STATUS,
   NETWORK_SCOPES,
   type NetworkScope,
   networkScopeSchema,
   type OrgId,
   type PostgresSpec,
-} from "@aliturki/stackberth-common/schemas";
-import { k8s } from "@aliturki/stackberth-core/clients";
+} from "stackberth-common/schemas";
+import { k8s } from "stackberth-core/clients";
 import {
   postgres,
   synthesizeWorkspaceReachNp,
   workspaceReachNpName,
-} from "@aliturki/stackberth-core/manifest";
-import {
-  type ManagedServiceRow,
-  managedServicesRepository,
-  projectsRepository,
-} from "@aliturki/stackberth-db";
+} from "stackberth-core/manifest";
 import { errorMessage } from "../../lib/errors";
 import {
   composePostgresDatabaseUrl,

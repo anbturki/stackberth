@@ -1,5 +1,8 @@
 "use client";
 
+import { ExternalLink, Globe } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import {
   BUILD_STEP_STATUS,
   type BuildStep,
@@ -12,10 +15,7 @@ import {
   RUN_STEP_ORDINAL,
   type ServiceDeploy,
   type ServiceDeployStatus,
-} from "@aliturki/stackberth-common/schemas";
-import { ExternalLink, Globe } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+} from "stackberth-common/schemas";
 import {
   STATUS_TONE_BADGE,
   type StatusTone,

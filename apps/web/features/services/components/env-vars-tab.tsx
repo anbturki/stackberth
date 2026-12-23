@@ -1,12 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import type {
   Environment,
   ServiceEnvChangeStrategy,
   ServiceEnvVar,
-} from "@aliturki/stackberth-common/schemas";
-import { useEffect, useState } from "react";
-import { toast } from "sonner";
+} from "stackberth-common/schemas";
 import {
   type EnvVarRow,
   EnvVarsEditor,

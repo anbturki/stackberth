@@ -1,10 +1,10 @@
 "use client";
 
-import { DEPLOY_TRIGGER } from "@aliturki/stackberth-common/schemas";
 import { Upload } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import { DEPLOY_TRIGGER } from "stackberth-common/schemas";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,

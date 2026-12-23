@@ -1,17 +1,5 @@
-import { config } from "@aliturki/stackberth-common/config";
-import {
-  COOKIE_PREFIX,
-  MCP_CONSENT_PATH,
-  OAUTH_ADVERTISED_SCOPES,
-  OTP_ALLOWED_ATTEMPTS,
-  OTP_EXPIRES_IN_SECONDS,
-  OTP_LENGTH,
-} from "@aliturki/stackberth-common/constants";
-import {
-  getDb,
-  mcpWorkspaceSelectionRepository,
-} from "@aliturki/stackberth-db";
 import { mcp } from "@better-auth/mcp";
+import { getDb, mcpWorkspaceSelectionRepository } from "@stackberth/db";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError } from "better-auth/api";
@@ -25,6 +13,15 @@ import {
   openAPI,
   organization,
 } from "better-auth/plugins";
+import { config } from "stackberth-common/config";
+import {
+  COOKIE_PREFIX,
+  MCP_CONSENT_PATH,
+  OAUTH_ADVERTISED_SCOPES,
+  OTP_ALLOWED_ATTEMPTS,
+  OTP_EXPIRES_IN_SECONDS,
+  OTP_LENGTH,
+} from "stackberth-common/constants";
 import { buildAllowedHosts, buildTrustedOrigins } from "./config/hosts";
 import { mcpIssuer, mcpResource, publicOrigin } from "./config/public-origin";
 import { BASE_URL_FALLBACK, readAuthSecret } from "./config/secret";

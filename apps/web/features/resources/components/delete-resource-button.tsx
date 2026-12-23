@@ -1,12 +1,12 @@
 "use client";
 
+import { Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import {
   MANAGED_SERVICE_KIND,
   type ManagedService,
   type ManagedServiceKind,
-} from "@aliturki/stackberth-common/schemas";
-import { Trash2 } from "lucide-react";
-import { useRouter } from "next/navigation";
+} from "stackberth-common/schemas";
 import { DeleteWithConfirmationDialog } from "@/components/forms/delete-with-confirmation-dialog";
 import { Button } from "@/components/ui/button";
 import { deleteManagedService } from "@/lib/api-client";

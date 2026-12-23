@@ -1,4 +1,3 @@
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
 import {
   type EnvironmentRow,
   type ManagedServiceRow,
@@ -7,7 +6,8 @@ import {
   type ProjectRow,
   servicesRepository,
   tenantsRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import type { OrgId } from "stackberth-common/schemas";
 import { projectService } from "./project.service";
 import { type ServiceSummary, serviceService } from "./service.service";
 

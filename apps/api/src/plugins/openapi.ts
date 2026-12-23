@@ -1,9 +1,9 @@
 // OpenAPI plugin: one unified /docs that includes Better Auth routes
-// (merged via @aliturki/stackberth-auth/openapi) tagged "Auth", alongside everything
+// (merged via @stackberth/auth/openapi) tagged "Auth", alongside everything
 // else this api exposes.
 //
 // `mapJsonSchema.zod` lets routes use the canonical zod schemas from
-// @aliturki/stackberth-common directly as `body` / `params` / `response` validators -
+// stackberth-common directly as `body` / `params` / `response` validators -
 // one source of truth for runtime validation, TS types, and OpenAPI
 // docs. Routes still declare `response: { 200: schema }` per handler.
 //
@@ -15,8 +15,8 @@
 // file" / "Cannot find type definition file for 'bun'". We pick declared zod responses since that gives the docs
 // rich schemas without manual Typebox duplication.
 
-import { AuthOpenAPI } from "@aliturki/stackberth-auth/openapi";
 import openapi from "@elysiajs/openapi";
+import { AuthOpenAPI } from "@stackberth/auth/openapi";
 import * as z from "zod";
 
 const authComponents = await AuthOpenAPI.components;

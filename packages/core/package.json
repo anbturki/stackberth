@@ -1,5 +1,5 @@
 {
-  "name": "@aliturki/stackberth-core",
+  "name": "stackberth-core",
   "version": "0.1.0",
   "description": "Typed clients and manifest builders for running apps on Kubernetes: Cloudflare, Tailscale, Helm, GitHub Apps, registries, Postgres and Valkey.",
   "type": "module",
@@ -37,7 +37,6 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@aliturki/stackberth-common": "workspace:*",
     "@aws-sdk/client-s3": "^3.1196.0",
     "@aws-sdk/s3-request-presigner": "^3.1196.0",
     "@kubernetes/client-node": "^1.4.0",
@@ -45,6 +44,7 @@
     "@octokit/request-error": "^7.1.2",
     "@octokit/rest": "^22.0.1",
     "jose": "^6.3.1",
+    "stackberth-common": "workspace:*",
     "yaml": "^2.9.1"
   },
   "devDependencies": {

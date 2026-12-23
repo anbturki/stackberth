@@ -11,17 +11,17 @@
 //    centralized.
 
 import {
+  serviceDeploysRepository,
+  serviceDeployTokensRepository,
+  servicesRepository,
+} from "@stackberth/db";
+import {
   type BuildCallbackInput,
   DEPLOY_STATUS,
   DEPLOY_TRIGGER,
   type IssueDeployTokenResponse,
   type OrgId,
-} from "@aliturki/stackberth-common/schemas";
-import {
-  serviceDeploysRepository,
-  serviceDeployTokensRepository,
-  servicesRepository,
-} from "@aliturki/stackberth-db";
+} from "stackberth-common/schemas";
 import { hashDeployToken } from "../lib/deploy-token";
 import { ConflictError, NotFoundError, UnauthorizedError } from "../lib/errors";
 import { serviceDeployService } from "./service-deploy.service";

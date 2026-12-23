@@ -1,11 +1,11 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import {
   type BuildJob,
   type BuildStep,
   rollupPipelineStatus,
-} from "@aliturki/stackberth-common/schemas";
-import { useEffect, useState } from "react";
+} from "stackberth-common/schemas";
 import { getBuild, listBuildSteps } from "@/lib/api-client";
 import { isFinished } from "./deploy-copy";
 

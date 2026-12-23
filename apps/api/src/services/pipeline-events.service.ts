@@ -14,7 +14,7 @@ import {
   PIPELINE_NOTIFY_CHANNEL,
   type PipelineNotifyPayload,
   serviceDeploysRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
 import { EventHub } from "../lib/event-hub";
 import {
   serializeBuildJobWithPipeline,

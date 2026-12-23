@@ -1,6 +1,6 @@
-import { MCP_SCOPES } from "@aliturki/stackberth-common/constants";
-import { organizationsRepository } from "@aliturki/stackberth-db";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { organizationsRepository } from "@stackberth/db";
+import { MCP_SCOPES } from "stackberth-common/constants";
 import { z } from "zod";
 import { ForbiddenError } from "../../../lib/errors";
 import { mcpWorkspaceService } from "../../mcp-workspace.service";

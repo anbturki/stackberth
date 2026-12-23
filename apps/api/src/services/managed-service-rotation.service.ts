@@ -1,4 +1,10 @@
 import {
+  type ManagedServiceRow,
+  managedServicesRepository,
+  organizationsRepository,
+  projectsRepository,
+} from "@stackberth/db";
+import {
   MANAGED_SERVICE_KIND,
   type OrgId,
   PASSWORD_ROTATION_STATE,
@@ -6,16 +12,10 @@ import {
   postgresSpecSchema,
   SERVICE_ENV_CHANGE_STRATEGY,
   type ServiceEnvChangeStrategy,
-} from "@aliturki/stackberth-common/schemas";
-import { generateStrongPassword } from "@aliturki/stackberth-common/utils/password";
-import { k8s } from "@aliturki/stackberth-core/clients";
-import { postgres } from "@aliturki/stackberth-core/manifest";
-import {
-  type ManagedServiceRow,
-  managedServicesRepository,
-  organizationsRepository,
-  projectsRepository,
-} from "@aliturki/stackberth-db";
+} from "stackberth-common/schemas";
+import { generateStrongPassword } from "stackberth-common/utils/password";
+import { k8s } from "stackberth-core/clients";
+import { postgres } from "stackberth-core/manifest";
 import {
   ConflictError,
   errorMessage,

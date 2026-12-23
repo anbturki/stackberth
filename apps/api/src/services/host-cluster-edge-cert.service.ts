@@ -1,12 +1,12 @@
-import { CLUSTER_REACH_MODE } from "@aliturki/stackberth-common/constants";
-import { NETWORK_SCOPES } from "@aliturki/stackberth-common/schemas";
 import {
   environmentsRepository,
   type HostClusterRow,
   organizationsRepository,
   servicesRepository,
   tenantsRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { CLUSTER_REACH_MODE } from "stackberth-common/constants";
+import { NETWORK_SCOPES } from "stackberth-common/schemas";
 import { errorMessage } from "../lib/errors";
 import { ensureAppEdgeCert } from "./app-edge-cert.service";
 import { buildIngressHost } from "./service-deploy.service";

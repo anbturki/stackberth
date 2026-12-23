@@ -1,6 +1,6 @@
-import { config } from "@aliturki/stackberth-common/config";
-import type { OrgId, ProviderId } from "@aliturki/stackberth-common/schemas";
-import { providerCredentialRepository } from "@aliturki/stackberth-db";
+import { providerCredentialRepository } from "@stackberth/db";
+import { config } from "stackberth-common/config";
+import type { OrgId, ProviderId } from "stackberth-common/schemas";
 import { ConflictError, NotFoundError } from "./errors";
 
 export type ResolvedCfCredentials = {

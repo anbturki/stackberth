@@ -1,8 +1,8 @@
 "use client";
 
-import { updateTenantInputSchema } from "@aliturki/stackberth-common/schemas";
 import { Controller } from "react-hook-form";
 import { toast } from "sonner";
+import { updateTenantInputSchema } from "stackberth-common/schemas";
 import { FormError } from "@/components/forms/form-error";
 import { Button } from "@/components/ui/button";
 import { DialogFooter } from "@/components/ui/dialog";

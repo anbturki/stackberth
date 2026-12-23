@@ -1,9 +1,9 @@
 "use client";
 
-import type { ClusterNode } from "@aliturki/stackberth-common/schemas";
 import { Trash2 } from "lucide-react";
 import { useEffect, useState, useTransition } from "react";
 import { toast } from "sonner";
+import type { ClusterNode } from "stackberth-common/schemas";
 import { deleteHostClusterNodeAction } from "@/app/(admin)/admin/host-clusters/[id]/actions";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { DataTable } from "@/components/data-table";

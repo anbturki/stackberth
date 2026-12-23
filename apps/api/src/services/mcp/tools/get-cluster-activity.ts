@@ -1,6 +1,6 @@
-import { MCP_SCOPES } from "@aliturki/stackberth-common/constants";
-import { POD_LOG_SCOPE } from "@aliturki/stackberth-common/schemas";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { MCP_SCOPES } from "stackberth-common/constants";
+import { POD_LOG_SCOPE } from "stackberth-common/schemas";
 import { z } from "zod";
 import { buildFeed } from "../../cluster-activity.service";
 import type { McpContext } from "../context";

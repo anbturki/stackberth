@@ -1,8 +1,3 @@
-import {
-  LIMIT_INCREASE_REQUEST_STATUS,
-  type LimitIncreaseRequestStatus,
-  type MeterKind,
-} from "@aliturki/stackberth-common/constants";
 import { createId } from "@paralleldrive/cuid2";
 import {
   doublePrecision,
@@ -11,6 +6,11 @@ import {
   text,
   timestamp,
 } from "drizzle-orm/pg-core";
+import {
+  LIMIT_INCREASE_REQUEST_STATUS,
+  type LimitIncreaseRequestStatus,
+  type MeterKind,
+} from "stackberth-common/constants";
 import { organization } from "./auth";
 
 // A tenant's "request limit increase" from the Usage page. Durable so a platform

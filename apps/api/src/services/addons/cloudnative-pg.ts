@@ -1,4 +1,4 @@
-import { CNPG_SYSTEM_NAMESPACE } from "@aliturki/stackberth-common/constants";
+import { CNPG_SYSTEM_NAMESPACE } from "stackberth-common/constants";
 import type { AddonInstaller } from "./types";
 
 // CloudNativePG operator: reconciles tenant `Cluster` CRs into Postgres

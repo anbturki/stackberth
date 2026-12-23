@@ -2,7 +2,7 @@ import {
   mcpWorkspaceSelectionRepository,
   membersRepository,
   type WorkspaceRow,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
 import { ForbiddenError } from "../lib/errors";
 
 export const mcpWorkspaceService = {

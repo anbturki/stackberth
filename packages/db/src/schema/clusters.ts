@@ -1,5 +1,3 @@
-import { DEFAULT_INGRESS_CLASS } from "@aliturki/stackberth-common/constants";
-import type { ResourceOverrides } from "@aliturki/stackberth-common/schemas";
 import { createId } from "@paralleldrive/cuid2";
 import {
   index,
@@ -9,6 +7,8 @@ import {
   timestamp,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
+import { DEFAULT_INGRESS_CLASS } from "stackberth-common/constants";
+import type { ResourceOverrides } from "stackberth-common/schemas";
 import { organization } from "./auth";
 
 // Per-org vCluster (or in future: host / external). `kind` is left as a

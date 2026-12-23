@@ -1,5 +1,5 @@
-import type { CreateHostClusterInput } from "@aliturki/stackberth-common/schemas";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { CreateHostClusterInput } from "stackberth-common/schemas";
 import { hostClustersApi, hostClustersKeys } from "../api";
 
 export function useAdminHostClusters() {

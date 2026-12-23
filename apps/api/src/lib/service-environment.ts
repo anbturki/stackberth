@@ -1,5 +1,5 @@
-import type { EnvironmentRow, ServiceRow } from "@aliturki/stackberth-db";
-import { environmentsRepository } from "@aliturki/stackberth-db";
+import type { EnvironmentRow, ServiceRow } from "@stackberth/db";
+import { environmentsRepository } from "@stackberth/db";
 import { BadRequestError, NotFoundError } from "./errors";
 
 export async function resolveProductionEnvironmentForService(

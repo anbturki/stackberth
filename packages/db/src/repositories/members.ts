@@ -1,4 +1,4 @@
-// Read-only wrapper over the Better Auth member table. Owned by @aliturki/stackberth-auth;
+// Read-only wrapper over the Better Auth member table. Owned by @stackberth/auth;
 // writes stay inside Better Auth. Used to resolve which org a user acts under
 // on a given tenant host - the single source for host-scoped org selection.
 

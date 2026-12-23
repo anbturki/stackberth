@@ -1,8 +1,8 @@
+import { AlertCircle, Check, ExternalLink, Loader2 } from "lucide-react";
 import {
   ENDPOINT_STEP_ORDINAL,
   type PipelineStatus,
-} from "@aliturki/stackberth-common/schemas";
-import { AlertCircle, Check, ExternalLink, Loader2 } from "lucide-react";
+} from "stackberth-common/schemas";
 import { Button } from "@/components/ui/button";
 import { isFailed, isRunning, isSucceeded } from "./deploy-copy";
 

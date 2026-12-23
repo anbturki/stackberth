@@ -1,5 +1,5 @@
-import { DURABLE_JOB_KIND } from "@aliturki/stackberth-common/constants";
 import { defineWorkflow } from "@duraton/sdk";
+import { DURABLE_JOB_KIND } from "stackberth-common/constants";
 import {
   buildPollSchedule,
   describeProbe,

@@ -1,12 +1,12 @@
 ---
-title: "@aliturki/stackberth-core"
+title: "stackberth-core"
 description: Provider clients and Kubernetes manifest builders.
 ---
 
 Typed clients and manifest builders. The package does not use a database and keeps no state. You pass in the credentials.
 
 ```bash
-bun add @aliturki/stackberth-core
+bun add stackberth-core
 ```
 
 It is ESM only.
@@ -41,7 +41,7 @@ import {
   createCloudflareClient,
   createDnsRecord,
   listDnsRecordsByName,
-} from "@aliturki/stackberth-core/cloudflare";
+} from "stackberth-core/cloudflare";
 
 const client = createCloudflareClient(apiToken);
 const existing = await listDnsRecordsByName(client, zoneId, "app.example.com");
@@ -68,7 +68,7 @@ import {
   ensureNamespace,
   getObject,
   loadKubeconfigFromFile,
-} from "@aliturki/stackberth-core/k8s";
+} from "stackberth-core/k8s";
 
 const client = createK8sClient(loadKubeconfigFromFile("./kubeconfig.yaml"));
 
@@ -101,13 +101,13 @@ await deleteObject(client, settings);
 ## Manifests
 
 ```ts
-import { NETWORK_SCOPES } from "@aliturki/stackberth-common/schemas";
+import { NETWORK_SCOPES } from "stackberth-common/schemas";
 import {
   applyServiceManifests,
   type ServiceManifestInput,
   synthesizeDeployment,
   synthesizeService,
-} from "@aliturki/stackberth-core/manifest";
+} from "stackberth-core/manifest";
 
 const input: ServiceManifestInput = {
   serviceId: "svc_1",
@@ -147,7 +147,7 @@ import {
   dockerConfigJsonForRegistry,
   issueRegistryToken,
   verifyRegistryToken,
-} from "@aliturki/stackberth-core/registry";
+} from "stackberth-core/registry";
 
 const { privateKey, publicKey } = generateKeyPairSync("ed25519");
 const issuer = "https://registry-auth.example.com";

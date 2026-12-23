@@ -1,3 +1,4 @@
+import { Loader2 } from "lucide-react";
 import {
   MANAGED_SERVICE_KIND,
   MANAGED_SERVICE_STATUS,
@@ -6,8 +7,7 @@ import {
   type ObjectStoreSpec,
   type PostgresSpec,
   type RedisSpec,
-} from "@aliturki/stackberth-common/schemas";
-import { Loader2 } from "lucide-react";
+} from "stackberth-common/schemas";
 import { type DotTone, StatusDot } from "@/components/common/status-dot";
 import { CompactPageHeader } from "@/components/compact-page-header";
 import { Badge } from "@/components/ui/badge";

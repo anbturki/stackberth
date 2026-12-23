@@ -13,13 +13,13 @@
 // depth: even without the advisory lock the schema is multi-claimer
 // safe.
 
+import { and, asc, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
 import {
   BUILD_JOB_STATUS,
   type BuildJobStatus,
   IN_FLIGHT_BUILD_JOB_STATUSES,
   type OrgId,
-} from "@aliturki/stackberth-common/schemas";
-import { and, asc, desc, eq, inArray, isNotNull, sql } from "drizzle-orm";
+} from "stackberth-common/schemas";
 import { getDb } from "../client";
 import { notifyPipelineUpdate } from "../notify";
 import {

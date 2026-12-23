@@ -10,16 +10,16 @@
 // Event-driven only: no periodic poll loop here.
 
 import {
-  DEPLOY_TRIGGER,
-  type OrgId,
-  SERVICE_ENV_CHANGE_STRATEGY,
-} from "@aliturki/stackberth-common/schemas";
-import { github } from "@aliturki/stackberth-core/clients";
-import {
   getPostgresClient,
   SERVICE_ENV_NOTIFY_CHANNEL,
   servicesRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import {
+  DEPLOY_TRIGGER,
+  type OrgId,
+  SERVICE_ENV_CHANGE_STRATEGY,
+} from "stackberth-common/schemas";
+import { github } from "stackberth-core/clients";
 import { splitRepoFullName } from "../lib/repo-full-name";
 import { buildOrchestratorService } from "./build-orchestrator.service";
 import { serviceDeployService } from "./service-deploy.service";

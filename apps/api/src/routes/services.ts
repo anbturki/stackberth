@@ -1,3 +1,5 @@
+import { buildJobsRepository, serviceDeploysRepository } from "@stackberth/db";
+import { Elysia } from "elysia";
 import {
   buildCallbackInputSchema,
   bulkPasteServiceEnvVarsInputSchema,
@@ -9,13 +11,8 @@ import {
   putServiceEnvVarsInputSchema,
   tenantCustomDomainSchema,
   updateServiceInputSchema,
-} from "@aliturki/stackberth-common/schemas";
-import { k8s } from "@aliturki/stackberth-core/clients";
-import {
-  buildJobsRepository,
-  serviceDeploysRepository,
-} from "@aliturki/stackberth-db";
-import { Elysia } from "elysia";
+} from "stackberth-common/schemas";
+import { k8s } from "stackberth-core/clients";
 import * as z from "zod";
 import { extractBearerToken } from "../lib/deploy-token";
 import { errorMessage, NotFoundError, UnauthorizedError } from "../lib/errors";

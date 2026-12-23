@@ -1,5 +1,5 @@
-import type { CheckStatus } from "@aliturki/stackberth-common/constants";
-import type { k8s } from "@aliturki/stackberth-core/clients";
+import type { CheckStatus } from "stackberth-common/constants";
+import type { k8s } from "stackberth-core/clients";
 
 // Pure grading of a live cluster snapshot, split from host-cluster-health
 // .service so it carries no k8s-client or db graph: the service owns reaching

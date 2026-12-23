@@ -1,5 +1,5 @@
-import type { PreflightSummary } from "@aliturki/stackberth-common/schemas";
 import { jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import type { PreflightSummary } from "stackberth-common/schemas";
 import { hostCluster } from "./host-clusters";
 
 // Binds a Better Auth user_code to a host_cluster at install-time so the

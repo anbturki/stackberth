@@ -1,4 +1,16 @@
-import { config } from "@aliturki/stackberth-common/config";
+import {
+  ADVISORY_LOCK_KEYS,
+  type BuildJobRow,
+  buildJobsRepository,
+  buildStepsRepository,
+  decryptValue,
+  serviceEnvVarsRepository,
+  servicesRepository,
+  unwrapOrgDek,
+  withAdvisoryLock,
+  withAdvisoryXactLock,
+} from "@stackberth/db";
+import { config } from "stackberth-common/config";
 import {
   archiveFormatFromFileName,
   BUILD_DEPLOY_EMISSION_FAILED_PREFIX,
@@ -11,25 +23,8 @@ import {
   SERVICE_ENV_VAR_SCOPE,
   SOURCE_KIND,
   TERMINAL_BUILD_JOB_STATUSES,
-} from "@aliturki/stackberth-common/schemas";
-import {
-  github,
-  k8s,
-  registry,
-  sourceStore,
-} from "@aliturki/stackberth-core/clients";
-import {
-  ADVISORY_LOCK_KEYS,
-  type BuildJobRow,
-  buildJobsRepository,
-  buildStepsRepository,
-  decryptValue,
-  serviceEnvVarsRepository,
-  servicesRepository,
-  unwrapOrgDek,
-  withAdvisoryLock,
-  withAdvisoryXactLock,
-} from "@aliturki/stackberth-db";
+} from "stackberth-common/schemas";
+import { github, k8s, registry, sourceStore } from "stackberth-core/clients";
 import { ConflictError, errorMessage, NotFoundError } from "../lib/errors";
 import { toTenantFailureMessage } from "../lib/failure-message";
 import {

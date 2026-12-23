@@ -1,7 +1,7 @@
 "use client";
 
-import type { HostClusterAddonKind } from "@aliturki/stackberth-common/constants";
 import { type ReactNode, useState } from "react";
+import type { HostClusterAddonKind } from "stackberth-common/constants";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

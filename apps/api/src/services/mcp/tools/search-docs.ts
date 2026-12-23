@@ -1,5 +1,5 @@
-import { MCP_SCOPES } from "@aliturki/stackberth-common/constants";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { MCP_SCOPES } from "stackberth-common/constants";
 import { z } from "zod";
 import type { McpContext } from "../context";
 import { docsSource } from "../docs";

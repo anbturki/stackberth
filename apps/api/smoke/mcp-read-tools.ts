@@ -5,11 +5,7 @@
 // curated out (k8s namespace/job, deploy spec, step log bytes), and secret env
 // vars are masked. Idempotent. Needs DATABASE_URL.
 
-import {
-  MCP_SCOPES,
-  PLATFORM_TENANT_ID,
-} from "@aliturki/stackberth-common/constants";
-import { closeDb, getDb } from "@aliturki/stackberth-db";
+import { closeDb, getDb } from "@stackberth/db";
 import {
   buildJob,
   buildStep,
@@ -21,8 +17,9 @@ import {
   service,
   serviceDeploy,
   user,
-} from "@aliturki/stackberth-db/schema";
+} from "@stackberth/db/schema";
 import { eq } from "drizzle-orm";
+import { MCP_SCOPES, PLATFORM_TENANT_ID } from "stackberth-common/constants";
 import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";

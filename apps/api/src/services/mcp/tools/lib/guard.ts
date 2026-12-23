@@ -1,5 +1,5 @@
-import type { McpScope } from "@aliturki/stackberth-common/constants";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
+import type { McpScope } from "stackberth-common/constants";
 import { assertCapability, McpCapabilityError } from "../../capability";
 import type { McpContext } from "../../context";
 import { fail, ok } from "./output";

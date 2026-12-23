@@ -9,12 +9,7 @@
 // walk, not here. Idempotent: seeds by stable id, cleans by org cascade.
 // Needs DATABASE_URL + STACKBERTH_CREDENTIALS_ENC_KEY (env-var encryption).
 
-import {
-  MCP_SCOPES,
-  PLATFORM_TENANT_ID,
-} from "@aliturki/stackberth-common/constants";
-import { BUILD_JOB_STATUS } from "@aliturki/stackberth-common/schemas";
-import { closeDb, getDb } from "@aliturki/stackberth-db";
+import { closeDb, getDb } from "@stackberth/db";
 import {
   buildJob,
   environment,
@@ -22,8 +17,10 @@ import {
   organization,
   project,
   user,
-} from "@aliturki/stackberth-db/schema";
+} from "@stackberth/db/schema";
 import { eq } from "drizzle-orm";
+import { MCP_SCOPES, PLATFORM_TENANT_ID } from "stackberth-common/constants";
+import { BUILD_JOB_STATUS } from "stackberth-common/schemas";
 import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";

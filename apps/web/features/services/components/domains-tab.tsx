@@ -1,12 +1,9 @@
 "use client";
 
-import type { ServiceCustomDomainStatus } from "@aliturki/stackberth-common/constants";
-import { STACKBERTH_INTERNAL_SUFFIX } from "@aliturki/stackberth-common/constants";
-import {
-  NETWORK_SCOPES,
-  type NetworkScope,
-} from "@aliturki/stackberth-common/schemas";
 import { ExternalLink, Globe } from "lucide-react";
+import type { ServiceCustomDomainStatus } from "stackberth-common/constants";
+import { STACKBERTH_INTERNAL_SUFFIX } from "stackberth-common/constants";
+import { NETWORK_SCOPES, type NetworkScope } from "stackberth-common/schemas";
 import { CopyButton } from "@/components/copy-button";
 import { CopyField } from "@/components/copy-field";
 import { CustomDomainCard } from "./custom-domain-card";

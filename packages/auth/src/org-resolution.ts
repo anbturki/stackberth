@@ -5,7 +5,7 @@
 // async resolveHostOrgId is the thin DB adapter the auth macro + session hook
 // both call.
 
-import { type MembershipRow, membersRepository } from "@aliturki/stackberth-db";
+import { type MembershipRow, membersRepository } from "@stackberth/db";
 
 // Provisioning creator, re-exported here so server-side callers (session hook,
 // seed) reach org resolution + creation through one server-only module.

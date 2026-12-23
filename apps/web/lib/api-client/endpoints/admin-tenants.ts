@@ -1,7 +1,7 @@
 import type {
   CreateTenantInput,
   UpdateTenantInput,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import { api } from "../client";
 import { type FetchOptions, withHeaders } from "./_helpers";
 
