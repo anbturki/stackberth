@@ -1,9 +1,3 @@
-process.env.DATABASE_URL ??= "postgres://user:pass@localhost:5432/test";
-process.env.BETTER_AUTH_URL ??= "http://localhost:3601";
-process.env.BETTER_AUTH_SECRET ??= "0123456789abcdef0123456789abcdef";
-process.env.STACKBERTH_CREDENTIALS_ENC_KEY ??=
-  "0123456789abcdef0123456789abcdef0123456789abcd";
-
 import { beforeEach, describe, expect, mock, test } from "bun:test";
 
 type MutableRow = Record<string, unknown>;

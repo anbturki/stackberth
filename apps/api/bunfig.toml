@@ -1,1 +1,4 @@
 preload = ["./src/preload/k8s-fetch-tls.ts"]
+
+[test]
+preload = ["./src/preload/test-environment.ts"]
