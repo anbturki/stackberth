@@ -11,29 +11,25 @@ import { getDb } from "@aliturki/stackberth-db";
 import {
   mcpWorkspaceSelection,
   member,
-  oauthAccessToken,
-  oauthApplication,
+  oauthClient,
   organization,
   user,
 } from "@aliturki/stackberth-db/schema";
 import { eq } from "drizzle-orm";
 import { MCP_SERVER_INFO } from "../src/services/mcp";
+import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";
 
 const UID = "smoke-mcp-foundation-user";
 const OID = "smoke-mcp-foundation-org";
-const TOKROW = "smoke-mcp-foundation-tokrow";
 const TOKEN = "smoke-mcp-foundation-token";
 const CLIENT_NAME = "smoke-mcp-foundation-client";
 
 const db = getDb();
 
 async function cleanup(): Promise<void> {
-  await db
-    .delete(oauthApplication)
-    .where(eq(oauthApplication.name, CLIENT_NAME));
-  await db.delete(oauthAccessToken).where(eq(oauthAccessToken.userId, UID));
+  await db.delete(oauthClient).where(eq(oauthClient.name, CLIENT_NAME));
   await db
     .delete(mcpWorkspaceSelection)
     .where(eq(mcpWorkspaceSelection.userId, UID));
@@ -78,21 +74,10 @@ async function seedPostLoginToken(): Promise<void> {
     .insert(mcpWorkspaceSelection)
     .values({ userId: UID, organizationId: OID, updatedAt: now })
     .onConflictDoNothing();
-  await db
-    .insert(oauthAccessToken)
-    .values({
-      id: TOKROW,
-      accessToken: TOKEN,
-      refreshToken: `${TOKEN}-refresh`,
-      accessTokenExpiresAt: new Date(now.getTime() + 3_600_000),
-      refreshTokenExpiresAt: new Date(now.getTime() + 86_400_000),
-      clientId: null,
-      userId: UID,
-      scopes: [MCP_SCOPES.read, MCP_SCOPES.write].join(" "),
-      createdAt: now,
-      updatedAt: now,
-    })
-    .onConflictDoNothing();
+  await issueMcpToken(TOKEN, {
+    userId: UID,
+    scopes: [MCP_SCOPES.read, MCP_SCOPES.write].join(" "),
+  });
 }
 
 function assert(cond: unknown, msg: string): asserts cond {
@@ -105,7 +90,7 @@ function rpc(token: string | null, body: unknown): Promise<Response> {
     "Content-Type": "application/json",
     Accept: "application/json, text/event-stream",
   };
-  if (token) headers.Authorization = `Bearer ${token}`;
+  if (token) headers.Authorization = bearer(token);
   return fetch(`${BASE}/mcp`, {
     method: "POST",
     headers,
@@ -132,8 +117,8 @@ async function main(): Promise<void> {
       meta.authorization_endpoint,
       meta.token_endpoint,
       meta.registration_endpoint,
-    ].every((e) => typeof e === "string" && e.includes("/api/auth/mcp/")),
-    "advertises authorize + token + registration endpoints under /api/auth/mcp",
+    ].every((e) => typeof e === "string" && e.includes("/api/auth/oauth2/")),
+    "advertises authorize + token + registration endpoints under /api/auth/oauth2",
   );
   assert(
     (meta.response_types_supported ?? []).includes("code") &&
@@ -158,7 +143,7 @@ async function main(): Promise<void> {
   );
 
   console.log("[3/6] dynamic client registration (RFC 7591)");
-  const dcr = await fetch(`${BASE}/api/auth/mcp/register`, {
+  const dcr = await fetch(`${BASE}/api/auth/oauth2/register`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({

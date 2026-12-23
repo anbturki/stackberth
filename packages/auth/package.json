@@ -6,10 +6,11 @@
     "./mcp": "./src/mcp.ts",
     "./openapi": "./src/openapi.ts",
     "./tenant": "./src/tenant/index.ts",
-    "./org-resolution": "./src/org-resolution.ts"
+    "./org-resolution": "./src/org-resolution.ts",
+    "./public-origin": "./src/config/public-origin.ts"
   },
   "scripts": {
-    "auth:generate": "bunx auth@1.6.9 generate --config ./src/index.ts --output ../db/src/schema/auth.ts --yes",
+    "auth:generate": "bunx auth@1.7.16 generate --config ./src/index.ts --output ../db/src/schema/auth.ts --yes",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -17,8 +18,10 @@
     "@aliturki/stackberth-core": "workspace:*",
     "@aliturki/stackberth-db": "workspace:*",
     "@aws-sdk/client-sesv2": "^3.1196.0",
+    "@better-auth/mcp": "1.7.16",
+    "@better-auth/oauth-provider": "1.7.16",
     "@paralleldrive/cuid2": "^3.3.0",
-    "better-auth": "1.6.35",
+    "better-auth": "1.7.16",
     "drizzle-orm": "^0.45.4",
     "zod": "^4.6.7"
   },

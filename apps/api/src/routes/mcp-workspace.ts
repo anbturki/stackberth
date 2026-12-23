@@ -12,10 +12,10 @@ export const mcpConsentRoute = new Elysia({
   .get(
     "/",
     ({ userId, query }) =>
-      mcpConsentService.getPending(userId, query.consent_code),
+      mcpConsentService.getPending(userId, query.oauth_query),
     {
       requireSession: true,
-      query: z.object({ consent_code: z.string().min(1).max(128) }),
+      query: z.object({ oauth_query: z.string().min(1).max(8192) }),
       detail: { summary: "Get a pending MCP access request" },
     },
   );

@@ -19,12 +19,12 @@ import { closeDb, getDb } from "@aliturki/stackberth-db";
 import {
   mcpWorkspaceSelection,
   member,
-  oauthAccessToken,
   organization,
   providerCredentials,
   user,
 } from "@aliturki/stackberth-db/schema";
 import { eq } from "drizzle-orm";
+import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";
 
@@ -46,7 +46,6 @@ async function cleanup(): Promise<void> {
   await db
     .delete(mcpWorkspaceSelection)
     .where(eq(mcpWorkspaceSelection.userId, UID));
-  await db.delete(oauthAccessToken).where(eq(oauthAccessToken.userId, UID));
   await db.delete(member).where(eq(member.userId, UID));
   await db.delete(organization).where(eq(organization.id, OA));
   await db.delete(user).where(eq(user.id, UID));
@@ -84,21 +83,7 @@ async function seed(): Promise<void> {
       createdAt: now,
     })
     .onConflictDoNothing();
-  await db
-    .insert(oauthAccessToken)
-    .values({
-      id: "smoke-mcp-leak-tokrow",
-      accessToken: READ_TOKEN,
-      refreshToken: `${READ_TOKEN}-refresh`,
-      accessTokenExpiresAt: new Date(now.getTime() + 3_600_000),
-      refreshTokenExpiresAt: new Date(now.getTime() + 86_400_000),
-      clientId: null,
-      userId: UID,
-      scopes: MCP_SCOPES.read,
-      createdAt: now,
-      updatedAt: now,
-    })
-    .onConflictDoNothing();
+  await issueMcpToken(READ_TOKEN, { userId: UID, scopes: MCP_SCOPES.read });
   await db
     .insert(mcpWorkspaceSelection)
     .values({ userId: UID, organizationId: OA })
@@ -131,7 +116,7 @@ async function call(
   const res = await fetch(`${BASE}/mcp`, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${token}`,
+      Authorization: bearer(token),
       "Content-Type": "application/json",
       Accept: "application/json, text/event-stream",
     },

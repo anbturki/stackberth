@@ -36,12 +36,7 @@ export const MCP_SCOPE_VALUES = [
   MCP_SCOPES.write,
   MCP_SCOPES.admin,
 ] as const;
-// OIDC base scopes the Better Auth mcp plugin always issues alongside the
-// capability scopes. Listed here so the RFC 9728 protected-resource metadata
-// advertises the full set: the plugin builds that document's scopes_supported
-// from oidcConfig.metadata.scopes_supported verbatim (no auto-merge), while the
-// token endpoint prepends these base scopes itself. Kept as one source so
-// discovery and issuance can't drift.
+// Identity and refresh scopes offered next to the capability scopes.
 export const OAUTH_BASE_SCOPES = [
   "openid",
   "profile",

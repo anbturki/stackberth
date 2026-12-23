@@ -11,22 +11,20 @@ import { getDb } from "@aliturki/stackberth-db";
 import {
   mcpWorkspaceSelection,
   member,
-  oauthAccessToken,
   organization,
   user,
 } from "@aliturki/stackberth-db/schema";
 import { eq } from "drizzle-orm";
+import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";
 const UID = "smoke-mcp-whoami-user";
 const OID = "smoke-mcp-whoami-org";
-const TOKROW = "smoke-mcp-whoami-tokrow";
 const TOKEN = "smoke-mcp-whoami-token";
 
 const db = getDb();
 
 async function cleanup(): Promise<void> {
-  await db.delete(oauthAccessToken).where(eq(oauthAccessToken.userId, UID));
   await db
     .delete(mcpWorkspaceSelection)
     .where(eq(mcpWorkspaceSelection.userId, UID));
@@ -85,20 +83,7 @@ async function setWorkspace(selected: boolean): Promise<void> {
 }
 
 async function setToken(scopes: string): Promise<void> {
-  const now = new Date();
-  await db.delete(oauthAccessToken).where(eq(oauthAccessToken.userId, UID));
-  await db.insert(oauthAccessToken).values({
-    id: TOKROW,
-    accessToken: TOKEN,
-    refreshToken: `${TOKEN}-refresh`,
-    accessTokenExpiresAt: new Date(now.getTime() + 3_600_000),
-    refreshTokenExpiresAt: new Date(now.getTime() + 86_400_000),
-    clientId: null,
-    userId: UID,
-    scopes,
-    createdAt: now,
-    updatedAt: now,
-  });
+  await issueMcpToken(TOKEN, { userId: UID, scopes });
 }
 
 type Whoami = {
@@ -112,7 +97,7 @@ async function whoami(): Promise<Whoami> {
   const res = await fetch(`${BASE}/mcp`, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${TOKEN}`,
+      Authorization: bearer(TOKEN),
       "Content-Type": "application/json",
       Accept: "application/json, text/event-stream",
     },

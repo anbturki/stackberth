@@ -15,7 +15,6 @@ import {
   buildStep,
   environment,
   member,
-  oauthAccessToken,
   organization,
   project,
   service,
@@ -23,6 +22,7 @@ import {
   user,
 } from "@aliturki/stackberth-db/schema";
 import { eq } from "drizzle-orm";
+import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";
 
@@ -47,7 +47,6 @@ async function cleanup(): Promise<void> {
   await db.delete(service).where(eq(service.id, S));
   await db.delete(environment).where(eq(environment.id, E));
   await db.delete(project).where(eq(project.id, P));
-  await db.delete(oauthAccessToken).where(eq(oauthAccessToken.userId, UID));
   await db.delete(member).where(eq(member.userId, UID));
   await db.delete(organization).where(eq(organization.id, OA));
   await db.delete(user).where(eq(user.id, UID));
@@ -85,21 +84,7 @@ async function seed(): Promise<void> {
       createdAt: now,
     })
     .onConflictDoNothing();
-  await db
-    .insert(oauthAccessToken)
-    .values({
-      id: "smoke-mcp-p1-tokrow",
-      accessToken: TOKEN,
-      refreshToken: `${TOKEN}-refresh`,
-      accessTokenExpiresAt: new Date(now.getTime() + 3_600_000),
-      refreshTokenExpiresAt: new Date(now.getTime() + 86_400_000),
-      clientId: null,
-      userId: UID,
-      scopes: MCP_SCOPES.read,
-      createdAt: now,
-      updatedAt: now,
-    })
-    .onConflictDoNothing();
+  await issueMcpToken(TOKEN, { userId: UID, scopes: MCP_SCOPES.read });
   await db
     .insert(project)
     .values({
@@ -190,7 +175,7 @@ async function rpc(
   const res = await fetch(`${BASE}/mcp`, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${TOKEN}`,
+      Authorization: bearer(TOKEN),
       "Content-Type": "application/json",
       Accept: "application/json, text/event-stream",
     },

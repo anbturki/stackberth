@@ -16,12 +16,12 @@ import { closeDb, getDb } from "@aliturki/stackberth-db";
 import {
   mcpWorkspaceSelection,
   member,
-  oauthAccessToken,
   organization,
   project,
   user,
 } from "@aliturki/stackberth-db/schema";
 import { eq } from "drizzle-orm";
+import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";
 
@@ -41,7 +41,6 @@ async function cleanup(): Promise<void> {
     await db
       .delete(mcpWorkspaceSelection)
       .where(eq(mcpWorkspaceSelection.userId, uid));
-    await db.delete(oauthAccessToken).where(eq(oauthAccessToken.userId, uid));
     await db.delete(member).where(eq(member.userId, uid));
   }
   await db.delete(project).where(eq(project.id, PA));
@@ -56,7 +55,6 @@ async function seedTenant(
   uid: string,
   org: string,
   token: string,
-  tokRow: string,
   projectId: string,
   now: Date,
 ): Promise<void> {
@@ -90,21 +88,7 @@ async function seedTenant(
       createdAt: now,
     })
     .onConflictDoNothing();
-  await db
-    .insert(oauthAccessToken)
-    .values({
-      id: tokRow,
-      accessToken: token,
-      refreshToken: `${token}-refresh`,
-      accessTokenExpiresAt: new Date(now.getTime() + 3_600_000),
-      refreshTokenExpiresAt: new Date(now.getTime() + 86_400_000),
-      clientId: null,
-      userId: uid,
-      scopes: MCP_SCOPES.read,
-      createdAt: now,
-      updatedAt: now,
-    })
-    .onConflictDoNothing();
+  await issueMcpToken(token, { userId: uid, scopes: MCP_SCOPES.read });
   await db
     .insert(project)
     .values({
@@ -119,8 +103,8 @@ async function seedTenant(
 
 async function seed(): Promise<void> {
   const now = new Date();
-  await seedTenant(UA, OA, TOKEN_A, "smoke-mcp-iso-tokrow-a", PA, now);
-  await seedTenant(UB, OB, TOKEN_B, "smoke-mcp-iso-tokrow-b", PB, now);
+  await seedTenant(UA, OA, TOKEN_A, PA, now);
+  await seedTenant(UB, OB, TOKEN_B, PB, now);
 }
 
 function assert(cond: unknown, msg: string): asserts cond {
@@ -136,7 +120,7 @@ async function call<T>(
   const res = await fetch(`${BASE}/mcp`, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${token}`,
+      Authorization: bearer(token),
       "Content-Type": "application/json",
       Accept: "application/json, text/event-stream",
     },

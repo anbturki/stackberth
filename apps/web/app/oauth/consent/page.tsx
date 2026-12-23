@@ -7,7 +7,7 @@ import { redirect } from "next/navigation";
 import { AuthShell } from "@/components/layout/auth-shell";
 import { api } from "@/lib/api-client";
 import { getSessionWithOrg } from "@/lib/auth-client";
-import type { SearchParams } from "@/lib/continue-to";
+import { type SearchParams, toQueryString } from "@/lib/continue-to";
 import { ConsentForm } from "./consent-form";
 
 const SCOPE_LABELS: Record<McpScope, string> = {
@@ -26,11 +26,11 @@ export default async function ConsentPage({
   const { session } = await getSessionWithOrg(reqHeaders);
   if (!session) redirect("/sign-in");
 
-  const { consent_code: consentCode } = await searchParams;
-  if (typeof consentCode !== "string") redirect("/");
+  const oauthQuery = toQueryString(await searchParams);
+  if (!oauthQuery) redirect("/");
 
   const { data: pending } = await api.api.mcp.consent.get({
-    query: { consent_code: consentCode },
+    query: { oauth_query: oauthQuery },
     headers: reqHeaders,
   });
 
@@ -69,7 +69,7 @@ export default async function ConsentPage({
           <span className="font-mono break-all">{pending.redirectTo}</span>
         </p>
         <ConsentForm
-          consentCode={consentCode}
+          oauthQuery={oauthQuery}
           workspaces={pending.workspaces}
           selectedWorkspaceId={pending.selectedWorkspaceId}
         />

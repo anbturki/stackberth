@@ -1,4 +1,5 @@
 import { auth } from "@aliturki/stackberth-auth";
+import { isSignedConsentQuery } from "@aliturki/stackberth-auth/mcp";
 import {
   MCP_SCOPE_VALUES,
   type McpScope,
@@ -7,15 +8,13 @@ import * as z from "zod";
 import { NotFoundError } from "../lib/errors";
 import { mcpWorkspaceService } from "./mcp-workspace.service";
 
-const pendingConsentSchema = z.object({
-  clientId: z.string(),
-  redirectURI: z.string(),
-  scope: z.array(z.string()),
-  userId: z.string(),
-  requireConsent: z.literal(true),
+const consentQuerySchema = z.object({
+  client_id: z.string(),
+  redirect_uri: z.string(),
+  scope: z.string().default(""),
 });
 
-type OauthApplication = { name: string | null };
+type OauthClient = { name: string | null };
 
 export type PendingConsent = {
   clientName: string;
@@ -34,21 +33,21 @@ function describeRedirect(redirectUri: string): string {
 export const mcpConsentService = {
   async getPending(
     userId: string,
-    consentCode: string,
+    signedQuery: string,
   ): Promise<PendingConsent> {
-    const context = await auth.$context;
-    const row =
-      await context.internalAdapter.findVerificationValue(consentCode);
-    if (!row || row.expiresAt < new Date()) {
+    if (!(await isSignedConsentQuery(signedQuery))) {
       throw new NotFoundError("Consent request");
     }
-    const parsed = pendingConsentSchema.safeParse(JSON.parse(row.value));
-    if (!parsed.success || parsed.data.userId !== userId) {
-      throw new NotFoundError("Consent request");
-    }
-    const client = await context.adapter.findOne<OauthApplication>({
-      model: "oauthApplication",
-      where: [{ field: "clientId", value: parsed.data.clientId }],
+    const parsed = consentQuerySchema.safeParse(
+      Object.fromEntries(new URLSearchParams(signedQuery)),
+    );
+    if (!parsed.success) throw new NotFoundError("Consent request");
+    const request = parsed.data;
+    const scopes = request.scope.split(" ");
+    const { adapter } = await auth.$context;
+    const client = await adapter.findOne<OauthClient>({
+      model: "oauthClient",
+      where: [{ field: "clientId", value: request.client_id }],
     });
     if (!client) throw new NotFoundError("Consent request");
     const [workspaces, selectedWorkspaceId] = await Promise.all([
@@ -57,8 +56,8 @@ export const mcpConsentService = {
     ]);
     return {
       clientName: client.name ?? "Unnamed application",
-      redirectTo: describeRedirect(parsed.data.redirectURI),
-      scopes: MCP_SCOPE_VALUES.filter((s) => parsed.data.scope.includes(s)),
+      redirectTo: describeRedirect(request.redirect_uri),
+      scopes: MCP_SCOPE_VALUES.filter((s) => scopes.includes(s)),
       workspaces: workspaces.map(({ organizationId, name }) => ({
         id: organizationId,
         name,

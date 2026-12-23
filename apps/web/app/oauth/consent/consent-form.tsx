@@ -19,11 +19,11 @@ import { authClient } from "@/lib/auth-client";
 type Workspace = { id: string; name: string };
 
 export function ConsentForm({
-  consentCode,
+  oauthQuery,
   workspaces,
   selectedWorkspaceId,
 }: {
-  consentCode: string;
+  oauthQuery: string;
   workspaces: Workspace[];
   selectedWorkspaceId: string | null;
 }) {
@@ -33,16 +33,16 @@ export function ConsentForm({
   const [submitting, setSubmitting] = useState(false);
 
   async function answer(accept: boolean) {
-    const { data, error } = await authClient.$fetch<{ redirectURI: string }>(
+    const { data, error } = await authClient.$fetch<{ url: string }>(
       "/oauth2/consent",
-      { method: "POST", body: { accept, consent_code: consentCode } },
+      { method: "POST", body: { accept, oauth_query: oauthQuery } },
     );
     if (error) {
       toast.error(error.message ?? "This request has expired. Start again.");
       setSubmitting(false);
       return;
     }
-    const redirect = redirectUriSchema.safeParse(data.redirectURI);
+    const redirect = redirectUriSchema.safeParse(data.url);
     if (!redirect.success) {
       toast.error("This application sent an unsafe return address.");
       setSubmitting(false);

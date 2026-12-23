@@ -6,27 +6,25 @@ import {
   MCP_SCOPES,
 } from "@aliturki/stackberth-common/constants";
 import { getDb } from "@aliturki/stackberth-db";
-import { oauthAccessToken, user } from "@aliturki/stackberth-db/schema";
+import { user } from "@aliturki/stackberth-db/schema";
 import { eq } from "drizzle-orm";
 import { MCP_SERVER_INFO } from "../src/services/mcp";
+import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";
 
 const UID = "smoke-mcp-transport-user";
 const TOKEN = "smoke-mcp-transport-token";
-const TOKROW = "smoke-mcp-transport-tokrow";
+const REMOVED_USER_TOKEN = "smoke-mcp-transport-removed-token";
 const EXPIRED_TOKEN = "smoke-mcp-transport-expired-token";
-const EXPIRED_TOKROW = "smoke-mcp-transport-expired-tokrow";
 
 const db = getDb();
 
 async function cleanup(): Promise<void> {
-  await db.delete(oauthAccessToken).where(eq(oauthAccessToken.userId, UID));
   await db.delete(user).where(eq(user.id, UID));
 }
 
 async function seed(): Promise<void> {
-  const now = new Date();
   await db
     .insert(user)
     .values({
@@ -36,36 +34,16 @@ async function seed(): Promise<void> {
       emailVerified: true,
     })
     .onConflictDoNothing();
-  await db
-    .insert(oauthAccessToken)
-    .values({
-      id: TOKROW,
-      accessToken: TOKEN,
-      refreshToken: `${TOKEN}-refresh`,
-      accessTokenExpiresAt: new Date(now.getTime() + 3_600_000),
-      refreshTokenExpiresAt: new Date(now.getTime() + 86_400_000),
-      clientId: null,
-      userId: UID,
-      scopes: MCP_SCOPES.read,
-      createdAt: now,
-      updatedAt: now,
-    })
-    .onConflictDoNothing();
-  await db
-    .insert(oauthAccessToken)
-    .values({
-      id: EXPIRED_TOKROW,
-      accessToken: EXPIRED_TOKEN,
-      refreshToken: `${EXPIRED_TOKEN}-refresh`,
-      accessTokenExpiresAt: new Date(now.getTime() - 3_600_000),
-      refreshTokenExpiresAt: new Date(now.getTime() - 60_000),
-      clientId: null,
-      userId: UID,
-      scopes: MCP_SCOPES.read,
-      createdAt: now,
-      updatedAt: now,
-    })
-    .onConflictDoNothing();
+  await issueMcpToken(TOKEN, { userId: UID, scopes: MCP_SCOPES.read });
+  await issueMcpToken(REMOVED_USER_TOKEN, {
+    userId: "smoke-mcp-transport-removed-user",
+    scopes: MCP_SCOPES.read,
+  });
+  await issueMcpToken(EXPIRED_TOKEN, {
+    userId: UID,
+    scopes: MCP_SCOPES.read,
+    expiresInSeconds: -3_600,
+  });
 }
 
 function assert(cond: unknown, msg: string): asserts cond {
@@ -80,7 +58,7 @@ const MCP_HEADERS: Record<string, string> = {
 
 function rpc(token: string | null, body: unknown): Promise<Response> {
   const headers = token
-    ? { ...MCP_HEADERS, Authorization: `Bearer ${token}` }
+    ? { ...MCP_HEADERS, Authorization: bearer(token) }
     : MCP_HEADERS;
   return fetch(`${BASE}/mcp`, {
     method: "POST",
@@ -122,6 +100,24 @@ async function main(): Promise<void> {
     expired.status === 401,
     "an expired access token is rejected (401), not just an absent one",
   );
+
+  await db.update(user).set({ banned: true }).where(eq(user.id, UID));
+  const banned = await rpc(TOKEN, {
+    jsonrpc: "2.0",
+    id: 0,
+    method: "tools/list",
+    params: {},
+  });
+  assert(banned.status === 401, "a banned user's token is rejected (401)");
+  await db.update(user).set({ banned: false }).where(eq(user.id, UID));
+
+  const removed = await rpc(REMOVED_USER_TOKEN, {
+    jsonrpc: "2.0",
+    id: 0,
+    method: "tools/list",
+    params: {},
+  });
+  assert(removed.status === 401, "a deleted user's token is rejected (401)");
 
   const initRes = await rpc(TOKEN, {
     jsonrpc: "2.0",

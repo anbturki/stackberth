@@ -17,12 +17,12 @@ import {
   environment,
   managedService,
   member,
-  oauthAccessToken,
   organization,
   project,
   user,
 } from "@aliturki/stackberth-db/schema";
 import { eq } from "drizzle-orm";
+import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";
 
@@ -38,33 +38,9 @@ const db = getDb();
 async function cleanup(): Promise<void> {
   await db.delete(managedService).where(eq(managedService.organizationId, OA));
   await db.delete(project).where(eq(project.organizationId, OA));
-  await db.delete(oauthAccessToken).where(eq(oauthAccessToken.userId, UID));
   await db.delete(member).where(eq(member.userId, UID));
   await db.delete(organization).where(eq(organization.id, OA));
   await db.delete(user).where(eq(user.id, UID));
-}
-
-async function seedToken(
-  id: string,
-  token: string,
-  scopes: string,
-  now: Date,
-): Promise<void> {
-  await db
-    .insert(oauthAccessToken)
-    .values({
-      id,
-      accessToken: token,
-      refreshToken: `${token}-refresh`,
-      accessTokenExpiresAt: new Date(now.getTime() + 3_600_000),
-      refreshTokenExpiresAt: new Date(now.getTime() + 86_400_000),
-      clientId: null,
-      userId: UID,
-      scopes,
-      createdAt: now,
-      updatedAt: now,
-    })
-    .onConflictDoNothing();
 }
 
 async function seed(): Promise<void> {
@@ -99,18 +75,8 @@ async function seed(): Promise<void> {
       createdAt: now,
     })
     .onConflictDoNothing();
-  await seedToken(
-    "smoke-mcp-msw-write-tokrow",
-    WRITE_TOKEN,
-    MCP_SCOPES.write,
-    now,
-  );
-  await seedToken(
-    "smoke-mcp-msw-read-tokrow",
-    READ_TOKEN,
-    MCP_SCOPES.read,
-    now,
-  );
+  await issueMcpToken(WRITE_TOKEN, { userId: UID, scopes: MCP_SCOPES.write });
+  await issueMcpToken(READ_TOKEN, { userId: UID, scopes: MCP_SCOPES.read });
   await db
     .insert(project)
     .values({
@@ -149,7 +115,7 @@ async function rpc(
   const res = await fetch(`${BASE}/mcp`, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${token}`,
+      Authorization: bearer(token),
       "Content-Type": "application/json",
       Accept: "application/json, text/event-stream",
     },
