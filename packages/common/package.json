@@ -1,6 +1,6 @@
 {
   "name": "stackberth-common",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared constants, Zod schemas and configuration for Stackberth.",
   "type": "module",
   "license": "Apache-2.0",

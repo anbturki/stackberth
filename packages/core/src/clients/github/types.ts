@@ -21,3 +21,10 @@ export class GithubAppMisconfiguredError extends Error {
     this.name = "GithubAppMisconfiguredError";
   }
 }
+
+export class GithubCodeRejectedError extends Error {
+  constructor() {
+    super("GitHub did not accept the authorization code");
+    this.name = "GithubCodeRejectedError";
+  }
+}

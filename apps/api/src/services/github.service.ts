@@ -4,12 +4,22 @@ import {
   organizationsRepository,
   providerCredentialRepository,
   tenantsRepository,
+  usersRepository,
 } from "@stackberth/db";
 import { config } from "stackberth-common/config";
 import {
+  GITHUB_CONNECT_PATH,
+  GITHUB_CONNECT_PROBLEM,
+  type GithubConnectProblem,
+} from "stackberth-common/constants";
+import {
   CREDENTIAL_AUTH_METHOD,
   CREDENTIAL_STATUS,
+  GITHUB_INSTALL_REQUEST_KIND,
+  type GithubInstallRequest,
   type GithubInstallState,
+  githubInstallRequestSchema,
+  githubInstallStateSchema,
   type OrgId,
   PROVIDER_KIND,
   type ProviderId,
@@ -26,6 +36,21 @@ import { newNonce, signState, verifyState } from "../lib/signed-state";
 import { tenantConsoleOrigin } from "./tenant.service";
 
 const STATE_TTL_SECONDS = 5 * 60;
+const NOT_OWNER_CODE = "error.github_install_not_owner";
+const CALLBACK_COMPLETE_PATH = "/api/integrations/github/callback/complete";
+
+type InstallCallback = {
+  state: string;
+  code: string;
+  installationId: number;
+};
+
+export type PendingGithubInstall = {
+  accountLogin: string;
+  workspaceName: string;
+  requestedBy: string;
+  returnHost: string;
+};
 
 function requireSlug(): string {
   if (!config.GITHUB_APP_SLUG) {
@@ -54,108 +79,81 @@ export const githubService = {
       redirectPath: safeRedirectPath(opts.redirectPath),
       returnOrigin: await resolveReturnOrigin(orgId),
       nonce: newNonce(),
-      exp: Math.floor(Date.now() / 1000) + STATE_TTL_SECONDS,
+      exp: secondsFromNow(STATE_TTL_SECONDS),
     });
     const url = new URL(`https://github.com/apps/${slug}/installations/new`);
     url.searchParams.set("state", state);
     return url.toString();
   },
 
-  // Where the callback must finish: session cookies are per tenant host, but
-  // GitHub always returns to the one registered callback URL.
-  callbackOrigin(state: string): string | undefined {
-    const decoded = verifyState<GithubInstallState>(state);
-    return decoded ? safeReturnOrigin(decoded.returnOrigin) : undefined;
+  // Where GitHub's redirect continues. The code in it can connect the
+  // installer's repositories, so it never leaves the platform's own origin: a
+  // workspace on another domain could read it and use it as its own.
+  async continueCallback(
+    input: InstallCallback & { search: string },
+  ): Promise<string> {
+    const platform = platformOrigin();
+    const state = openInstallState(input.state);
+    if (returnOriginOf(state) === platform) {
+      return `${platform}${CALLBACK_COMPLETE_PATH}${input.search}`;
+    }
+    await assertAdministersInstallation(input);
+    const installation = await github.getInstallation(input.installationId);
+    const request = signState<GithubInstallRequest>({
+      kind: GITHUB_INSTALL_REQUEST_KIND,
+      state,
+      installationId: input.installationId,
+      accountLogin: installation.account.login,
+      exp: secondsFromNow(STATE_TTL_SECONDS),
+    });
+    return `${platform}${GITHUB_CONNECT_PATH}?${new URLSearchParams({ request })}`;
   },
 
-  // Caller already pulled query params off the request.
-  // Returns the persisted row's id, the post-install redirect path, and the
-  // origin (the org's tenant console) the caller should redirect back to.
-  async persistInstallFromCallback(input: {
-    userId: string;
-    state: string;
-    code: string;
-    installationId: number;
-    setupAction: string;
-  }): Promise<{
-    credentialId: string;
-    redirectPath: string;
-    returnOrigin?: string;
-  }> {
-    const decoded = verifyState<GithubInstallState>(input.state);
-    if (!decoded) throw new BadRequestError("invalid state");
-    if (decoded.exp < Math.floor(Date.now() / 1000)) {
-      throw new BadRequestError("state expired");
-    }
+  // GitHub sends a browser here, so a refusal the person can act on becomes a
+  // page instead of an error body.
+  problemPage(err: unknown): string | null {
+    const problem = connectProblem(err);
+    if (!problem) return null;
+    return `${platformOrigin()}${GITHUB_CONNECT_PATH}?${new URLSearchParams({ problem })}`;
+  },
+
+  async getPendingInstall(token: string): Promise<PendingGithubInstall> {
+    const { state, accountLogin } = openInstallRequest(token);
+    const [workspace, requester] = await Promise.all([
+      organizationsRepository.getById(state.orgId),
+      usersRepository.getById(state.userId),
+    ]);
+    if (!workspace || !requester) throw new NotFoundError("Install request");
+    return {
+      accountLogin,
+      workspaceName: workspace.name,
+      requestedBy: requester.email,
+      returnHost: new URL(returnOriginOf(state)).host,
+    };
+  },
+
+  // The signed request is the proof here: only the browser GitHub sent back
+  // holds it, and that person may have no account on this origin.
+  async confirmInstall(token: string): Promise<{ url: string }> {
+    const { state, installationId } = openInstallRequest(token);
+    await assertStillMember(state);
+    await saveInstallation(state, installationId);
+    return { url: `${returnOriginOf(state)}${redirectFor(state)}` };
+  },
+
+  async completeInstall(
+    input: InstallCallback & { userId: string },
+  ): Promise<string> {
+    const state = openInstallState(input.state);
     // Without this, a link started by one user and finished by another would
     // attach the second user's repositories to the first user's workspace.
-    if (decoded.userId !== input.userId) {
+    if (state.userId !== input.userId) {
       throw new ForbiddenError("error.github_install_wrong_user");
     }
-    if (!(await membersRepository.isMember(input.userId, decoded.orgId))) {
-      throw new ForbiddenError("error.github_install_not_member");
-    }
-    const covers = await github.userCoversInstallation({
-      code: input.code,
-      installationId: input.installationId,
-    });
-    if (!covers) {
-      throw new ForbiddenError("error.github_install_not_owner");
-    }
-
-    const orgId = decoded.orgId as OrgId;
-    const installation = await github.getInstallation(input.installationId);
-
-    // Dedupe: if this org already has this installation persisted, just
-    // touch lastUsedAt + flip status back to ok (handles re-install of a
-    // previously-revoked App).
-    const existing =
-      await providerCredentialRepository.findByGithubInstallationId(
-        orgId,
-        input.installationId,
-      );
-    if (existing) {
-      await providerCredentialRepository.updateStatus(
-        existing.id,
-        orgId,
-        CREDENTIAL_STATUS.OK,
-      );
-      await providerCredentialRepository.touchLastUsed(existing.id);
-      return {
-        credentialId: existing.id,
-        redirectPath: redirectFor(decoded),
-        returnOrigin: safeReturnOrigin(decoded.returnOrigin),
-      };
-    }
-
-    const row = await providerCredentialRepository.create({
-      orgId,
-      kind: PROVIDER_KIND.GITHUB,
-      label: `GitHub: ${installation.account.login}`,
-      account: installation.account.login,
-      authMethod: CREDENTIAL_AUTH_METHOD.GITHUB_APP_INSTALLATION,
-      payload: {
-        kind: "github-app-installation",
-        installationId: installation.id,
-        accountLogin: installation.account.login,
-        accountType: installation.account.type,
-        accountId: installation.account.id,
-        repoSelection: installation.repositorySelection,
-      },
-    });
-    // Newly-created rows start "unverified"; we just fetched live metadata,
-    // so promote to ok.
-    await providerCredentialRepository.updateStatus(
-      row.id,
-      orgId,
-      CREDENTIAL_STATUS.OK,
-    );
-
-    return {
-      credentialId: row.id,
-      redirectPath: redirectFor(decoded),
-      returnOrigin: safeReturnOrigin(decoded.returnOrigin),
-    };
+    await assertStillMember(state);
+    await assertAdministersInstallation(input);
+    await saveInstallation(state, input.installationId);
+    return `${returnOriginOf(state)}${redirectFor(state)}`;
   },
 
   listForOrg(orgId: OrgId) {
@@ -238,6 +236,109 @@ export const githubService = {
     return parseExposePort(Buffer.from(blob.base64, "base64").toString("utf8"));
   },
 };
+
+function secondsFromNow(seconds: number): number {
+  return Math.floor(Date.now() / 1000) + seconds;
+}
+
+function platformOrigin(): string {
+  return new URL(config.STACKBERTH_PUBLIC_ORIGIN ?? "http://localhost:3600")
+    .origin;
+}
+
+function returnOriginOf(state: GithubInstallState): string {
+  return safeReturnOrigin(state.returnOrigin) ?? platformOrigin();
+}
+
+function openInstallState(token: string): GithubInstallState {
+  const parsed = githubInstallStateSchema.safeParse(verifyState(token));
+  if (!parsed.success) throw new BadRequestError("invalid state");
+  if (parsed.data.exp < secondsFromNow(0)) {
+    throw new BadRequestError("state expired");
+  }
+  return parsed.data;
+}
+
+function openInstallRequest(token: string): GithubInstallRequest {
+  const parsed = githubInstallRequestSchema.safeParse(verifyState(token));
+  if (!parsed.success || parsed.data.exp < secondsFromNow(0)) {
+    throw new NotFoundError("Install request");
+  }
+  return parsed.data;
+}
+
+function connectProblem(err: unknown): GithubConnectProblem | null {
+  if (err instanceof github.GithubCodeRejectedError) {
+    return GITHUB_CONNECT_PROBLEM.expired;
+  }
+  if (err instanceof ForbiddenError && err.code === NOT_OWNER_CODE) {
+    return GITHUB_CONNECT_PROBLEM.notAdmin;
+  }
+  return null;
+}
+
+async function assertStillMember(state: GithubInstallState): Promise<void> {
+  if (!(await membersRepository.isMember(state.userId, state.orgId))) {
+    throw new ForbiddenError("error.github_install_not_member");
+  }
+}
+
+async function assertAdministersInstallation(
+  input: InstallCallback,
+): Promise<void> {
+  const administers = await github.userCoversInstallation({
+    code: input.code,
+    installationId: input.installationId,
+  });
+  if (!administers) throw new ForbiddenError(NOT_OWNER_CODE);
+}
+
+// Connecting the same installation again restores the existing row, so a
+// revoked connection comes back instead of being duplicated.
+async function saveInstallation(
+  state: GithubInstallState,
+  installationId: number,
+): Promise<void> {
+  const orgId = state.orgId as OrgId;
+  const existing =
+    await providerCredentialRepository.findByGithubInstallationId(
+      orgId,
+      installationId,
+    );
+  if (existing) {
+    await providerCredentialRepository.updateStatus(
+      existing.id,
+      orgId,
+      CREDENTIAL_STATUS.OK,
+    );
+    await providerCredentialRepository.touchLastUsed(existing.id);
+    return;
+  }
+
+  const installation = await github.getInstallation(installationId);
+  const row = await providerCredentialRepository.create({
+    orgId,
+    kind: PROVIDER_KIND.GITHUB,
+    label: `GitHub: ${installation.account.login}`,
+    account: installation.account.login,
+    authMethod: CREDENTIAL_AUTH_METHOD.GITHUB_APP_INSTALLATION,
+    payload: {
+      kind: "github-app-installation",
+      installationId: installation.id,
+      accountLogin: installation.account.login,
+      accountType: installation.account.type,
+      accountId: installation.account.id,
+      repoSelection: installation.repositorySelection,
+    },
+  });
+  // Newly-created rows start "unverified"; we just fetched live metadata,
+  // so promote to ok.
+  await providerCredentialRepository.updateStatus(
+    row.id,
+    orgId,
+    CREDENTIAL_STATUS.OK,
+  );
+}
 
 // The console origin of the org's tenant, captured at sign time so the single
 // main-domain callback can send the user back to their own tenant. Derived

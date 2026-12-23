@@ -1,8 +1,7 @@
-// Tenant-facing GitHub App routes. The callback redirect and the webhook
-// receiver are public; every other route needs a session.
+// Tenant-facing GitHub App routes. The callback redirect, the signed install
+// request and the webhook receiver are public; every other route needs a session.
 
 import { Elysia, redirect } from "elysia";
-import { config } from "stackberth-common/config";
 import { github } from "stackberth-core/clients";
 import * as z from "zod";
 import { serializeCredential } from "../lib/serialize";
@@ -17,27 +16,38 @@ const installCallbackQuery = z.object({
   code: z.string().min(1),
 });
 
+const installRequestInput = z.object({
+  request: z.string().min(1).max(4096),
+});
+
+async function redirectOrExplain(url: Promise<string>): Promise<Response> {
+  try {
+    return redirect(await url);
+  } catch (err) {
+    const page = githubService.problemPage(err);
+    if (!page) throw err;
+    return redirect(page);
+  }
+}
+
 export const githubRoute = new Elysia({
   prefix: "/api/integrations/github",
   tags: ["github"],
 })
   .use(authPlugin)
   .use(sessionPlugin)
-  // GitHub returns to one registered URL, but the session lives on the tenant's
-  // own host. Hop there first (the origin comes from the signed state), then
-  // finish as the signed-in user who started the install.
+  // GitHub returns to one registered URL, on the platform's own origin.
   .get(
     "/callback",
-    ({ request, query }) => {
-      const origin =
-        githubService.callbackOrigin(query.state) ??
-        config.STACKBERTH_PUBLIC_ORIGIN ??
-        "http://localhost:3600";
-      const { search } = new URL(request.url);
-      return redirect(
-        `${origin}/api/integrations/github/callback/complete${search}`,
-      );
-    },
+    ({ request, query }) =>
+      redirectOrExplain(
+        githubService.continueCallback({
+          state: query.state,
+          code: query.code,
+          installationId: query.installation_id,
+          search: new URL(request.url).search,
+        }),
+      ),
     {
       query: installCallbackQuery,
       detail: { summary: "GitHub App install callback (public)" },
@@ -45,27 +55,37 @@ export const githubRoute = new Elysia({
   )
   .get(
     "/callback/complete",
-    async ({ query, userId }) => {
-      const { redirectPath, returnOrigin } =
-        await githubService.persistInstallFromCallback({
+    ({ query, userId }) =>
+      redirectOrExplain(
+        githubService.completeInstall({
           userId,
           state: query.state,
           code: query.code,
           installationId: query.installation_id,
-          setupAction: query.setup_action,
-        });
-      const webBase =
-        returnOrigin ??
-        config.STACKBERTH_PUBLIC_ORIGIN ??
-        "http://localhost:3600";
-      return redirect(`${webBase}${redirectPath}`);
-    },
+        }),
+      ),
     {
       requireSession: true,
       query: installCallbackQuery,
       detail: {
         summary: "Finish a GitHub App install as the user who started it",
       },
+    },
+  )
+  .get(
+    "/install-request",
+    ({ query }) => githubService.getPendingInstall(query.request),
+    {
+      query: installRequestInput,
+      detail: { summary: "Get a GitHub connection that waits for approval" },
+    },
+  )
+  .post(
+    "/install-request",
+    ({ body }) => githubService.confirmInstall(body.request),
+    {
+      body: installRequestInput,
+      detail: { summary: "Approve a pending GitHub connection" },
     },
   )
   .get(
