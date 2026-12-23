@@ -1,4 +1,4 @@
-import type { HostClusterAddonKind } from "@aliturki/stackberth-common/constants";
+import type { HostClusterAddonKind } from "stackberth-common/constants";
 import { certManagerInstaller } from "./cert-manager";
 import { cloudnativePgInstaller } from "./cloudnative-pg";
 import { externalDnsInstaller } from "./external-dns";

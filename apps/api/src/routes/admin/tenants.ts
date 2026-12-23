@@ -1,8 +1,8 @@
+import { Elysia } from "elysia";
 import {
   createTenantInputSchema,
   updateTenantInputSchema,
-} from "@aliturki/stackberth-common/schemas";
-import { Elysia } from "elysia";
+} from "stackberth-common/schemas";
 import * as z from "zod";
 import { serializeTenant } from "../../lib/serialize";
 import { adminPlugin } from "../../plugins/admin.plugin";

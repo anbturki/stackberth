@@ -2,15 +2,15 @@
 // phase=Running (container can be up but not serving). Fire-and-forget;
 // orphaned RUNNING steps are acceptable until a reconciler exists.
 
-import { DURABLE_JOB_KIND } from "@aliturki/stackberth-common/constants";
+import { buildStepsRepository } from "@stackberth/db";
+import { DURABLE_JOB_KIND } from "stackberth-common/constants";
 import {
   BUILD_STEP_STATUS,
   type BuildStepStatus,
   ENDPOINT_STEP_ORDINAL,
   RUN_STEP_ORDINAL,
-} from "@aliturki/stackberth-common/schemas";
-import { k8s } from "@aliturki/stackberth-core/clients";
-import { buildStepsRepository } from "@aliturki/stackberth-db";
+} from "stackberth-common/schemas";
+import { k8s } from "stackberth-core/clients";
 import { errorMessage } from "../lib/errors";
 import { sleep } from "../lib/sleep";
 import { getDurableDispatcher } from "./durable";

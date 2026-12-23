@@ -1,11 +1,11 @@
+import { Elysia } from "elysia";
 import {
   createEnvironmentInputSchema,
   createProjectInputSchema,
   listProjectsQuerySchema,
   updateEnvironmentInputSchema,
   updateProjectInputSchema,
-} from "@aliturki/stackberth-common/schemas";
-import { Elysia } from "elysia";
+} from "stackberth-common/schemas";
 import * as z from "zod";
 import { serializeEnvironment, serializeProject } from "../lib/serialize";
 import { authPlugin } from "../plugins/auth.plugin";

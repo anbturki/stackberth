@@ -1,9 +1,9 @@
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
 import {
   environmentsRepository,
   type ManagedServiceRow,
   projectsRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import type { OrgId } from "stackberth-common/schemas";
 import {
   type ResolvedDeployTarget,
   resolveDeployTarget,

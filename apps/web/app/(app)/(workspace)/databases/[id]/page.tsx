@@ -1,6 +1,6 @@
-import type { ManagedService } from "@aliturki/stackberth-common/schemas";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import type { ManagedService } from "stackberth-common/schemas";
 import { ResourceDetailView } from "@/features/resources";
 import { getManagedService } from "@/lib/api-client";
 

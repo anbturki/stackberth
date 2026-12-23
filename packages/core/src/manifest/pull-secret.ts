@@ -15,7 +15,7 @@ export const REGISTRY_PULL_SECRET_NAME = "stackberth-registry-pull";
 export type RegistryPullSecretInput = {
   namespace: string;
   // dockerconfigjson string (use dockerConfigJsonForRegistry from
-  // @aliturki/stackberth-core/clients/registry to produce). Kept opaque here so the
+  // stackberth-core/clients/registry to produce). Kept opaque here so the
   // synth package stays I/O-free.
   dockerConfigJson: string;
 };

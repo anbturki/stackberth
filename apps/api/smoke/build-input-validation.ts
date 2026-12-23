@@ -11,7 +11,7 @@ import {
   SERVICE_BUILDER,
   SOURCE_KIND,
   updateServiceInputSchema,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) {

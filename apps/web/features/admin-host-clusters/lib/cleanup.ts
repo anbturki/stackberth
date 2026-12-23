@@ -1,4 +1,4 @@
-import type { CleanupStepKey } from "@aliturki/stackberth-common/schemas";
+import type { CleanupStepKey } from "stackberth-common/schemas";
 
 export const CLEANUP_STEP_LABELS: Record<CleanupStepKey, string> = {
   tailnetDevices: "Tailnet devices",

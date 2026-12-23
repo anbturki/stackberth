@@ -1,4 +1,4 @@
-import type { ServiceCustomDomainStatus } from "@aliturki/stackberth-common/constants";
+import type { ServiceCustomDomainStatus } from "stackberth-common/constants";
 import {
   STATUS_TONE_BADGE,
   type StatusTone,

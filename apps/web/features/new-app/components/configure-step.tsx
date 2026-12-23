@@ -1,12 +1,12 @@
 "use client";
 
+import { ArrowLeft, Rocket } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   NETWORK_SCOPES,
   type NetworkScope,
   SERVICE_BUILDER,
-} from "@aliturki/stackberth-common/schemas";
-import { ArrowLeft, Rocket } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+} from "stackberth-common/schemas";
 import type { EnvVarEntry } from "@/components/add-variables";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";

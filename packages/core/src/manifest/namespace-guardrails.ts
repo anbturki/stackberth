@@ -1,17 +1,6 @@
 // Namespace-level guardrails: ResourceQuota, LimitRange, and NetworkPolicy
 // for org-scoped namespaces in the tenant's host cluster.
 
-import {
-  CNPG_SYSTEM_NAMESPACE,
-  K3S_POD_CIDR,
-  TENANT_EGRESS_BLOCKED_CIDRS,
-} from "@aliturki/stackberth-common/constants";
-import {
-  cpuToMillicores,
-  memoryToMi,
-  type ResolvedNamespacePlan,
-  type ResourceOverrides,
-} from "@aliturki/stackberth-common/schemas";
 import type {
   KubernetesObject,
   V1LimitRange,
@@ -19,6 +8,17 @@ import type {
   V1NetworkPolicy,
   V1ResourceQuota,
 } from "@kubernetes/client-node";
+import {
+  CNPG_SYSTEM_NAMESPACE,
+  K3S_POD_CIDR,
+  TENANT_EGRESS_BLOCKED_CIDRS,
+} from "stackberth-common/constants";
+import {
+  cpuToMillicores,
+  memoryToMi,
+  type ResolvedNamespacePlan,
+  type ResourceOverrides,
+} from "stackberth-common/schemas";
 
 export const NAMESPACE_ORG_LABEL = "stackberth.dev/org-id";
 

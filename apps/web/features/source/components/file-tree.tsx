@@ -1,11 +1,8 @@
 "use client";
 
-import {
-  SOURCE_NODE_KIND,
-  type SourceNode,
-} from "@aliturki/stackberth-common/schemas";
 import { ChevronDown, ChevronRight, File, Folder } from "lucide-react";
 import { useMemo, useState } from "react";
+import { SOURCE_NODE_KIND, type SourceNode } from "stackberth-common/schemas";
 import { cn } from "@/lib/utils";
 
 export type TreeNode = {

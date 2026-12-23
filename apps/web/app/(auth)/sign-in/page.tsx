@@ -1,4 +1,4 @@
-import { PLATFORM_BRAND_NAME } from "@aliturki/stackberth-common/constants";
+import { PLATFORM_BRAND_NAME } from "stackberth-common/constants";
 import { continueTo, type SearchParams } from "@/lib/continue-to";
 import { getTenantBrand } from "@/lib/tenant";
 import { AuthForm } from "./auth-form";

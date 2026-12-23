@@ -1,12 +1,12 @@
 "use client";
 
+import { RefreshCw, Stethoscope } from "lucide-react";
+import { useState } from "react";
 import {
   type CheckStatus,
   DOCTOR_CATEGORIES,
   type DoctorCategory,
-} from "@aliturki/stackberth-common/constants";
-import { RefreshCw, Stethoscope } from "lucide-react";
-import { useState } from "react";
+} from "stackberth-common/constants";
 import { STATUS_TONE_DOT } from "@/components/common/status-tone";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { Button } from "@/components/ui/button";

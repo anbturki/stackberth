@@ -1,9 +1,9 @@
+import { useQuery } from "@tanstack/react-query";
 import type {
   BulkPasteServiceEnvVarsInput,
   PutServiceEnvVarsInput,
   ServiceEnvVar,
-} from "@aliturki/stackberth-common/schemas";
-import { useQuery } from "@tanstack/react-query";
+} from "stackberth-common/schemas";
 import {
   api,
   bulkPasteServiceEnvVars,

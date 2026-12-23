@@ -14,14 +14,14 @@ import {
   postgresSpecSchema,
   SCOPE_REACH_CAPABLE_KINDS,
   updateManagedServiceInputSchema,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import {
   namespaceManagedControlCnpName,
   postgres,
   synthesizeNamespaceManagedControlCnp,
   synthesizeWorkspaceReachNp,
   workspaceReachNpName,
-} from "@aliturki/stackberth-core/manifest";
+} from "stackberth-core/manifest";
 import { HANDLERS } from "../src/services/managed-service-handlers";
 
 function assert(cond: unknown, msg: string): asserts cond {

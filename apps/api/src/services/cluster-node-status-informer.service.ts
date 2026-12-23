@@ -8,18 +8,18 @@
 // the watch set follows host_cluster.bootstrapState without needing an api
 // restart.
 
-import { HOST_CLUSTER_BOOTSTRAP_STATE } from "@aliturki/stackberth-common/constants";
-import {
-  CLUSTER_NODE_JOIN_STATE,
-  CLUSTER_NODE_ROLE,
-} from "@aliturki/stackberth-common/schemas";
-import { k8s } from "@aliturki/stackberth-core/clients";
 import {
   type ClusterNodeRow,
   clusterNodesRepository,
   type HostClusterRow,
   hostClustersRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { HOST_CLUSTER_BOOTSTRAP_STATE } from "stackberth-common/constants";
+import {
+  CLUSTER_NODE_JOIN_STATE,
+  CLUSTER_NODE_ROLE,
+} from "stackberth-common/schemas";
+import { k8s } from "stackberth-core/clients";
 import { isUniqueViolation } from "../lib/db-errors";
 import { errorMessage } from "../lib/errors";
 import { getHostClusterRegistry } from "../lib/host-cluster-registry";

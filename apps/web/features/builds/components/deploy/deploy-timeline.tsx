@@ -2,7 +2,7 @@ import {
   type BuildStep,
   SOURCE_KIND,
   type SourceKind,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import { DeployStepRow } from "./deploy-step-row";
 
 export function DeployTimeline({

@@ -1,10 +1,7 @@
-import { STACKBERTH_INTERNAL_SUFFIX } from "@aliturki/stackberth-common/constants";
-import {
-  NETWORK_SCOPES,
-  SOURCE_KIND,
-} from "@aliturki/stackberth-common/schemas";
 import { ExternalLink, FolderGit2, Globe, Lock, Package } from "lucide-react";
 import Link from "next/link";
+import { STACKBERTH_INTERNAL_SUFFIX } from "stackberth-common/constants";
+import { NETWORK_SCOPES, SOURCE_KIND } from "stackberth-common/schemas";
 import { IconTile } from "@/components/common/icon-tile";
 import { STATUS_TONE_BADGE } from "@/components/common/status-tone";
 import { Badge } from "@/components/ui/badge";

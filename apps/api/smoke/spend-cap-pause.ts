@@ -5,7 +5,7 @@
 // synth - a paused service's Deployment is pinned to replicas 0 (nothing scales
 // it back up because the caller drops the HPA/scale-to-zero).
 
-import { synthesizeDeployment } from "@aliturki/stackberth-core/manifest";
+import { synthesizeDeployment } from "stackberth-core/manifest";
 import { planPauseResume } from "../src/services/spend-cap-reconciler.service";
 
 function assert(cond: unknown, msg: string): asserts cond {

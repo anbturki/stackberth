@@ -1,14 +1,3 @@
-import type {
-  EnvironmentEnvVar,
-  ListEnvironmentEnvVarsQuery,
-  OrgId,
-  PutEnvironmentEnvVarsInput,
-  UpsertEnvironmentEnvVar,
-} from "@aliturki/stackberth-common/schemas";
-import {
-  ENV_VAR_TOTAL_MAX_BYTES_PER_ENV,
-  SERVICE_ENV_VAR_SCOPE,
-} from "@aliturki/stackberth-common/schemas";
 import {
   decryptEnvironmentVar,
   type EnvironmentEnvVarRow,
@@ -20,7 +9,18 @@ import {
   NONCE_LEN_BYTES,
   projectsRepository,
   unwrapOrgDek,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import type {
+  EnvironmentEnvVar,
+  ListEnvironmentEnvVarsQuery,
+  OrgId,
+  PutEnvironmentEnvVarsInput,
+  UpsertEnvironmentEnvVar,
+} from "stackberth-common/schemas";
+import {
+  ENV_VAR_TOTAL_MAX_BYTES_PER_ENV,
+  SERVICE_ENV_VAR_SCOPE,
+} from "stackberth-common/schemas";
 import { enforceDedupe, validateUpserts } from "../lib/env-var-policy";
 import { BadRequestError, NotFoundError } from "../lib/errors";
 import { parseDotEnv } from "./service-env-var.service";

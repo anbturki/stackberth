@@ -1,7 +1,7 @@
-import type { DeployTargetKind } from "@aliturki/stackberth-common/constants";
-import type { NetworkScope } from "@aliturki/stackberth-common/schemas";
-import type { k8s } from "@aliturki/stackberth-core/clients";
-import type { ManagedServiceRow } from "@aliturki/stackberth-db";
+import type { ManagedServiceRow } from "@stackberth/db";
+import type { DeployTargetKind } from "stackberth-common/constants";
+import type { NetworkScope } from "stackberth-common/schemas";
+import type { k8s } from "stackberth-core/clients";
 
 // The resolved place a managed service's workloads land, from the deploy-target
 // port. `namespace` mode applies into the org-scoped host namespace and the
@@ -78,7 +78,7 @@ export type ManagedKindHandler = {
   getCredentials?(row: ManagedServiceRow): Promise<ManagedCredentials | null>;
   // Reconcile network reach (public/project/workspace) against the live
   // cluster. Kinds without an external reach implement a no-op;
-  // SCOPE_REACH_CAPABLE_KINDS in @aliturki/stackberth-common gates which kinds accept a
+  // SCOPE_REACH_CAPABLE_KINDS in stackberth-common gates which kinds accept a
   // scope flip at all.
   reconcileScope(
     row: ManagedServiceRow,

@@ -1,10 +1,10 @@
 "use client";
 
-import { templateSpecSchema } from "@aliturki/stackberth-common/schemas";
 import { ChevronDown, ChevronRight, Plus, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import { templateSpecSchema } from "stackberth-common/schemas";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,

@@ -2,7 +2,7 @@ import {
   CLUSTER_STATUS,
   CREDENTIAL_STATUS,
   DEPLOY_STATUS,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import {
   STATUS_TONE_BADGE,
   type StatusTone,

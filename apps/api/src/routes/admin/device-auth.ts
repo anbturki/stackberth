@@ -1,13 +1,13 @@
 import {
-  approveDeviceInputSchema,
-  denyDeviceInputSchema,
-} from "@aliturki/stackberth-common/schemas";
-import {
   deviceAuthIntentsRepository,
   deviceCodesRepository,
   hostClustersRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
 import { Elysia } from "elysia";
+import {
+  approveDeviceInputSchema,
+  denyDeviceInputSchema,
+} from "stackberth-common/schemas";
 import * as z from "zod";
 import { NotFoundError } from "../../lib/errors";
 import { adminPlugin } from "../../plugins/admin.plugin";

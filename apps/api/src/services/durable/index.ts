@@ -1,4 +1,4 @@
-import { config } from "@aliturki/stackberth-common/config";
+import { config } from "stackberth-common/config";
 import {
   createDuratonDispatcher,
   type DuratonDispatcherConfig,

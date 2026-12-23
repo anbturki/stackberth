@@ -1,7 +1,7 @@
 "use client";
 
-import type { Environment } from "@aliturki/stackberth-common/schemas";
 import { useState } from "react";
+import type { Environment } from "stackberth-common/schemas";
 import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { UrlTabs } from "@/components/url-tabs";
 import {

@@ -10,18 +10,13 @@
 // colliding. Requires DATABASE_URL (present in the api container); exits 78 if
 // the DB is unreachable so the runner treats it as skip, not fail.
 
+import { createId } from "@paralleldrive/cuid2";
 import {
   createPersonalOrg,
   resolveHostOrgId,
-} from "@aliturki/stackberth-auth/org-resolution";
-import { getDb, tenantsRepository } from "@aliturki/stackberth-db";
-import {
-  member,
-  organization,
-  tenant,
-  user,
-} from "@aliturki/stackberth-db/schema";
-import { createId } from "@paralleldrive/cuid2";
+} from "@stackberth/auth/org-resolution";
+import { getDb, tenantsRepository } from "@stackberth/db";
+import { member, organization, tenant, user } from "@stackberth/db/schema";
 import { eq, inArray } from "drizzle-orm";
 
 function assert(cond: unknown, msg: string): asserts cond {

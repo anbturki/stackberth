@@ -1,5 +1,5 @@
-import { SERVICE_CUSTOM_DOMAIN_STATUS } from "@aliturki/stackberth-common/constants";
 import { type Query, useQuery } from "@tanstack/react-query";
+import { SERVICE_CUSTOM_DOMAIN_STATUS } from "stackberth-common/constants";
 import {
   type CustomDomainStatusResult,
   servicesApi,

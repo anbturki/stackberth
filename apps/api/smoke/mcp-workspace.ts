@@ -1,13 +1,10 @@
 // MCP workspace selection: persist, non-member rejection, and revocation clear.
 // Idempotent. Direct DB + service, no external deps.
 
-import { PLATFORM_TENANT_ID } from "@aliturki/stackberth-common/constants";
-import {
-  getDb,
-  mcpWorkspaceSelectionRepository as sel,
-} from "@aliturki/stackberth-db";
-import { member, organization, user } from "@aliturki/stackberth-db/schema";
+import { getDb, mcpWorkspaceSelectionRepository as sel } from "@stackberth/db";
+import { member, organization, user } from "@stackberth/db/schema";
 import { eq } from "drizzle-orm";
+import { PLATFORM_TENANT_ID } from "stackberth-common/constants";
 import { HttpError } from "../src/lib/errors";
 import { mcpWorkspaceService } from "../src/services/mcp-workspace.service";
 

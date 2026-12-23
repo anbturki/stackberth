@@ -3,8 +3,8 @@
 // stored; only its sha256 hex hash. Verification is a single lookup on
 // the unique tokenHash index plus a revokedAt IS NULL gate.
 
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
 import { and, eq, isNull } from "drizzle-orm";
+import type { OrgId } from "stackberth-common/schemas";
 import { getDb } from "../client";
 import {
   type NewServiceDeployTokenRow,

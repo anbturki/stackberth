@@ -1,10 +1,7 @@
 "use client";
 
-import type {
-  BuildJob,
-  ServiceDeploy,
-} from "@aliturki/stackberth-common/schemas";
 import { useCallback, useEffect, useState } from "react";
+import type { BuildJob, ServiceDeploy } from "stackberth-common/schemas";
 import { STREAM_STATUS, type StreamStatus } from "./stream-status";
 
 type Snapshot = {

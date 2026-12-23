@@ -1,20 +1,4 @@
-import { DEFAULT_SERVICE_PORT } from "@aliturki/stackberth-common/constants";
-import {
-  type CreateServiceInput,
-  deriveServiceSlug,
-  NETWORK_SCOPES,
-  type OrgId,
-  SERVICE_BUILDER,
-  SOURCE_KIND,
-  type UpdateServiceInput,
-} from "@aliturki/stackberth-common/schemas";
-import { k8s, sourceStore } from "@aliturki/stackberth-core/clients";
-import {
-  envSecretName,
-  interceptorExternalNameSvcName,
-  MANAGED_KINDS,
-  workspaceReachNpName,
-} from "@aliturki/stackberth-core/manifest";
+import { createId } from "@paralleldrive/cuid2";
 import {
   buildJobsRepository,
   type EnvironmentRow,
@@ -27,8 +11,24 @@ import {
   serviceDeploysRepository,
   servicesRepository,
   tenantsRepository,
-} from "@aliturki/stackberth-db";
-import { createId } from "@paralleldrive/cuid2";
+} from "@stackberth/db";
+import { DEFAULT_SERVICE_PORT } from "stackberth-common/constants";
+import {
+  type CreateServiceInput,
+  deriveServiceSlug,
+  NETWORK_SCOPES,
+  type OrgId,
+  SERVICE_BUILDER,
+  SOURCE_KIND,
+  type UpdateServiceInput,
+} from "stackberth-common/schemas";
+import { k8s, sourceStore } from "stackberth-core/clients";
+import {
+  envSecretName,
+  interceptorExternalNameSvcName,
+  MANAGED_KINDS,
+  workspaceReachNpName,
+} from "stackberth-core/manifest";
 import { BadRequestError, errorMessage, NotFoundError } from "../lib/errors";
 import { isVerifyTimeout, raceVerifyTimeout } from "../lib/host-verify-timeout";
 import { serializeService } from "../lib/serialize";

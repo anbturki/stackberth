@@ -1,5 +1,5 @@
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
 import { and, asc, eq, isNull, or } from "drizzle-orm";
+import type { OrgId } from "stackberth-common/schemas";
 import { getDb } from "../client";
 import {
   type TemplateInsert,

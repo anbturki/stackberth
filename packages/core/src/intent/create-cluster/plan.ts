@@ -7,7 +7,7 @@ import {
   type ClusterTier,
   type ResourceOverrides,
   TIER_SPECS,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import type { Application } from "../../clients/argocd/types";
 import {
   argocdClusterName,
@@ -42,7 +42,7 @@ type ControlPlaneSpec = {
   memoryLimit: string;
 };
 
-// Merge tier defaults (from TIER_SPECS in @aliturki/stackberth-common) with the
+// Merge tier defaults (from TIER_SPECS in stackberth-common) with the
 // per-cluster override. Throws for dedicated until the host-K3s provisioner
 // lands in a later Stream-A phase.
 function resolveControlPlane(

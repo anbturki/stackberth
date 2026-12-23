@@ -2,12 +2,12 @@
 // into the registry. The receiver runs sync, in-request, so a handler must
 // enqueue work and return fast (10s GitHub timeout).
 
-import { config } from "@aliturki/stackberth-common/config";
-import type { GithubHandlerError } from "@aliturki/stackberth-common/schemas";
 import {
   type GithubWebhookEventRow,
   githubWebhookEventsRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { config } from "stackberth-common/config";
+import type { GithubHandlerError } from "stackberth-common/schemas";
 import {
   BadRequestError,
   errorMessage,

@@ -1,8 +1,5 @@
-import {
-  CLUSTER_ISSUERS,
-  INGRESS_CLASS,
-} from "@aliturki/stackberth-common/constants";
-import { tenantsRepository } from "@aliturki/stackberth-db";
+import { tenantsRepository } from "@stackberth/db";
+import { CLUSTER_ISSUERS, INGRESS_CLASS } from "stackberth-common/constants";
 import { tenantAppWildcardHost } from "../host-cluster-app-dns.service";
 import type {
   AddonExtraManifests,

@@ -1,12 +1,12 @@
 "use client";
 
-import type {
-  ServiceEnvVarScope,
-  ServiceEnvVarSource,
-} from "@aliturki/stackberth-common/schemas";
 import { Copy, Lock, SlidersHorizontal, Trash2, Unlock } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import type {
+  ServiceEnvVarScope,
+  ServiceEnvVarSource,
+} from "stackberth-common/schemas";
 import { ACTION_MENU_ENTRY, ActionMenu } from "@/components/action-menu";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

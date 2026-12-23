@@ -1,18 +1,18 @@
 import {
-  PLATFORM_ADMIN_ROLE,
-  TENANT_BRAND_HEADER,
-  TENANT_ID_HEADER,
-  TENANT_SLUG_HEADER,
-} from "@aliturki/stackberth-common/constants";
-import {
   adminClient,
   emailOTPClient,
   organizationClient,
 } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
+import {
+  PLATFORM_ADMIN_ROLE,
+  TENANT_BRAND_HEADER,
+  TENANT_ID_HEADER,
+  TENANT_SLUG_HEADER,
+} from "stackberth-common/constants";
 import { config } from "@/lib/config";
 
-// Better Auth client. Mirrors the plugin set in @aliturki/stackberth-auth (organization +
+// Better Auth client. Mirrors the plugin set in @stackberth/auth (organization +
 // admin). baseURL points at the api - Better Auth handler is mounted at
 // /api/auth/*.
 //

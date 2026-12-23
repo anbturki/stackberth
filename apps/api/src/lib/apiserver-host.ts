@@ -1,5 +1,5 @@
-import { config } from "@aliturki/stackberth-common/config";
-import { TENANT_APP_ZONE_DEFAULT } from "@aliturki/stackberth-common/constants";
+import { config } from "stackberth-common/config";
+import { TENANT_APP_ZONE_DEFAULT } from "stackberth-common/constants";
 
 // Public hostname a host cluster's API server answers on when its reach mode is
 // cf-tunnel-access. The tunnel routes this hostname to the in-cluster API

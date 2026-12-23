@@ -1,5 +1,5 @@
-import { TENANT_ID_HEADER } from "@aliturki/stackberth-common/constants";
 import { APIError, createAuthMiddleware } from "better-auth/api";
+import { TENANT_ID_HEADER } from "stackberth-common/constants";
 import { mcpResource } from "../config/public-origin";
 import * as tenantSvc from "../tenant";
 

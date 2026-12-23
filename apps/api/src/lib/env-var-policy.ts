@@ -1,4 +1,4 @@
-import { ENV_VAR_VALUE_MAX_BYTES } from "@aliturki/stackberth-common/schemas";
+import { ENV_VAR_VALUE_MAX_BYTES } from "stackberth-common/schemas";
 import { BadRequestError } from "./errors";
 
 // Keys we refuse to set at any scope (project / environment / service).

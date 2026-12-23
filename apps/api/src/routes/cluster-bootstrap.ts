@@ -1,3 +1,4 @@
+import { Elysia } from "elysia";
 import {
   bindDeviceIntentInputSchema,
   bootstrapCredentialsResponseSchema,
@@ -5,8 +6,7 @@ import {
   fetchJoinCredentialsInputSchema,
   handbackInputSchema,
   reportBootstrapProgressInputSchema,
-} from "@aliturki/stackberth-common/schemas";
-import { Elysia } from "elysia";
+} from "stackberth-common/schemas";
 import { sessionPlugin } from "../plugins/auth.plugin";
 import { clusterBootstrapService } from "../services/cluster-bootstrap.service";
 import { clusterNodeService } from "../services/cluster-node.service";

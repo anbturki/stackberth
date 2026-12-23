@@ -1,7 +1,7 @@
 import type {
   CreateTenantInput,
   UpdateTenantInput,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 
 function emptyToNull(value: string | null | undefined): string | null {
   if (value === undefined || value === null) return null;

@@ -1,13 +1,13 @@
+import { Boxes } from "lucide-react";
+import { headers } from "next/headers";
+import { notFound } from "next/navigation";
 import type {
   BuildJob,
   Environment,
   ManagedService,
   Service,
   ServiceDeploy,
-} from "@aliturki/stackberth-common/schemas";
-import { Boxes } from "lucide-react";
-import { headers } from "next/headers";
-import { notFound } from "next/navigation";
+} from "stackberth-common/schemas";
 import { EmptyState } from "@/components/page/empty-state";
 import { BuildDetailView } from "@/features/builds";
 import { NewResourceView, ResourceDetailView } from "@/features/resources";

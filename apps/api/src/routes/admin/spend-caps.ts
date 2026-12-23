@@ -1,5 +1,5 @@
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
 import { Elysia } from "elysia";
+import type { OrgId } from "stackberth-common/schemas";
 import * as z from "zod";
 import { adminPlugin } from "../../plugins/admin.plugin";
 import {

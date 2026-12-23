@@ -1,4 +1,4 @@
-import type { MeterUnit } from "@aliturki/stackberth-common/constants";
+import type { MeterUnit } from "stackberth-common/constants";
 
 // Product-friendly formatting for meter values. bytes / byte-hours scale to
 // GB/TB(-hr) (decimal, matching product convention); vCPU-hours and minutes keep

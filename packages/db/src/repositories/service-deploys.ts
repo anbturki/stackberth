@@ -1,7 +1,7 @@
 // Org-scoped repository for service_deploy rows.
 
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
 import { and, desc, eq, inArray } from "drizzle-orm";
+import type { OrgId } from "stackberth-common/schemas";
 import { getDb } from "../client";
 import { notifyPipelineUpdate } from "../notify";
 import {

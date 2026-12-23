@@ -1,7 +1,7 @@
-import { PLATFORM_ADMIN_ROLE } from "@aliturki/stackberth-common/constants";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import type { ReactNode } from "react";
+import { PLATFORM_ADMIN_ROLE } from "stackberth-common/constants";
 import { AdminSidebar } from "@/components/layout/admin-sidebar";
 import { getSessionWithOrg } from "@/lib/auth-client";
 

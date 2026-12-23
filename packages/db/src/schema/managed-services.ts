@@ -46,7 +46,7 @@ export const managedService = pgTable(
     spec: jsonb("spec").notNull(),
     status: text("status").notNull().default("pending"),
     statusMessage: text("status_message"),
-    // Unified reachability. See NETWORK_SCOPES in @aliturki/stackberth-common. Databases
+    // Unified reachability. See NETWORK_SCOPES in stackberth-common. Databases
     // default to project (in-namespace only). public = LoadBalancer endpoint;
     // workspace = reach NetworkPolicy allowing same-org namespaces (lets an
     // app in a sibling project reach this database).

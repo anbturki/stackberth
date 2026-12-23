@@ -1,18 +1,18 @@
 import {
+  type BuildJobRow,
+  buildJobsRepository,
+  type ServiceRow,
+  servicesRepository,
+} from "@stackberth/db";
+import {
   BUILD_JOB_STATUS,
   type DeployServiceInput,
   type DeployTrigger,
   type OrgId,
   SERVICE_BUILDER,
   SOURCE_KIND,
-} from "@aliturki/stackberth-common/schemas";
-import { github } from "@aliturki/stackberth-core/clients";
-import {
-  type BuildJobRow,
-  buildJobsRepository,
-  type ServiceRow,
-  servicesRepository,
-} from "@aliturki/stackberth-db";
+} from "stackberth-common/schemas";
+import { github } from "stackberth-core/clients";
 import { ConflictError, NotFoundError } from "../lib/errors";
 import { splitRepoFullName } from "../lib/repo-full-name";
 import { buildOrchestratorService } from "./build-orchestrator.service";

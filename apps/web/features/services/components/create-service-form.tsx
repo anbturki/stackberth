@@ -1,5 +1,9 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { Controller } from "react-hook-form";
+import { toast } from "sonner";
 import {
   type CreateServiceInput,
   createServiceInputSchema,
@@ -9,11 +13,7 @@ import {
   SERVICE_BUILDER,
   SERVICE_ENV_VAR_SCOPE,
   SERVICE_KIND,
-} from "@aliturki/stackberth-common/schemas";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { Controller } from "react-hook-form";
-import { toast } from "sonner";
+} from "stackberth-common/schemas";
 import { FormError } from "@/components/forms/form-error";
 import { FormField } from "@/components/forms/form-field";
 import { FormSelect } from "@/components/forms/form-select";

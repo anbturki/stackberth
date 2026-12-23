@@ -2,7 +2,7 @@
 // user with no org on a host tenant is auto-provisioned one only when that
 // tenant allows self-serve; otherwise it's operator/invite-only. Pure.
 
-import { mayProvisionOrg } from "@aliturki/stackberth-auth/org-resolution";
+import { mayProvisionOrg } from "@stackberth/auth/org-resolution";
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) {

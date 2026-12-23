@@ -1,17 +1,17 @@
 import {
-  MANAGED_SERVICE_STATUS,
-  type ObjectStoreSpec,
-  type OrgId,
-} from "@aliturki/stackberth-common/schemas";
-import { cloudflare } from "@aliturki/stackberth-core/clients";
-import { objectStore } from "@aliturki/stackberth-core/manifest";
-import {
   decryptValue,
   encryptValue,
   type ManagedServiceRow,
   managedServicesRepository,
   unwrapOrgDek,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import {
+  MANAGED_SERVICE_STATUS,
+  type ObjectStoreSpec,
+  type OrgId,
+} from "stackberth-common/schemas";
+import { cloudflare } from "stackberth-core/clients";
+import { objectStore } from "stackberth-core/manifest";
 import { ConflictError } from "../../lib/errors";
 import { resolveCloudflareApiCredentials } from "../../lib/r2-credentials-resolver";
 import {

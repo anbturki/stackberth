@@ -1,12 +1,12 @@
 "use client";
 
+import { useState } from "react";
+import { toast } from "sonner";
 import {
   NETWORK_SCOPES,
   type NetworkScope,
   type Service,
-} from "@aliturki/stackberth-common/schemas";
-import { useState } from "react";
-import { toast } from "sonner";
+} from "stackberth-common/schemas";
 import { FormSelect } from "@/components/forms/form-select";
 import { updateService } from "@/lib/api-client";
 import { extractApiError } from "@/lib/api-error";

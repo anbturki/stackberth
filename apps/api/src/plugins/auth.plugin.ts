@@ -7,9 +7,9 @@
 // zod discriminatedUnion (e.g. credentialPayloadSchema). Macros
 // propagate types per-route via the options bag and survive that.
 
-import { auth as betterAuth } from "@aliturki/stackberth-auth";
-import { resolveHostOrgId } from "@aliturki/stackberth-auth/org-resolution";
-import * as tenantSvc from "@aliturki/stackberth-auth/tenant";
+import { auth as betterAuth } from "@stackberth/auth";
+import { resolveHostOrgId } from "@stackberth/auth/org-resolution";
+import * as tenantSvc from "@stackberth/auth/tenant";
 import { Elysia } from "elysia";
 
 // Resolve the tenant the request's host belongs to (resolver LRU-caches the

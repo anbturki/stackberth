@@ -1,4 +1,3 @@
-import { resolveNamespacePlanSafe } from "@aliturki/stackberth-common/schemas";
 import type {
   BuildJobRow,
   BuildStepRow,
@@ -11,7 +10,8 @@ import type {
   TemplateInstanceRow,
   TemplateVersionRow,
   TenantRow,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { resolveNamespacePlanSafe } from "stackberth-common/schemas";
 import {
   tenantCustomDomainUrl,
   tenantPrimaryUrl,

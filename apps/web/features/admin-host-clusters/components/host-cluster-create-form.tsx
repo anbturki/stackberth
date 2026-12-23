@@ -1,8 +1,8 @@
 "use client";
 
-import { createHostClusterInputSchema } from "@aliturki/stackberth-common/schemas";
 import { Controller, type FieldError } from "react-hook-form";
 import { toast } from "sonner";
+import { createHostClusterInputSchema } from "stackberth-common/schemas";
 import { FormError } from "@/components/forms/form-error";
 import { FormField } from "@/components/forms/form-field";
 import { FormSelect } from "@/components/forms/form-select";

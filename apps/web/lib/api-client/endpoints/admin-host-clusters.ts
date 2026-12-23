@@ -2,7 +2,7 @@ import type {
   CreateHostClusterInput,
   InstallAddonInput,
   UpdateHostClusterInput,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import { api } from "../client";
 import { type FetchOptions, withHeaders } from "./_helpers";
 

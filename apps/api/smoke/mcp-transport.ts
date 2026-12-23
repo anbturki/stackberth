@@ -1,13 +1,10 @@
 // /mcp Streamable HTTP transport: auth rejection, authenticated protocol access,
 // and origin-root OAuth discovery. Idempotent. Needs DATABASE_URL.
 
-import {
-  MCP_SCOPE_VALUES,
-  MCP_SCOPES,
-} from "@aliturki/stackberth-common/constants";
-import { getDb } from "@aliturki/stackberth-db";
-import { user } from "@aliturki/stackberth-db/schema";
+import { getDb } from "@stackberth/db";
+import { user } from "@stackberth/db/schema";
 import { eq } from "drizzle-orm";
+import { MCP_SCOPE_VALUES, MCP_SCOPES } from "stackberth-common/constants";
 import { MCP_SERVER_INFO } from "../src/services/mcp";
 import { bearer, issueMcpToken } from "./lib/mcp-token";
 

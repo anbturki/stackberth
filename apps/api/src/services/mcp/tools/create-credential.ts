@@ -1,6 +1,6 @@
-import { MCP_SCOPES } from "@aliturki/stackberth-common/constants";
-import { createCredentialSchema } from "@aliturki/stackberth-common/schemas";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { MCP_SCOPES } from "stackberth-common/constants";
+import { createCredentialSchema } from "stackberth-common/schemas";
 import { credentialService } from "../../credential.service";
 import type { McpContext } from "../context";
 import { runGuarded } from "./lib/guard";

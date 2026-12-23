@@ -1,12 +1,12 @@
-import { config } from "@aliturki/stackberth-common/config";
+import { type TenantRow, tenantsRepository } from "@stackberth/db";
+import { config } from "stackberth-common/config";
 import {
   PLATFORM_CONSOLE_HOST,
   PLATFORM_CONSOLE_LABELS,
   PLATFORM_ROOT_DOMAIN,
   PLATFORM_TENANT_ID,
-} from "@aliturki/stackberth-common/constants";
-import { RESERVED_TENANT_SLUGS } from "@aliturki/stackberth-common/schemas";
-import { type TenantRow, tenantsRepository } from "@aliturki/stackberth-db";
+} from "stackberth-common/constants";
+import { RESERVED_TENANT_SLUGS } from "stackberth-common/schemas";
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const CACHE_MAX_ENTRIES = 5000;

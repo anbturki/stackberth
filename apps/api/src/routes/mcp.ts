@@ -2,7 +2,7 @@ import {
   mcpDiscoveryMetadata,
   mcpProtectedResourceMetadata,
   requireMcpAuth,
-} from "@aliturki/stackberth-auth/mcp";
+} from "@stackberth/auth/mcp";
 import { Elysia } from "elysia";
 import { handleMcpRequest } from "../services/mcp";
 

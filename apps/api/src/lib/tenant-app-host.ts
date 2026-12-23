@@ -1,8 +1,8 @@
-import { config } from "@aliturki/stackberth-common/config";
+import { config } from "stackberth-common/config";
 import {
   isPlatformTenant,
   TENANT_APP_ZONE_DEFAULT,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 
 // Base domain a tenant's deployed apps hang off. The platform tenant (the
 // operator's own, B2C) sits at the app zone apex (example.com), so its apps are

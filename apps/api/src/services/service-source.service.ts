@@ -1,3 +1,4 @@
+import type { ServiceRow } from "@stackberth/db";
 import {
   type OrgId,
   SOURCE_FILE_MAX_BYTES,
@@ -5,9 +6,8 @@ import {
   SOURCE_NODE_KIND,
   type SourceFile,
   type SourceTree,
-} from "@aliturki/stackberth-common/schemas";
-import { github } from "@aliturki/stackberth-core/clients";
-import type { ServiceRow } from "@aliturki/stackberth-db";
+} from "stackberth-common/schemas";
+import { github } from "stackberth-core/clients";
 import { BadRequestError, NotFoundError } from "../lib/errors";
 import { serviceService } from "./service.service";
 

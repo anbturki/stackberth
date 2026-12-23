@@ -6,13 +6,10 @@
 // never receive events for org B (defense in depth on top of the route
 // auth check).
 
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
-import { createCluster } from "@aliturki/stackberth-core/intent";
-import type {
-  ClusterRow,
-  UpdateClusterStatusInput,
-} from "@aliturki/stackberth-db";
-import { clustersRepository } from "@aliturki/stackberth-db";
+import type { ClusterRow, UpdateClusterStatusInput } from "@stackberth/db";
+import { clustersRepository } from "@stackberth/db";
+import type { OrgId } from "stackberth-common/schemas";
+import { createCluster } from "stackberth-core/intent";
 import { verifyToPatch } from "../lib/cluster-status";
 import { EventHub } from "../lib/event-hub";
 import { getHostClient } from "../lib/host-client";

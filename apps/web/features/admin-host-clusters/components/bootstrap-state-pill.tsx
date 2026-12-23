@@ -1,8 +1,8 @@
 "use client";
 
-import type { HostClusterBootstrapState } from "@aliturki/stackberth-common/constants";
 import { useQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
+import type { HostClusterBootstrapState } from "stackberth-common/constants";
 import { hostClustersApi, hostClustersKeys } from "../api";
 
 const POLL_MS = 5000;

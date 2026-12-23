@@ -1,9 +1,6 @@
-import { auth } from "@aliturki/stackberth-auth";
-import { isSignedConsentQuery } from "@aliturki/stackberth-auth/mcp";
-import {
-  MCP_SCOPE_VALUES,
-  type McpScope,
-} from "@aliturki/stackberth-common/constants";
+import { auth } from "@stackberth/auth";
+import { isSignedConsentQuery } from "@stackberth/auth/mcp";
+import { MCP_SCOPE_VALUES, type McpScope } from "stackberth-common/constants";
 import * as z from "zod";
 import { NotFoundError } from "../lib/errors";
 import { mcpWorkspaceService } from "./mcp-workspace.service";

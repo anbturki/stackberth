@@ -1,14 +1,14 @@
 "use client";
 
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
+import { toast } from "sonner";
 import {
   createServiceInputSchema,
   DEPLOY_TRIGGER,
   SERVICE_ENV_VAR_SCOPE,
   SOURCE_KIND,
-} from "@aliturki/stackberth-common/schemas";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
-import { toast } from "sonner";
+} from "stackberth-common/schemas";
 import {
   createService,
   deployService,

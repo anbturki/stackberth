@@ -4,10 +4,7 @@
 // only - never the k8s ResourceQuota nouns (requestsCpu/limitsMemory/pods/pvcs)
 // or the millicore "m" CPU notation. Pure (no network/DB), always runs.
 
-import {
-  CLUSTER_TIER,
-  toWorkspaceLimits,
-} from "@aliturki/stackberth-common/schemas";
+import { CLUSTER_TIER, toWorkspaceLimits } from "stackberth-common/schemas";
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) {

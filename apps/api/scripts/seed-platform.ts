@@ -10,24 +10,24 @@
 //
 // Defaults: email falls back to SEED_ADMIN_EMAIL so this can run unattended.
 
-import { auth } from "@aliturki/stackberth-auth";
+import { auth } from "@stackberth/auth";
 import {
   createPersonalOrg,
   resolveHostOrgId,
-} from "@aliturki/stackberth-auth/org-resolution";
+} from "@stackberth/auth/org-resolution";
+import {
+  getDb,
+  tenantKeyringRepository,
+  tenantsRepository,
+} from "@stackberth/db";
+import { user as userTable } from "@stackberth/db/schema";
+import { eq } from "drizzle-orm";
 import {
   PLATFORM_ADMIN_ROLE,
   PLATFORM_BRAND_NAME,
   PLATFORM_TENANT_ID,
   PLATFORM_TENANT_SLUG,
-} from "@aliturki/stackberth-common/constants";
-import {
-  getDb,
-  tenantKeyringRepository,
-  tenantsRepository,
-} from "@aliturki/stackberth-db";
-import { user as userTable } from "@aliturki/stackberth-db/schema";
-import { eq } from "drizzle-orm";
+} from "stackberth-common/constants";
 
 type Args = {
   email: string;

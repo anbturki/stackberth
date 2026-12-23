@@ -1,6 +1,6 @@
-import { APISERVER_REACH_MODE } from "@aliturki/stackberth-common/constants";
-import type { cloudflare } from "@aliturki/stackberth-core/clients";
-import type { HostClusterRow } from "@aliturki/stackberth-db";
+import type { HostClusterRow } from "@stackberth/db";
+import { APISERVER_REACH_MODE } from "stackberth-common/constants";
+import type { cloudflare } from "stackberth-core/clients";
 import { apiserverTunnelHost } from "./apiserver-host";
 
 // In-cluster origin the tunnel forwards every tenant-app hostname to: the

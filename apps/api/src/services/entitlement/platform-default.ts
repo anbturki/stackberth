@@ -1,4 +1,4 @@
-import { defaultGrantsForPlan } from "@aliturki/stackberth-common/schemas";
+import { defaultGrantsForPlan } from "stackberth-common/schemas";
 import type { EntitlementAdapter } from "./types";
 
 // Platform-default adapter: grants are the tier's flat monthly allowance

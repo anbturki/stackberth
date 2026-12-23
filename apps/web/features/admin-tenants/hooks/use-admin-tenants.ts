@@ -1,8 +1,8 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
   CreateTenantInput,
   UpdateTenantInput,
-} from "@aliturki/stackberth-common/schemas";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+} from "stackberth-common/schemas";
 import { tenantsApi, tenantsKeys } from "../api";
 
 export function useAdminTenants() {

@@ -1,14 +1,14 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import { useMemo } from "react";
+import { toast } from "sonner";
 import {
   BUILD_STEP_STATUS,
   type BuildJob,
   type BuildStep,
   rollupPipelineStatus,
-} from "@aliturki/stackberth-common/schemas";
-import { useRouter } from "next/navigation";
-import { useMemo } from "react";
-import { toast } from "sonner";
+} from "stackberth-common/schemas";
 import { cancelBuild } from "@/lib/api-client";
 import { isFinished, progressPct } from "./deploy-copy";
 import { DeployHeader } from "./deploy-header";

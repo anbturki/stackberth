@@ -1,11 +1,8 @@
-import {
-  BUILD_JOB_STATUS,
-  type BuildJob,
-} from "@aliturki/stackberth-common/schemas";
 import { GitCommit, RotateCw } from "lucide-react";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BUILD_JOB_STATUS, type BuildJob } from "stackberth-common/schemas";
 import { type DotTone, StatusDot } from "@/components/common/status-dot";
 import { EmptyState } from "@/components/page/empty-state";
 import { PageHeader } from "@/components/page/page-header";

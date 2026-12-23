@@ -1,5 +1,5 @@
-import { config } from "@aliturki/stackberth-common/config";
-import { clients } from "@aliturki/stackberth-core";
+import { config } from "stackberth-common/config";
+import { clients } from "stackberth-core";
 import { InternalError } from "./errors";
 
 type TailscaleClient = ReturnType<

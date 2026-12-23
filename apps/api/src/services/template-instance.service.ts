@@ -1,16 +1,4 @@
 import {
-  type CreateTemplateInstanceInput,
-  type OrgId,
-  TEMPLATE_INSTANCE_STATUS,
-  type TemplateSpec,
-  templateSpecSchema,
-  type UpdateTemplateInstanceInput,
-  type UpgradeTemplateInstanceInput,
-} from "@aliturki/stackberth-common/schemas";
-import { generateStrongPassword } from "@aliturki/stackberth-common/utils/password";
-import { k8s } from "@aliturki/stackberth-core/clients";
-import { template as templateManifest } from "@aliturki/stackberth-core/manifest";
-import {
   type EnvironmentRow,
   environmentsRepository,
   organizationsRepository,
@@ -20,7 +8,19 @@ import {
   templateInstancesRepository,
   templatesRepository,
   templateVersionsRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import {
+  type CreateTemplateInstanceInput,
+  type OrgId,
+  TEMPLATE_INSTANCE_STATUS,
+  type TemplateSpec,
+  templateSpecSchema,
+  type UpdateTemplateInstanceInput,
+  type UpgradeTemplateInstanceInput,
+} from "stackberth-common/schemas";
+import { generateStrongPassword } from "stackberth-common/utils/password";
+import { k8s } from "stackberth-core/clients";
+import { template as templateManifest } from "stackberth-core/manifest";
 import { isUniqueViolation } from "../lib/db-errors";
 import { ConflictError, errorMessage, NotFoundError } from "../lib/errors";
 import {

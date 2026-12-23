@@ -1,5 +1,3 @@
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
-import { NETWORK_SCOPES } from "@aliturki/stackberth-common/schemas";
 import {
   buildJobsRepository,
   organizationsRepository,
@@ -8,7 +6,9 @@ import {
   serviceDeploysRepository,
   servicesRepository,
   tenantsRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import type { OrgId } from "stackberth-common/schemas";
+import { NETWORK_SCOPES } from "stackberth-common/schemas";
 import { serializeService } from "../lib/serialize";
 import { buildIngressHost } from "./service-deploy.service";
 import { rollupRuntime } from "./service-runtime.service";

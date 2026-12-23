@@ -1,10 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import type {
   ClusterActivityEntry,
   PodLogScope,
-} from "@aliturki/stackberth-common/schemas";
-import { useEffect, useState } from "react";
+} from "stackberth-common/schemas";
 
 export type ActivityStreamState = "connecting" | "open" | "closed";
 

@@ -2,6 +2,7 @@
 // services consume this; nothing else touches `db` for these rows directly.
 // Encrypts payloads on write, decrypts only inside getDecryptedPayload.
 
+import { and, eq } from "drizzle-orm";
 import {
   CREDENTIAL_AUTH_METHOD,
   type CredentialAuthMethod,
@@ -12,8 +13,7 @@ import {
   type ProviderCredential,
   type ProviderId,
   type ProviderKind,
-} from "@aliturki/stackberth-common/schemas";
-import { and, eq } from "drizzle-orm";
+} from "stackberth-common/schemas";
 import { getDb } from "../client";
 import { decryptPayload, encryptPayload } from "../crypto";
 import { organization } from "../schema/auth";

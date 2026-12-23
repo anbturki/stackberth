@@ -1,7 +1,7 @@
 import {
   DURABLE_DISPATCHER_KIND,
   DURABLE_JOB_KIND,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 import { startEndpointReadinessWatcher } from "../endpoint-readiness-watcher.service";
 import type { DurableJob } from "./jobs";
 import type { DurableDispatcher } from "./types";

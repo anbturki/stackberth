@@ -1,5 +1,5 @@
-import type { ResolvedNamespacePlan } from "@aliturki/stackberth-common/schemas";
-import type { HostClusterRow } from "@aliturki/stackberth-db";
+import type { HostClusterRow } from "@stackberth/db";
+import type { ResolvedNamespacePlan } from "stackberth-common/schemas";
 
 export type PlanCatalogContext = { hostCluster: HostClusterRow };
 

@@ -1,8 +1,8 @@
 import {
   PLAN_CATALOG_KIND,
   type PlanCatalogKind,
-} from "@aliturki/stackberth-common/constants";
-import type { GrantSet } from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/constants";
+import type { GrantSet } from "stackberth-common/schemas";
 import { ConflictError } from "../../lib/errors";
 import { platformDefaultEntitlement } from "./platform-default";
 import type { EntitlementContext } from "./types";

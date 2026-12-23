@@ -1,4 +1,3 @@
-import type { SleepSchedule } from "@aliturki/stackberth-common/constants";
 import { createId } from "@paralleldrive/cuid2";
 import { sql } from "drizzle-orm";
 import {
@@ -9,6 +8,7 @@ import {
   timestamp,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
+import type { SleepSchedule } from "stackberth-common/constants";
 import { project } from "./projects";
 
 // Deploy axis within a Project. Every Project auto-gets a `production`
@@ -28,7 +28,7 @@ export const environment = pgTable(
     displayName: text("display_name").notNull(),
     isProduction: boolean("is_production").notNull().default(false),
     // Scheduled downscale policy (kube-green SleepInfo). See SLEEP_SCHEDULES in
-    // @aliturki/stackberth-common. Production environments never sleep (CHECK below).
+    // stackberth-common. Production environments never sleep (CHECK below).
     sleepSchedule: text("sleep_schedule")
       .$type<SleepSchedule>()
       .notNull()

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import type { k8s } from "@aliturki/stackberth-core/clients";
+import type { k8s } from "stackberth-core/clients";
 import {
   summarizeAddonWorkload,
   summarizeCilium,

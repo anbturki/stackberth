@@ -1,10 +1,10 @@
 "use client";
 
-import { PLATFORM_TENANT_ID } from "@aliturki/stackberth-common/constants";
 import { Pencil, RefreshCw, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import { PLATFORM_TENANT_ID } from "stackberth-common/constants";
 import { Button } from "@/components/ui/button";
 import {
   DeleteTenantDialog,

@@ -2,7 +2,7 @@ import type {
   NetworkScope,
   ServiceBuilder,
   SourceInspectResult,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import type { EnvVarEntry } from "@/components/add-variables";
 
 export type WizardStep = "source" | "configure";

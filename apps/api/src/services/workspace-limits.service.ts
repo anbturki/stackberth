@@ -5,15 +5,12 @@
 // noun. A tenant/agent reads this before
 // deploying to know its headroom instead of hitting an over-quota rejection.
 
-import type {
-  OrgId,
-  WorkspaceLimits,
-} from "@aliturki/stackberth-common/schemas";
-import { toWorkspaceLimits } from "@aliturki/stackberth-common/schemas";
 import {
   hostClustersRepository,
   organizationsRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import type { OrgId, WorkspaceLimits } from "stackberth-common/schemas";
+import { toWorkspaceLimits } from "stackberth-common/schemas";
 import { NotFoundError } from "../lib/errors";
 
 export const workspaceLimitsService = {

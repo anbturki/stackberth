@@ -6,7 +6,7 @@
 //      public Certificate Transparency logs forever.
 // Drift in either silently breaks reach or leaks tenant identity.
 
-import { k8s } from "@aliturki/stackberth-core/clients";
+import { k8s } from "stackberth-core/clients";
 import {
   clusterOperatorHostname,
   clusterOperatorProxyFqdn,

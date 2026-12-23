@@ -8,14 +8,14 @@
 // 2. The status reconcile path + workflow_run handler -> reportTransition
 //    (appends DeploymentStatus + overwrites Commit Status).
 
-import { config } from "@aliturki/stackberth-common/config";
-import { PLATFORM_CONSOLE_HOST } from "@aliturki/stackberth-common/constants";
-import { github } from "@aliturki/stackberth-core/clients";
 import {
   type ServiceDeployRow,
   type ServiceRow,
   serviceDeploysRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { config } from "stackberth-common/config";
+import { PLATFORM_CONSOLE_HOST } from "stackberth-common/constants";
+import { github } from "stackberth-core/clients";
 import { errorMessage } from "../lib/errors";
 
 type CommitStatusState = github.CommitStatusState;

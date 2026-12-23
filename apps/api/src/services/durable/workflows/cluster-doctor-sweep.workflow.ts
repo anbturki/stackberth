@@ -1,9 +1,9 @@
+import { defineWorkflow } from "@duraton/sdk";
+import { hostClustersRepository } from "@stackberth/db";
 import {
   CHECK_STATUS,
   HOST_CLUSTER_BOOTSTRAP_STATE,
-} from "@aliturki/stackberth-common/constants";
-import { hostClustersRepository } from "@aliturki/stackberth-db";
-import { defineWorkflow } from "@duraton/sdk";
+} from "stackberth-common/constants";
 import { hostClusterDoctorService } from "../../host-cluster-doctor.service";
 
 // Cron-triggered, not job-dispatched: unlike the DURABLE_JOB_KIND workflows,

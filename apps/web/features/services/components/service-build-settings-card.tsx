@@ -1,11 +1,11 @@
 "use client";
 
+import { toast } from "sonner";
 import {
   type Service,
   type UpdateServiceInput,
   updateServiceInputSchema,
-} from "@aliturki/stackberth-common/schemas";
-import { toast } from "sonner";
+} from "stackberth-common/schemas";
 import { FormError } from "@/components/forms/form-error";
 import { FormField } from "@/components/forms/form-field";
 import { Button } from "@/components/ui/button";

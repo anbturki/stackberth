@@ -1,7 +1,7 @@
-import { config } from "@aliturki/stackberth-common/config";
-import { CLUSTER_REACH_MODE } from "@aliturki/stackberth-common/constants";
-import { cloudflare } from "@aliturki/stackberth-core/clients";
-import { hostClustersRepository } from "@aliturki/stackberth-db";
+import { hostClustersRepository } from "@stackberth/db";
+import { config } from "stackberth-common/config";
+import { CLUSTER_REACH_MODE } from "stackberth-common/constants";
+import { cloudflare } from "stackberth-core/clients";
 
 const LOG_PREFIX = "[app-edge-cert]";
 

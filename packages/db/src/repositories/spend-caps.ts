@@ -1,6 +1,6 @@
-import type { MeterKind } from "@aliturki/stackberth-common/constants";
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
 import { and, asc, eq } from "drizzle-orm";
+import type { MeterKind } from "stackberth-common/constants";
+import type { OrgId } from "stackberth-common/schemas";
 import { getDb } from "../client";
 import {
   type NewSpendCapRow,

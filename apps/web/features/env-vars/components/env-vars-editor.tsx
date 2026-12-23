@@ -1,12 +1,12 @@
 "use client";
 
-import type {
-  ServiceEnvVarScope,
-  ServiceEnvVarSource,
-} from "@aliturki/stackberth-common/schemas";
 import { Eye, Plus } from "lucide-react";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
+import type {
+  ServiceEnvVarScope,
+  ServiceEnvVarSource,
+} from "stackberth-common/schemas";
 import { EmptyState } from "@/components/empty-state";
 import { SectionHeader } from "@/components/page/section";
 import { Button } from "@/components/ui/button";

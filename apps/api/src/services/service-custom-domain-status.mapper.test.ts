@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { SERVICE_CUSTOM_DOMAIN_STATUS } from "@aliturki/stackberth-common/constants";
+import { SERVICE_CUSTOM_DOMAIN_STATUS } from "stackberth-common/constants";
 import { mapCfToCustomDomainStatus } from "./service-custom-domain-status.mapper";
 
 describe("mapCfToCustomDomainStatus", () => {

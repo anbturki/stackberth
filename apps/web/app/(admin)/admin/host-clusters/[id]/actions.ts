@@ -1,12 +1,12 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import type {
   HostClusterDeleteReport,
   InstallAddonInput,
   UpdateHostClusterInput,
-} from "@aliturki/stackberth-common/schemas";
-import { revalidatePath } from "next/cache";
-import { headers } from "next/headers";
+} from "stackberth-common/schemas";
 import {
   bootstrapAdminHostCluster,
   deleteAdminHostCluster,

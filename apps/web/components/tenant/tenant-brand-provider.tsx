@@ -1,8 +1,8 @@
 "use client";
 
-import { PLATFORM_BRAND_NAME } from "@aliturki/stackberth-common/constants";
-import type { TenantBrand } from "@aliturki/stackberth-common/schemas";
 import { createContext, useContext } from "react";
+import { PLATFORM_BRAND_NAME } from "stackberth-common/constants";
+import type { TenantBrand } from "stackberth-common/schemas";
 
 const TenantBrandContext = createContext<TenantBrand | null>(null);
 

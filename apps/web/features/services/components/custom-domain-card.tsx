@@ -1,13 +1,13 @@
 "use client";
 
-import {
-  SERVICE_CUSTOM_DOMAIN_STATUS,
-  type ServiceCustomDomainStatus,
-} from "@aliturki/stackberth-common/constants";
-import { tenantCustomDomainSchema } from "@aliturki/stackberth-common/schemas";
 import { ExternalLink, Globe } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import {
+  SERVICE_CUSTOM_DOMAIN_STATUS,
+  type ServiceCustomDomainStatus,
+} from "stackberth-common/constants";
+import { tenantCustomDomainSchema } from "stackberth-common/schemas";
 import { z } from "zod";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { CopyButton } from "@/components/copy-button";

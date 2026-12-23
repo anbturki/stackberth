@@ -1,11 +1,4 @@
 import type {
-  TemplateEnv,
-  TemplatePodSecurityContext,
-  TemplatePort,
-  TemplateProbe,
-  TemplateStorage,
-} from "@aliturki/stackberth-common/schemas";
-import type {
   KubernetesObject,
   V1Container,
   V1Deployment,
@@ -17,6 +10,13 @@ import type {
   V1ServicePort,
   V1StatefulSet,
 } from "@kubernetes/client-node";
+import type {
+  TemplateEnv,
+  TemplatePodSecurityContext,
+  TemplatePort,
+  TemplateProbe,
+  TemplateStorage,
+} from "stackberth-common/schemas";
 import { TEMPLATE_INSTANCE_OWNERSHIP_LABEL } from "../managed-kinds";
 import {
   TEMPLATE_DATA_VOLUME,

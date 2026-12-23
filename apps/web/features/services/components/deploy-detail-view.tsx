@@ -1,8 +1,5 @@
-import {
-  NETWORK_SCOPES,
-  type ServiceDeploy,
-} from "@aliturki/stackberth-common/schemas";
 import { notFound } from "next/navigation";
+import { NETWORK_SCOPES, type ServiceDeploy } from "stackberth-common/schemas";
 import { getService, getServiceDeploy } from "@/lib/api-client";
 import type { EnrichedService } from "../types";
 import { DeployDetail } from "./deploy-detail";

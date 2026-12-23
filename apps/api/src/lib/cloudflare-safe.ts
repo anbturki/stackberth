@@ -1,4 +1,4 @@
-import { cloudflare } from "@aliturki/stackberth-core/clients";
+import { cloudflare } from "stackberth-core/clients";
 import { errorMessage } from "./errors";
 import { HTTP_NOT_FOUND } from "./http-status";
 

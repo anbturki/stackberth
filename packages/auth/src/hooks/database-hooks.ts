@@ -1,12 +1,12 @@
-import { TENANT_ID_HEADER } from "@aliturki/stackberth-common/constants";
 import {
   ADVISORY_LOCK_KEYS,
   getDb,
   tenantsRepository,
   withBlockingAdvisoryLock,
-} from "@aliturki/stackberth-db";
-import { user as schemaUser } from "@aliturki/stackberth-db/schema";
+} from "@stackberth/db";
+import { user as schemaUser } from "@stackberth/db/schema";
 import { eq } from "drizzle-orm";
+import { TENANT_ID_HEADER } from "stackberth-common/constants";
 import { mayProvisionOrg, resolveHostOrgId } from "../org-resolution";
 import { createPersonalOrg } from "./personal-org";
 

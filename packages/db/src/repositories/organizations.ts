@@ -1,5 +1,5 @@
 // Read-only thin wrapper over the Better Auth organization table. Owned
-// by @aliturki/stackberth-auth; we only read slug/name here for use in URL + chart
+// by @stackberth/auth; we only read slug/name here for use in URL + chart
 // values construction. Writes stay inside Better Auth.
 
 import { eq } from "drizzle-orm";

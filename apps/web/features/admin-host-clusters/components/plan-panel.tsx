@@ -1,18 +1,18 @@
 "use client";
 
+import { Loader2, Pencil, SlidersHorizontal } from "lucide-react";
+import { useState, useTransition } from "react";
+import { toast } from "sonner";
 import {
   CAPACITY_AUTOSIZE_MODES,
   type CapacityAutosizeMode,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 import {
   CLUSTER_TIER,
   type ClusterTier,
   type ResolvedNamespacePlan,
   type ResourceOverrides,
-} from "@aliturki/stackberth-common/schemas";
-import { Loader2, Pencil, SlidersHorizontal } from "lucide-react";
-import { useState, useTransition } from "react";
-import { toast } from "sonner";
+} from "stackberth-common/schemas";
 import {
   type CapacityReconcileResult,
   reconcileCapacityAction,

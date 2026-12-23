@@ -78,7 +78,7 @@ export const managedServiceSlugSchema = z
   });
 
 // Shared k8s quantity validators used by spec schemas. Bounds mirror
-// the same caps used in @aliturki/stackberth-common/schemas/service.ts so a tenant
+// the same caps used in stackberth-common/schemas/service.ts so a tenant
 // can't burn the apply pipeline with absurd values that SSA would
 // reject (max 64 cores CPU, 128Gi memory, 500Gi storage).
 const MAX_CPU_MILLICORES = 64_000;

@@ -2,7 +2,7 @@ import {
   ADDON_STATE,
   type HostClusterAddonKind,
   type HostClusterAddonState,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 
 export const KIND_LABEL: Record<HostClusterAddonKind, string> = {
   longhorn: "Longhorn",

@@ -1,12 +1,12 @@
+import { clustersRepository } from "@stackberth/db";
 import {
   type ClusterActivityEntry,
   type ClusterActivityFeed,
   type OrgId,
   POD_LOG_SCOPE,
   type PodLogScope,
-} from "@aliturki/stackberth-common/schemas";
-import { argocd, k8s, longhorn } from "@aliturki/stackberth-core/clients";
-import { clustersRepository } from "@aliturki/stackberth-db";
+} from "stackberth-common/schemas";
+import { argocd, k8s, longhorn } from "stackberth-core/clients";
 import { EventHub } from "../lib/event-hub";
 import { getHostClient } from "../lib/host-client";
 import { isVerifyTimeout, raceVerifyTimeout } from "../lib/host-verify-timeout";

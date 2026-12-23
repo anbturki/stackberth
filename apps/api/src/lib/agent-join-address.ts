@@ -1,5 +1,5 @@
 import { isIP } from "node:net";
-import { k8s } from "@aliturki/stackberth-core/clients";
+import { k8s } from "stackberth-core/clients";
 
 const K3S_APISERVER_PORT = 6443;
 const IPV6 = 6;

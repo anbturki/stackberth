@@ -1,5 +1,5 @@
 {
-  "name": "@aliturki/stackberth-common",
+  "name": "stackberth-common",
   "version": "0.1.0",
   "description": "Shared constants, Zod schemas and configuration for Stackberth.",
   "type": "module",

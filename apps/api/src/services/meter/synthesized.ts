@@ -1,17 +1,14 @@
-import { METER_KIND } from "@aliturki/stackberth-common/constants";
 import {
-  cpuToMillicores,
-  memoryToMi,
-} from "@aliturki/stackberth-common/schemas";
+  type ServiceAllocationInterval,
+  usageRepository,
+} from "@stackberth/db";
+import { METER_KIND } from "stackberth-common/constants";
+import { cpuToMillicores, memoryToMi } from "stackberth-common/schemas";
 import {
   DEFAULT_LIMITS_MEMORY,
   DEFAULT_REPLICAS,
   DEFAULT_REQUESTS_CPU,
-} from "@aliturki/stackberth-core/manifest";
-import {
-  type ServiceAllocationInterval,
-  usageRepository,
-} from "@aliturki/stackberth-db";
+} from "stackberth-core/manifest";
 import type { MeterContext, MeterSource } from "./types";
 
 const MI_TO_BYTES = 1024 * 1024;
@@ -25,7 +22,7 @@ export type ReservedUsage = {
 // Pure reserved accounting: for each service, allocated size x the hours it was
 // live inside the window up to `asOf`, summed. No IO, so it is unit-tested
 // directly (smoke: usage-meter). Allocated size uses the exact deploy-path
-// defaults (single-sourced from @aliturki/stackberth-core/manifest) so it matches what
+// defaults (single-sourced from stackberth-core/manifest) so it matches what
 // actually deployed; memory request == limit, cpu billed on the request
 // (the Porter/Northflank reserved model). `asOf` (= min(now, window.end))
 // bounds an active service to the present, so a mid-window reading is usage-to-

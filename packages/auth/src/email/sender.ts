@@ -1,4 +1,6 @@
-import { config } from "@aliturki/stackberth-common/config";
+import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2";
+import { type TenantRow, tenantsRepository } from "@stackberth/db";
+import { config } from "stackberth-common/config";
 import {
   MAIL_PROVIDER,
   OTP_EXPIRES_IN_SECONDS,
@@ -6,10 +8,8 @@ import {
   PLATFORM_ROOT_DOMAIN,
   PLATFORM_TENANT_ID,
   TENANT_ID_HEADER,
-} from "@aliturki/stackberth-common/constants";
-import { email } from "@aliturki/stackberth-core/clients";
-import { type TenantRow, tenantsRepository } from "@aliturki/stackberth-db";
-import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2";
+} from "stackberth-common/constants";
+import { email } from "stackberth-core/clients";
 import * as tenantSvc from "../tenant";
 import { type OtpEmailType, renderOtpEmail } from "./otp-template";
 

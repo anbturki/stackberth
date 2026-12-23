@@ -1,5 +1,5 @@
-import { config } from "@aliturki/stackberth-common/config";
 import { connect } from "@duraton/sdk";
+import { config } from "stackberth-common/config";
 import { clusterBootstrapWatchWorkflow } from "./workflows/cluster-bootstrap-watch.workflow";
 import { clusterDoctorSweepWorkflow } from "./workflows/cluster-doctor-sweep.workflow";
 import { endpointReadinessWorkflow } from "./workflows/endpoint-readiness.workflow";

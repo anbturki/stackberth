@@ -1,9 +1,9 @@
+import { notFound } from "next/navigation";
 import {
   type BuildJob,
   type BuildStep,
   NETWORK_SCOPES,
-} from "@aliturki/stackberth-common/schemas";
-import { notFound } from "next/navigation";
+} from "stackberth-common/schemas";
 import type { EnrichedService } from "@/features/services";
 import { getBuild, getService, listBuildSteps } from "@/lib/api-client";
 import { DeployView } from "./deploy/deploy-view";

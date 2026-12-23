@@ -8,14 +8,14 @@
 // Skips (78) outside the api container where DATABASE_URL is unset.
 
 import {
-  HOST_CLUSTER_BOOTSTRAP_STATE,
-  PLATFORM_TENANT_ID,
-} from "@aliturki/stackberth-common/constants";
-import {
   closeDb,
   hostClustersRepository,
   tenantsRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import {
+  HOST_CLUSTER_BOOTSTRAP_STATE,
+  PLATFORM_TENANT_ID,
+} from "stackberth-common/constants";
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) {

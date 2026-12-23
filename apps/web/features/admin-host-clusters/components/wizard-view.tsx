@@ -1,7 +1,5 @@
 "use client";
 
-import type { HostClusterBootstrapState } from "@aliturki/stackberth-common/constants";
-import type { ClusterNode } from "@aliturki/stackberth-common/schemas";
 import { useQuery } from "@tanstack/react-query";
 import {
   Boxes,
@@ -18,6 +16,8 @@ import {
   Terminal,
 } from "lucide-react";
 import { type ReactNode, useState } from "react";
+import type { HostClusterBootstrapState } from "stackberth-common/constants";
+import type { ClusterNode } from "stackberth-common/schemas";
 import { formatRelativeTime } from "@/lib/format";
 import { hostClustersApi, hostClustersKeys } from "../api";
 import { BootstrapButton } from "./bootstrap-button";

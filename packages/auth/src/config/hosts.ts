@@ -1,6 +1,6 @@
-import { config } from "@aliturki/stackberth-common/config";
-import { PLATFORM_ROOT_DOMAIN } from "@aliturki/stackberth-common/constants";
-import { tenantsRepository } from "@aliturki/stackberth-db";
+import { tenantsRepository } from "@stackberth/db";
+import { config } from "stackberth-common/config";
+import { PLATFORM_ROOT_DOMAIN } from "stackberth-common/constants";
 
 // Always-on host patterns. Loopback covers local dev; the platform root domain is
 // the console (tenants live under it via custom domain or under TENANT_SUBDOMAIN_ZONE

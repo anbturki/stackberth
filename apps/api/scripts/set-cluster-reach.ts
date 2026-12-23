@@ -7,11 +7,11 @@
 // unreachable from the caller (the DNS sync falls back to stored IPs); the
 // node-IP heartbeat self-freshens them afterwards.
 
+import { hostClustersRepository } from "@stackberth/db";
 import {
   CLUSTER_REACH_MODES,
   type ClusterReachMode,
-} from "@aliturki/stackberth-common/constants";
-import { hostClustersRepository } from "@aliturki/stackberth-db";
+} from "stackberth-common/constants";
 import { syncHostClusterAppDns } from "../src/services/host-cluster-app-dns.service";
 
 function arg(flag: string): string | null {

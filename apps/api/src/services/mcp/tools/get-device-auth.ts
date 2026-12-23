@@ -1,10 +1,10 @@
-import { MCP_SCOPES } from "@aliturki/stackberth-common/constants";
+import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import {
   deviceAuthIntentsRepository,
   deviceCodesRepository,
   hostClustersRepository,
-} from "@aliturki/stackberth-db";
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+} from "@stackberth/db";
+import { MCP_SCOPES } from "stackberth-common/constants";
 import { z } from "zod";
 import type { McpContext } from "../context";
 import { McpToolError, runGuarded } from "./lib/guard";

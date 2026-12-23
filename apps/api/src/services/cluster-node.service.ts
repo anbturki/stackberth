@@ -1,11 +1,3 @@
-import { HOST_CLUSTER_BOOTSTRAP_STATE } from "@aliturki/stackberth-common/constants";
-import {
-  CLUSTER_NODE_JOIN_STATE,
-  CLUSTER_NODE_ROLE,
-  type ClusterNode,
-  type JoinCredentialsResponse,
-} from "@aliturki/stackberth-common/schemas";
-import { k8s } from "@aliturki/stackberth-core/clients";
 import {
   type ClusterNodeRow,
   clusterBootstrapTokensRepository,
@@ -13,7 +5,15 @@ import {
   decryptPayload,
   type HostClusterRow,
   hostClustersRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { HOST_CLUSTER_BOOTSTRAP_STATE } from "stackberth-common/constants";
+import {
+  CLUSTER_NODE_JOIN_STATE,
+  CLUSTER_NODE_ROLE,
+  type ClusterNode,
+  type JoinCredentialsResponse,
+} from "stackberth-common/schemas";
+import { k8s } from "stackberth-core/clients";
 import { resolveAgentJoinAddress } from "../lib/agent-join-address";
 import { isUniqueViolation } from "../lib/db-errors";
 import {

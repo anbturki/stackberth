@@ -12,21 +12,21 @@
 // Idempotent: seeds by stable id, wipes the smoke org's projects each run. Needs
 // DATABASE_URL.
 
-import {
-  MCP_SCOPES,
-  PLATFORM_ADMIN_ROLE,
-  PLATFORM_TENANT_ID,
-  PLATFORM_USER_ROLE,
-} from "@aliturki/stackberth-common/constants";
-import { closeDb, getDb } from "@aliturki/stackberth-db";
+import { closeDb, getDb } from "@stackberth/db";
 import {
   mcpWorkspaceSelection,
   member,
   organization,
   project,
   user,
-} from "@aliturki/stackberth-db/schema";
+} from "@stackberth/db/schema";
 import { eq } from "drizzle-orm";
+import {
+  MCP_SCOPES,
+  PLATFORM_ADMIN_ROLE,
+  PLATFORM_TENANT_ID,
+  PLATFORM_USER_ROLE,
+} from "stackberth-common/constants";
 import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";

@@ -5,7 +5,7 @@ import {
   ADDON_UNINSTALL_STAGES,
   type AddonInstallStage,
   type AddonUninstallStage,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import { useAdminHostClusterAddonEvents } from "../hooks/use-admin-host-cluster-addon-events";
 
 type EventRow = {

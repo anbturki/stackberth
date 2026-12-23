@@ -1,8 +1,8 @@
 import {
   SERVICE_CUSTOM_DOMAIN_STATUS,
   type ServiceCustomDomainStatus,
-} from "@aliturki/stackberth-common/constants";
-import type { cloudflare } from "@aliturki/stackberth-core/clients";
+} from "stackberth-common/constants";
+import type { cloudflare } from "stackberth-core/clients";
 
 type CfHostnameStatus = cloudflare.CustomHostnameStatus;
 type CfSslStatus = cloudflare.CustomHostnameSslStatus;

@@ -36,7 +36,7 @@ Do not write or edit migration files by hand.
 
 ## Changes to the npm packages
 
-`stackberth`, `@aliturki/stackberth-common` and `@aliturki/stackberth-core` are published to npm. When you change one, add a changeset:
+`stackberth`, `stackberth-common` and `stackberth-core` are published to npm. When you change one, add a changeset:
 
 ```bash
 bunx changeset

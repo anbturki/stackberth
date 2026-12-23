@@ -1,10 +1,10 @@
+import type { EnvironmentRow, ProjectRow } from "@stackberth/db";
 import type {
   DeployTargetKind,
   IngressClass,
-} from "@aliturki/stackberth-common/constants";
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
-import type { k8s } from "@aliturki/stackberth-core/clients";
-import type { EnvironmentRow, ProjectRow } from "@aliturki/stackberth-db";
+} from "stackberth-common/constants";
+import type { OrgId } from "stackberth-common/schemas";
+import type { k8s } from "stackberth-core/clients";
 
 export type DeployTargetContext = {
   orgId: OrgId;

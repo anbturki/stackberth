@@ -1,5 +1,5 @@
-import { PLATFORM_BRAND_NAME } from "@aliturki/stackberth-common/constants";
 import { Check, Rocket } from "lucide-react";
+import { PLATFORM_BRAND_NAME } from "stackberth-common/constants";
 import { NewProjectButton } from "@/features/projects";
 import { getTenantBrand } from "@/lib/tenant";
 

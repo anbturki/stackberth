@@ -5,7 +5,7 @@
 // request == limit, and no CPU limit unless the caller sets one. Pure (no
 // network/DB), so it always runs (no gate).
 
-import { postgres } from "@aliturki/stackberth-core/manifest";
+import { postgres } from "stackberth-core/manifest";
 
 function assert(cond: unknown, msg: string): asserts cond {
   if (!cond) {

@@ -3,8 +3,8 @@
 // - list webhook events
 // - replay a webhook event
 
-import { listGithubEventsQuerySchema } from "@aliturki/stackberth-common/schemas";
 import { Elysia } from "elysia";
+import { listGithubEventsQuerySchema } from "stackberth-common/schemas";
 import * as z from "zod";
 import { serializeWebhookEvent } from "../../lib/serialize";
 import { adminPlugin } from "../../plugins/admin.plugin";

@@ -1,12 +1,12 @@
 // Org-scoped repository for cluster rows. Routes consume the intent layer,
 // which consumes this; nothing else touches `db` for cluster rows directly.
 
+import { and, eq } from "drizzle-orm";
 import type {
   ClusterTier,
   OrgId,
   ResourceOverrides,
-} from "@aliturki/stackberth-common/schemas";
-import { and, eq } from "drizzle-orm";
+} from "stackberth-common/schemas";
 import { getDb } from "../client";
 import {
   type ClusterRow,

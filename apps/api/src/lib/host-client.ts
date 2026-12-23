@@ -2,7 +2,7 @@
 // host kubeconfig changes require a pod restart. Shared by every service
 // that talks to the host (cluster + deploy services).
 
-import { k8s } from "@aliturki/stackberth-core/clients";
+import { k8s } from "stackberth-core/clients";
 
 let cached: ReturnType<typeof k8s.createK8sClient> | null = null;
 

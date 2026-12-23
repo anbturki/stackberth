@@ -7,7 +7,7 @@ const NAMESPACE = "kube-green";
 // kube-green: the operator + admission webhook that own the kube-green.com
 // SleepInfo CRD. A SleepInfo in a namespace suspends/restores that namespace's
 // workloads on a cron schedule - the mechanism behind time-based downscale of
-// idle dev/staging environments (see @aliturki/stackberth-core/manifest/sleep-info). Chart
+// idle dev/staging environments (see stackberth-core/manifest/sleep-info). Chart
 // defaults are fine; no per-cluster input. Version pinned to the chart's latest
 // release (kube-green/helm-charts `kube-green` 0.7.1).
 export const kubeGreenInstaller: AddonInstaller = {

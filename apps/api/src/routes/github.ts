@@ -1,9 +1,9 @@
 // Tenant-facing GitHub App routes. The callback redirect and the webhook
 // receiver are public; every other route needs a session.
 
-import { config } from "@aliturki/stackberth-common/config";
-import { github } from "@aliturki/stackberth-core/clients";
 import { Elysia, redirect } from "elysia";
+import { config } from "stackberth-common/config";
+import { github } from "stackberth-core/clients";
 import * as z from "zod";
 import { serializeCredential } from "../lib/serialize";
 import { authPlugin, sessionPlugin } from "../plugins/auth.plugin";

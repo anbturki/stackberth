@@ -1,8 +1,5 @@
-import type {
-  BuildJob,
-  PipelineStatus,
-} from "@aliturki/stackberth-common/schemas";
 import { GitBranch, X } from "lucide-react";
+import type { BuildJob, PipelineStatus } from "stackberth-common/schemas";
 import {
   STATUS_TONE_DOT,
   STATUS_TONE_PANEL,

@@ -1,5 +1,5 @@
-import { config } from "@aliturki/stackberth-common/config";
-import type { PreflightCheckStatus } from "@aliturki/stackberth-common/schemas";
+import { config } from "stackberth-common/config";
+import type { PreflightCheckStatus } from "stackberth-common/schemas";
 
 // Platform-level config that reconcilers depend on but that degrades SILENTLY
 // when unset - for example a missing TENANT_APP_ZONE_ID disables tenant app DNS

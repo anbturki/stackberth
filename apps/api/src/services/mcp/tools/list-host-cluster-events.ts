@@ -1,6 +1,6 @@
-import { MCP_SCOPES } from "@aliturki/stackberth-common/constants";
-import { clusterBootstrapEventsRepository } from "@aliturki/stackberth-db";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { clusterBootstrapEventsRepository } from "@stackberth/db";
+import { MCP_SCOPES } from "stackberth-common/constants";
 import { z } from "zod";
 import { hostClusterService } from "../../host-cluster.service";
 import type { McpContext } from "../context";

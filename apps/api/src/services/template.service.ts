@@ -1,16 +1,16 @@
+import {
+  type TemplateRow,
+  type TemplateVersionRow,
+  templatesRepository,
+  templateVersionsRepository,
+} from "@stackberth/db";
 import type {
   CreateTemplateInput,
   CreateTemplateVersionInput,
   OrgId,
   UpdateTemplateInput,
   UpdateTemplateVersionInput,
-} from "@aliturki/stackberth-common/schemas";
-import {
-  type TemplateRow,
-  type TemplateVersionRow,
-  templatesRepository,
-  templateVersionsRepository,
-} from "@aliturki/stackberth-db";
+} from "stackberth-common/schemas";
 import { isUniqueViolation } from "../lib/db-errors";
 import { ConflictError, ForbiddenError, NotFoundError } from "../lib/errors";
 

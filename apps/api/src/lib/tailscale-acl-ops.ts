@@ -1,5 +1,5 @@
-import type { clients } from "@aliturki/stackberth-core";
 import Hjson from "hjson";
+import type { clients } from "stackberth-core";
 
 type TailscaleClient = ReturnType<
   typeof clients.tailscale.createTailscaleClient

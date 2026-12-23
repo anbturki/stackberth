@@ -1,6 +1,7 @@
 // Per-build_job step rows. Pre-seeded as "queued" at enqueue, transitioned
 // by the orchestrator on each build_job.status change.
 
+import { and, asc, eq, inArray, notInArray, sql } from "drizzle-orm";
 import {
   BUILD_JOB_STATUS,
   BUILD_STEP_STATUS,
@@ -8,8 +9,7 @@ import {
   type BuildJobStatus,
   type BuildStepStatus,
   TERMINAL_BUILD_JOB_STATUSES,
-} from "@aliturki/stackberth-common/schemas";
-import { and, asc, eq, inArray, notInArray, sql } from "drizzle-orm";
+} from "stackberth-common/schemas";
 import { getDb } from "../client";
 import { type BuildStepRow, buildStep } from "../schema/build-steps";
 

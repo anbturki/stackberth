@@ -1,5 +1,5 @@
-import type { McpSession } from "@aliturki/stackberth-auth/mcp";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
+import type { McpSession } from "@stackberth/auth/mcp";
 import { resolveMcpContext } from "./context";
 import { buildMcpServer } from "./server";
 

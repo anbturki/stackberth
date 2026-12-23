@@ -1,4 +1,4 @@
-import type { DurableDispatcherKind } from "@aliturki/stackberth-common/constants";
+import type { DurableDispatcherKind } from "stackberth-common/constants";
 import type { DurableJob } from "./jobs";
 
 // Hands off responsibility for running a job to completion. Resolving means

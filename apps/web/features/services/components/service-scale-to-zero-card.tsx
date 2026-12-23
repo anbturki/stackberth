@@ -1,11 +1,8 @@
 "use client";
 
-import {
-  NETWORK_SCOPES,
-  type Service,
-} from "@aliturki/stackberth-common/schemas";
 import { useState } from "react";
 import { toast } from "sonner";
+import { NETWORK_SCOPES, type Service } from "stackberth-common/schemas";
 import { Switch } from "@/components/ui/switch";
 import { updateService } from "@/lib/api-client";
 import { extractApiError } from "@/lib/api-error";

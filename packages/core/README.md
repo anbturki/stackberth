@@ -1,9 +1,9 @@
-# @aliturki/stackberth-core
+# stackberth-core
 
 Typed clients and Kubernetes manifest builders from [Stackberth](https://github.com/anbturki/stackberth). No database and no stored state: you pass in the credentials.
 
 ```bash
-bun add @aliturki/stackberth-core
+bun add stackberth-core
 ```
 
 ```ts
@@ -11,7 +11,7 @@ import {
   apply,
   createK8sClient,
   loadKubeconfigFromFile,
-} from "@aliturki/stackberth-core/k8s";
+} from "stackberth-core/k8s";
 
 const client = createK8sClient(loadKubeconfigFromFile("./kubeconfig.yaml"));
 

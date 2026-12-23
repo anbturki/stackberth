@@ -1,7 +1,7 @@
 "use client";
 
-import type { CheckStatus } from "@aliturki/stackberth-common/constants";
 import { AlertTriangle, Loader2 } from "lucide-react";
+import type { CheckStatus } from "stackberth-common/constants";
 import { STATUS_TONE_PANEL } from "@/components/common/status-tone";
 import { useAdminHostClusterHealth } from "../hooks/use-admin-host-cluster-health";
 import {

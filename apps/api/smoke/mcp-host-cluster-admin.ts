@@ -11,15 +11,15 @@
 // non-admin-role refused). Reuses PLATFORM_TENANT_ID as the host cluster's
 // tenant FK. Idempotent: cleans host clusters by slug prefix. Needs DATABASE_URL.
 
+import { closeDb, getDb } from "@stackberth/db";
+import { hostCluster, user } from "@stackberth/db/schema";
+import { eq, like } from "drizzle-orm";
 import {
   MCP_SCOPES,
   PLATFORM_ADMIN_ROLE,
   PLATFORM_TENANT_ID,
   PLATFORM_USER_ROLE,
-} from "@aliturki/stackberth-common/constants";
-import { closeDb, getDb } from "@aliturki/stackberth-db";
-import { hostCluster, user } from "@aliturki/stackberth-db/schema";
-import { eq, like } from "drizzle-orm";
+} from "stackberth-common/constants";
 import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";

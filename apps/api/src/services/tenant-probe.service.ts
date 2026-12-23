@@ -1,4 +1,4 @@
-import type { TenantRow } from "@aliturki/stackberth-db";
+import type { TenantRow } from "@stackberth/db";
 import { type HttpProbe, probeHttp } from "../lib/http-probe";
 import { tenantCustomDomainUrl, tenantSubdomainUrl } from "../lib/tenant-url";
 

@@ -9,7 +9,7 @@
 import {
   SLEEP_SCHEDULE,
   type SleepSchedule,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 
 const MANAGED_BY = "stackberth-console";
 

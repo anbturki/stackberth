@@ -1,9 +1,9 @@
+import { Elysia } from "elysia";
 import {
   bulkPasteEnvironmentEnvVarsInputSchema,
   listEnvironmentEnvVarsQuerySchema,
   putEnvironmentEnvVarsInputSchema,
-} from "@aliturki/stackberth-common/schemas";
-import { Elysia } from "elysia";
+} from "stackberth-common/schemas";
 import * as z from "zod";
 import { authPlugin } from "../plugins/auth.plugin";
 import { environmentEnvVarService } from "../services/environment-env-var.service";

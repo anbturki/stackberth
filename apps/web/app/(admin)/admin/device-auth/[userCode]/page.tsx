@@ -1,9 +1,9 @@
+import { Cpu } from "lucide-react";
+import { headers } from "next/headers";
 import type {
   PreflightCheck,
   PreflightCheckStatus,
-} from "@aliturki/stackberth-common/schemas";
-import { Cpu } from "lucide-react";
-import { headers } from "next/headers";
+} from "stackberth-common/schemas";
 import { PageHeader } from "@/components/page/page-header";
 import { getAdminDeviceAuthByCode } from "@/lib/api-client";
 import { extractApiError } from "@/lib/api-error";

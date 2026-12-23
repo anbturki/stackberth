@@ -1,13 +1,13 @@
-# @aliturki/stackberth-common
+# stackberth-common
 
-Constants, Zod schemas and configuration shared by [Stackberth](https://github.com/anbturki/stackberth) and `@aliturki/stackberth-core`.
+Constants, Zod schemas and configuration shared by [Stackberth](https://github.com/anbturki/stackberth) and `stackberth-core`.
 
 ```bash
-bun add @aliturki/stackberth-common
+bun add stackberth-common
 ```
 
 ```ts
-import { createServiceInputSchema } from "@aliturki/stackberth-common/schemas";
+import { createServiceInputSchema } from "stackberth-common/schemas";
 
 const result = createServiceInputSchema.safeParse({
   displayName: "Web",

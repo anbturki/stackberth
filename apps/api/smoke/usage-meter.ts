@@ -6,7 +6,7 @@
 // active service at the present (usage-to-date, not the full-window projection).
 // Guards the accounting the Usage page + get_usage MCP tool bill on.
 
-import type { ServiceAllocationInterval } from "@aliturki/stackberth-db";
+import type { ServiceAllocationInterval } from "@stackberth/db";
 import { sumReservedUsage } from "../src/services/meter/synthesized";
 
 function assert(cond: unknown, msg: string): asserts cond {

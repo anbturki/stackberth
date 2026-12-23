@@ -4,8 +4,6 @@
 // it single-sources so "allocated" matches what actually deployed. Kept out of
 // the services repository - usage accounting is its own concern.
 
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
-import { LIVE_DEPLOY_STATUSES } from "@aliturki/stackberth-common/schemas";
 import {
   and,
   eq,
@@ -18,6 +16,8 @@ import {
   or,
   sql,
 } from "drizzle-orm";
+import type { OrgId } from "stackberth-common/schemas";
+import { LIVE_DEPLOY_STATUSES } from "stackberth-common/schemas";
 import { getDb } from "../client";
 import { buildJob } from "../schema/build-jobs";
 import { serviceDeploy } from "../schema/service-deploys";

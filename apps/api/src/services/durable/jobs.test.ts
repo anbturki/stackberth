@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { DURABLE_JOB_KIND } from "@aliturki/stackberth-common/constants";
+import { DURABLE_JOB_KIND } from "stackberth-common/constants";
 import {
   type DurableJob,
   durableJobKey,

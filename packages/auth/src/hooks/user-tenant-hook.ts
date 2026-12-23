@@ -1,4 +1,4 @@
-import { TENANT_ID_HEADER } from "@aliturki/stackberth-common/constants";
+import { TENANT_ID_HEADER } from "stackberth-common/constants";
 
 // Record a new user's ORIGIN tenant (where they first signed up), resolved from
 // the request host. Informational only - it does NOT gate access (a global user

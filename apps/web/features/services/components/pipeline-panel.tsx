@@ -1,12 +1,6 @@
 "use client";
 
 import {
-  type BuildJob,
-  DEPLOY_STATUS,
-  type Environment,
-  type ServiceDeploy,
-} from "@aliturki/stackberth-common/schemas";
-import {
   AlertCircle,
   ChevronRight,
   GitBranch,
@@ -17,6 +11,12 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
+import {
+  type BuildJob,
+  DEPLOY_STATUS,
+  type Environment,
+  type ServiceDeploy,
+} from "stackberth-common/schemas";
 import { STATUS_TONE_BADGE } from "@/components/common/status-tone";
 import { ErrorState } from "@/components/error-state";
 import { Badge } from "@/components/ui/badge";

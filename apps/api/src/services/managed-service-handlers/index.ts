@@ -1,7 +1,7 @@
 import {
   MANAGED_SERVICE_KIND,
   type ManagedServiceKind,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import { objectStoreHandler } from "./object-store.handler";
 import { postgresHandler } from "./postgres.handler";
 import { redisHandler } from "./redis.handler";

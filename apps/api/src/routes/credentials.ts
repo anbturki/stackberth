@@ -1,5 +1,5 @@
-import { createCredentialSchema } from "@aliturki/stackberth-common/schemas";
 import { Elysia } from "elysia";
+import { createCredentialSchema } from "stackberth-common/schemas";
 import * as z from "zod";
 import { serializeCredential } from "../lib/serialize";
 import { authPlugin } from "../plugins/auth.plugin";

@@ -9,15 +9,12 @@ import {
   METER_KIND,
   METER_NEAR_LIMIT_PCT,
   METER_STATUS,
-} from "@aliturki/stackberth-common/constants";
-import type {
-  MeteredGrant,
-  MeterView,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/constants";
+import type { MeteredGrant, MeterView } from "stackberth-common/schemas";
 import {
   assembleMeterViews,
   countMetersNearLimit,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import { resolveUsageWindow, windowHours } from "../src/lib/usage-window";
 
 function assert(cond: unknown, msg: string): asserts cond {

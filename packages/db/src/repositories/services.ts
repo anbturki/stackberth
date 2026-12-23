@@ -4,9 +4,9 @@
 // Every read takes (id, orgId) per the org-scope gate convention - no
 // unscoped helper for non-admin paths.
 
-import { SERVICE_CUSTOM_DOMAIN_STATUS } from "@aliturki/stackberth-common/constants";
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
 import { and, count, desc, eq, isNotNull, isNull, ne } from "drizzle-orm";
+import { SERVICE_CUSTOM_DOMAIN_STATUS } from "stackberth-common/constants";
+import type { OrgId } from "stackberth-common/schemas";
 import { getDb } from "../client";
 import { organization } from "../schema/auth";
 import {

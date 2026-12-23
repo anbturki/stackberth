@@ -1,6 +1,6 @@
 // Re-export SDK types we use across nodes.ts / apply.ts / etc.
 // Intents and routes either consume these directly or map them to the
-// canonical shapes in @aliturki/stackberth-common/schemas at the boundary.
+// canonical shapes in stackberth-common/schemas at the boundary.
 
 export type {
   V1Deployment,

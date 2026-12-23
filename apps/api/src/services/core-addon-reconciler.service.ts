@@ -1,5 +1,5 @@
-import { HOST_CLUSTER_BOOTSTRAP_STATE } from "@aliturki/stackberth-common/constants";
-import { hostClustersRepository } from "@aliturki/stackberth-db";
+import { hostClustersRepository } from "@stackberth/db";
+import { HOST_CLUSTER_BOOTSTRAP_STATE } from "stackberth-common/constants";
 import { errorMessage } from "../lib/errors";
 import { hostClusterAddonService } from "./host-cluster-addon.service";
 

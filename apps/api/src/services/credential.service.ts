@@ -2,11 +2,8 @@
 // gives the route layer a stable API and a single place to add audit /
 // adapter-side verification later.
 
-import type {
-  CreateCredentialInput,
-  OrgId,
-} from "@aliturki/stackberth-common/schemas";
-import { providerCredentialRepository } from "@aliturki/stackberth-db";
+import { providerCredentialRepository } from "@stackberth/db";
+import type { CreateCredentialInput, OrgId } from "stackberth-common/schemas";
 
 export const credentialService = {
   create(orgId: OrgId, input: CreateCredentialInput) {

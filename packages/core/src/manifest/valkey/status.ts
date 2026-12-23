@@ -3,7 +3,7 @@
 // otherwise. Never auto-FAILED: FAILED is only set at apply-error time
 // (mirrors the gentleness of the postgres state mapper).
 
-import { MANAGED_SERVICE_STATUS } from "@aliturki/stackberth-common/schemas";
+import { MANAGED_SERVICE_STATUS } from "stackberth-common/schemas";
 import type { ValkeyStatefulSetSnapshot, ValkeyStateProjection } from "./types";
 
 export function deriveValkeyState(

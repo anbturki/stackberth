@@ -1,5 +1,5 @@
-import type { CreateTemplateInstanceInput } from "@aliturki/stackberth-common/schemas";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import type { CreateTemplateInstanceInput } from "stackberth-common/schemas";
 import { projectsApi, projectsKeys } from "../api";
 
 export function useTemplateVersions(templateId: string | null) {

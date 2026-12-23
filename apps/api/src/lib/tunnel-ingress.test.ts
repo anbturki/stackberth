@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { APISERVER_REACH_MODE } from "@aliturki/stackberth-common/constants";
+import { APISERVER_REACH_MODE } from "stackberth-common/constants";
 import { apiserverTunnelHost } from "./apiserver-host";
 import { buildTunnelIngressConfig } from "./tunnel-ingress";
 

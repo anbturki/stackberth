@@ -10,13 +10,13 @@
 // tenantId, and ensures a personal org in that tenant. Prints the org id on
 // stdout; logs to stderr.
 
-import { auth } from "@aliturki/stackberth-auth";
+import { auth } from "@stackberth/auth";
 import {
   createPersonalOrg,
   resolveHostOrgId,
-} from "@aliturki/stackberth-auth/org-resolution";
-import { getDb, tenantsRepository } from "@aliturki/stackberth-db";
-import { user as userTable } from "@aliturki/stackberth-db/schema";
+} from "@stackberth/auth/org-resolution";
+import { getDb, tenantsRepository } from "@stackberth/db";
+import { user as userTable } from "@stackberth/db/schema";
 import { eq } from "drizzle-orm";
 import { argValue } from "./lib/args";
 

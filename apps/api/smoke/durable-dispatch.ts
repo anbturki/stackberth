@@ -8,8 +8,8 @@
 // Skips (78) when the engine is unconfigured, which is the supported local
 // setup: the dispatcher falls back to inline and there is no engine to probe.
 
-import { DURABLE_JOB_KIND } from "@aliturki/stackberth-common/constants";
 import { createClient } from "@duraton/sdk/client";
+import { DURABLE_JOB_KIND } from "stackberth-common/constants";
 
 function requireEnv(name: string): string {
   const value = process.env[name];

@@ -1,13 +1,13 @@
 import {
   SERVICE_CUSTOM_DOMAIN_STATUS,
   type ServiceCustomDomainStatus,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 import {
   DEPLOY_STATUS,
   NETWORK_SCOPES,
   type NetworkScope,
   type ServiceDeployStatus,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import type { StatusTone } from "@/components/common/status-tone";
 
 export const NETWORK_SCOPE_OPTIONS: Array<{

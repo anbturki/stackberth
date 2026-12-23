@@ -1,20 +1,20 @@
 // Scope->role capability gate + whoami tool: tier implication, admin double-gate,
 // and no-workspace state. Idempotent. Needs DATABASE_URL.
 
-import {
-  MCP_SCOPES,
-  PLATFORM_ADMIN_ROLE,
-  PLATFORM_TENANT_ID,
-  PLATFORM_USER_ROLE,
-} from "@aliturki/stackberth-common/constants";
-import { getDb } from "@aliturki/stackberth-db";
+import { getDb } from "@stackberth/db";
 import {
   mcpWorkspaceSelection,
   member,
   organization,
   user,
-} from "@aliturki/stackberth-db/schema";
+} from "@stackberth/db/schema";
 import { eq } from "drizzle-orm";
+import {
+  MCP_SCOPES,
+  PLATFORM_ADMIN_ROLE,
+  PLATFORM_TENANT_ID,
+  PLATFORM_USER_ROLE,
+} from "stackberth-common/constants";
 import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";

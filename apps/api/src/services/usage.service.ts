@@ -6,16 +6,16 @@
 // only measures.
 
 import {
-  METER_KIND,
-  METER_KIND_UNITS,
-  type MeterKind,
-} from "@aliturki/stackberth-common/constants";
-import type { OrgId, UsageByApp } from "@aliturki/stackberth-common/schemas";
-import {
   projectsRepository,
   type ServiceAllocationInterval,
   usageRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import {
+  METER_KIND,
+  METER_KIND_UNITS,
+  type MeterKind,
+} from "stackberth-common/constants";
+import type { OrgId, UsageByApp } from "stackberth-common/schemas";
 import type { UsageWindowBounds } from "../lib/usage-window";
 import { type MeterContext, type MeterReading, meterSources } from "./meter";
 import { sumReservedUsage } from "./meter/synthesized";

@@ -5,16 +5,13 @@
 // against are the same. Returns null while the workspace is still provisioning
 // (no active host), so callers render the "being provisioned" contract.
 
-import type {
-  GrantResetPeriod,
-  MeterKind,
-} from "@aliturki/stackberth-common/constants";
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
 import {
   type HostClusterRow,
   hostClustersRepository,
   organizationsRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import type { GrantResetPeriod, MeterKind } from "stackberth-common/constants";
+import type { OrgId } from "stackberth-common/schemas";
 import { NotFoundError } from "../lib/errors";
 import {
   resolveUsageWindow,

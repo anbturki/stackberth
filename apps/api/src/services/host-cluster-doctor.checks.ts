@@ -1,4 +1,9 @@
 import {
+  type ClusterNodeRow,
+  clusterNodesRepository,
+  type HostClusterRow,
+} from "@stackberth/db";
+import {
   ADDON_STATE,
   CHECK_STATUS,
   CLUSTER_REACH_MODE,
@@ -8,16 +13,11 @@ import {
   type HostClusterAddonKind,
   type RegistryMode,
   requiredHostClusterAddons,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 import {
   CLUSTER_NODE_JOIN_STATE,
   CLUSTER_NODE_ROLE,
-} from "@aliturki/stackberth-common/schemas";
-import {
-  type ClusterNodeRow,
-  clusterNodesRepository,
-  type HostClusterRow,
-} from "@aliturki/stackberth-db";
+} from "stackberth-common/schemas";
 import { errorMessage } from "../lib/errors";
 import {
   getHostClusterRegistry,

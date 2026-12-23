@@ -1,7 +1,4 @@
-import {
-  NETWORK_SCOPES,
-  type NetworkScope,
-} from "@aliturki/stackberth-common/schemas";
+import { NETWORK_SCOPES, type NetworkScope } from "stackberth-common/schemas";
 
 export const NETWORK_SCOPE_OPTIONS: Array<{
   value: NetworkScope;

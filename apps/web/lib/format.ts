@@ -2,7 +2,7 @@ import { format, formatDistanceToNow, parseISO } from "date-fns";
 
 // Eden treaty auto-deserializes ISO date strings into Date objects on the
 // client side, so callers can pass either. Server-component callers that
-// hit @aliturki/stackberth-db directly also pass Date.
+// hit @stackberth/db directly also pass Date.
 export function formatDateTime(
   value: string | Date | null | undefined,
 ): string {

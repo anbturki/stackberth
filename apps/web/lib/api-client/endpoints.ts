@@ -46,7 +46,7 @@ import type {
   UpdateTemplateInstanceInput,
   UpdateTemplateVersionInput,
   UpgradeTemplateInstanceInput,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 import { api } from "./client";
 import { type FetchOptions, withHeaders } from "./endpoints/_helpers";
 

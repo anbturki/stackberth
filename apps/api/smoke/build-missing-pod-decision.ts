@@ -5,7 +5,7 @@
 // succeeded, failed, Job-reclaimed (fail closed), and still-running (leave
 // in-flight). Pure (no DB/network).
 
-import { BUILD_JOB_STATUS } from "@aliturki/stackberth-common/schemas";
+import { BUILD_JOB_STATUS } from "stackberth-common/schemas";
 import { decideMissingPodTransition } from "../src/services/build-orchestrator.service";
 
 function assert(cond: unknown, msg: string): asserts cond {

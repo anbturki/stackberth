@@ -41,7 +41,7 @@ export const buildJob = pgTable(
     ),
 
     // Source: "git" (clone) or "upload" (fetch archiveKey from storage).
-    // See SOURCE_KIND in @aliturki/stackberth-common. Snapshotted from the service at
+    // See SOURCE_KIND in stackberth-common. Snapshotted from the service at
     // enqueue time so a run uses what was set then.
     sourceKind: text("source_kind").notNull().default("git"),
     archiveKey: text("archive_key"),

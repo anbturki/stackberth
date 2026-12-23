@@ -1,7 +1,7 @@
 import {
   CLUSTER_REACH_MODE_LABELS,
   CLUSTER_REACH_MODES,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 
 // Split a free-text IP list (comma / whitespace separated) into the array the
 // host-cluster schema validates.

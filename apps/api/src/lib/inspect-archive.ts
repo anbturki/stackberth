@@ -1,13 +1,13 @@
-import { DEFAULT_SERVICE_PORT } from "@aliturki/stackberth-common/constants";
+import { Gunzip, unzipSync } from "fflate";
+import ignore from "ignore";
+import { DEFAULT_SERVICE_PORT } from "stackberth-common/constants";
 import {
   ARCHIVE_JUNK_DS_STORE,
   ARCHIVE_JUNK_MACOSX_DIR,
   DEFAULT_INSPECT_IGNORE_PATTERNS,
   SOURCE_ARCHIVE_FORMAT,
   type SourceArchiveFormat,
-} from "@aliturki/stackberth-common/schemas";
-import { Gunzip, unzipSync } from "fflate";
-import ignore from "ignore";
+} from "stackberth-common/schemas";
 import { parseExposePort } from "./dockerfile-expose";
 
 // What the source inspector reports back to the configure screen. When no

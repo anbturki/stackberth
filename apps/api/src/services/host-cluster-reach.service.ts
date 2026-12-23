@@ -1,9 +1,9 @@
+import { tenantsRepository } from "@stackberth/db";
 import {
   CLUSTER_REACH_MODE,
   type ClusterReachMode,
-} from "@aliturki/stackberth-common/constants";
-import { k8s } from "@aliturki/stackberth-core/clients";
-import { tenantsRepository } from "@aliturki/stackberth-db";
+} from "stackberth-common/constants";
+import { k8s } from "stackberth-core/clients";
 import { errorMessage } from "../lib/errors";
 import { getHostClusterRegistry } from "../lib/host-cluster-registry";
 import { isVerifyTimeout, raceVerifyTimeout } from "../lib/host-verify-timeout";

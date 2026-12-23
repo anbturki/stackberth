@@ -1,6 +1,6 @@
-import { MCP_SCOPES } from "@aliturki/stackberth-common/constants";
-import { createHostClusterInputSchema } from "@aliturki/stackberth-common/schemas";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { MCP_SCOPES } from "stackberth-common/constants";
+import { createHostClusterInputSchema } from "stackberth-common/schemas";
 import { hostClusterService } from "../../host-cluster.service";
 import type { McpContext } from "../context";
 import { runGuarded } from "./lib/guard";

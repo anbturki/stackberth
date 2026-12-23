@@ -1,15 +1,21 @@
 import {
+  type EnvironmentRow,
+  hostClustersRepository,
+  organizationsRepository,
+  type ProjectRow,
+} from "@stackberth/db";
+import {
   DEFAULT_INGRESS_CLASS,
   DEPLOY_TARGET_KIND,
   SLEEP_SCHEDULE,
   type SleepSchedule,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 import {
   PRODUCTION_ENV_SLUG,
   PROJECT_NETWORK_POLICY_POSTURE,
   type ResolvedNamespacePlan,
-} from "@aliturki/stackberth-common/schemas";
-import { k8s } from "@aliturki/stackberth-core/clients";
+} from "stackberth-common/schemas";
+import { k8s } from "stackberth-core/clients";
 import {
   MANAGED_KINDS,
   NAMESPACE_ORG_LABEL,
@@ -24,13 +30,7 @@ import {
   synthesizeNamespaceManagedControlCnp,
   synthesizeNamespaceResourceQuota,
   synthesizeSleepInfo,
-} from "@aliturki/stackberth-core/manifest";
-import {
-  type EnvironmentRow,
-  hostClustersRepository,
-  organizationsRepository,
-  type ProjectRow,
-} from "@aliturki/stackberth-db";
+} from "stackberth-core/manifest";
 import { ConflictError, errorMessage, NotFoundError } from "../../lib/errors";
 import { getHostClusterRegistry } from "../../lib/host-cluster-registry";
 import { resolvePlanCatalog } from "../plan-catalog";

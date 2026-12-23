@@ -1,7 +1,4 @@
-import {
-  METER_KIND,
-  type MeterKind,
-} from "@aliturki/stackberth-common/constants";
+import { METER_KIND, type MeterKind } from "stackberth-common/constants";
 
 export const METER_KIND_LABEL: Record<MeterKind, string> = {
   [METER_KIND.compute]: "Compute",

@@ -1,9 +1,9 @@
-import { METER_KINDS } from "@aliturki/stackberth-common/constants";
+import { Elysia } from "elysia";
+import { METER_KINDS } from "stackberth-common/constants";
 import {
   limitIncreaseRequestInputSchema,
   spendCapInputSchema,
-} from "@aliturki/stackberth-common/schemas";
-import { Elysia } from "elysia";
+} from "stackberth-common/schemas";
 import * as z from "zod";
 import { authPlugin } from "../plugins/auth.plugin";
 import { limitIncreaseService } from "../services/limit-increase.service";

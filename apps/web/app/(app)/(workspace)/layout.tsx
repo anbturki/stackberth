@@ -1,6 +1,6 @@
-import { PLATFORM_ADMIN_ROLE } from "@aliturki/stackberth-common/constants";
 import { headers } from "next/headers";
 import type { ReactNode } from "react";
+import { PLATFORM_ADMIN_ROLE } from "stackberth-common/constants";
 import { WorkspaceTopNav } from "@/components/layout/workspace-top-nav";
 import { getSessionWithOrg } from "@/lib/auth-client";
 import { getNavWorkspaces } from "@/lib/workspaces";

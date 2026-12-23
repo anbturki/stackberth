@@ -4,7 +4,7 @@
 // both invariants + the tag substring-collision guard so a regression on either
 // is caught pre-push.
 
-import { clients } from "@aliturki/stackberth-core";
+import { clients } from "stackberth-core";
 
 const { TailscaleHttpError, devicesModule } = clients.tailscale;
 

@@ -1,11 +1,8 @@
 "use client";
 
-import { METER_STATUS } from "@aliturki/stackberth-common/constants";
-import type {
-  MeterView,
-  WorkspaceUsage,
-} from "@aliturki/stackberth-common/schemas";
 import { Gauge } from "lucide-react";
+import { METER_STATUS } from "stackberth-common/constants";
+import type { MeterView, WorkspaceUsage } from "stackberth-common/schemas";
 import { EmptyState } from "@/components/page/empty-state";
 import { formatMeterAmount, formatMeterValue } from "../format";
 import { useUsage } from "../hooks/use-usage";

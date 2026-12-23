@@ -1,7 +1,3 @@
-import type {
-  ManagedServiceKind,
-  OrgId,
-} from "@aliturki/stackberth-common/schemas";
 import {
   encryptValue,
   type ManagedServiceRow,
@@ -9,7 +5,8 @@ import {
   serviceEnvVarsRepository,
   servicesRepository,
   unwrapOrgDek,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import type { ManagedServiceKind, OrgId } from "stackberth-common/schemas";
 import { HANDLERS } from "./managed-service-handlers";
 
 export function handlerFor(row: ManagedServiceRow) {

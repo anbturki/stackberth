@@ -1,16 +1,16 @@
-import { config } from "@aliturki/stackberth-common/config";
-import {
-  MANAGED_SERVICE_STATUS,
-  type OrgId,
-  type RedisSpec,
-} from "@aliturki/stackberth-common/schemas";
-import { k8s } from "@aliturki/stackberth-core/clients";
-import { valkey } from "@aliturki/stackberth-core/manifest";
 import {
   type ManagedServiceRow,
   managedServicesRepository,
   projectsRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { config } from "stackberth-common/config";
+import {
+  MANAGED_SERVICE_STATUS,
+  type OrgId,
+  type RedisSpec,
+} from "stackberth-common/schemas";
+import { k8s } from "stackberth-core/clients";
+import { valkey } from "stackberth-core/manifest";
 import { errorMessage } from "../../lib/errors";
 import {
   composeValkeyUrl,

@@ -1,8 +1,8 @@
 "use client";
 
-import { redirectUriSchema } from "@aliturki/stackberth-common/schemas";
 import { useState } from "react";
 import { toast } from "sonner";
+import { redirectUriSchema } from "stackberth-common/schemas";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {

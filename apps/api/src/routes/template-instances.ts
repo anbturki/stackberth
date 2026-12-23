@@ -1,10 +1,10 @@
+import { Elysia } from "elysia";
 import {
   createTemplateInstanceInputSchema,
   listTemplateInstancesQuerySchema,
   updateTemplateInstanceInputSchema,
   upgradeTemplateInstanceInputSchema,
-} from "@aliturki/stackberth-common/schemas";
-import { Elysia } from "elysia";
+} from "stackberth-common/schemas";
 import { serializeTemplateInstance } from "../lib/serialize";
 import { authPlugin } from "../plugins/auth.plugin";
 import { templateInstanceService } from "../services/template-instance.service";

@@ -5,7 +5,7 @@ process.env.STACKBERTH_CREDENTIALS_ENC_KEY ??=
   "0123456789abcdef0123456789abcdef0123456789abcd";
 
 import { afterEach, describe, expect, test } from "bun:test";
-import { SERVICE_CUSTOM_DOMAIN_DCV_METHODS } from "@aliturki/stackberth-common/constants";
+import { SERVICE_CUSTOM_DOMAIN_DCV_METHODS } from "stackberth-common/constants";
 import { createCloudflareClient } from "./client";
 import {
   CF_HOSTNAME_SSL_METHOD,

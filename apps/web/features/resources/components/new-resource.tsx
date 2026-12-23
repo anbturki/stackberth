@@ -1,10 +1,10 @@
+import { ArrowLeft, Database } from "lucide-react";
+import Link from "next/link";
 import {
   MANAGED_SERVICE_KIND,
   type ManagedServiceKind,
   type ProviderCredential,
-} from "@aliturki/stackberth-common/schemas";
-import { ArrowLeft, Database } from "lucide-react";
-import Link from "next/link";
+} from "stackberth-common/schemas";
 import { PageHeader } from "@/components/page/page-header";
 import { RESOURCE_KIND_META } from "@/lib/resource-kinds";
 import { CreateResourceForm } from "./create-resource-form";

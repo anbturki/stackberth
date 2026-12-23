@@ -7,15 +7,15 @@
 // softDelete calls the detach symmetrically. So the watch set follows
 // host_cluster.bootstrapState without an api restart.
 
-import { HOST_CLUSTER_BOOTSTRAP_STATE } from "@aliturki/stackberth-common/constants";
-import { TEMPLATE_INSTANCE_STATUS } from "@aliturki/stackberth-common/schemas";
-import { k8s } from "@aliturki/stackberth-core/clients";
-import { TEMPLATE_INSTANCE_OWNERSHIP_LABEL } from "@aliturki/stackberth-core/manifest";
 import {
   type HostClusterRow,
   hostClustersRepository,
   templateInstancesRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import { HOST_CLUSTER_BOOTSTRAP_STATE } from "stackberth-common/constants";
+import { TEMPLATE_INSTANCE_STATUS } from "stackberth-common/schemas";
+import { k8s } from "stackberth-core/clients";
+import { TEMPLATE_INSTANCE_OWNERSHIP_LABEL } from "stackberth-core/manifest";
 import { errorMessage } from "../lib/errors";
 import { getHostClusterRegistry } from "../lib/host-cluster-registry";
 

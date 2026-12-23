@@ -3,7 +3,7 @@ import {
   type BuildStep,
   PIPELINE_STATUS,
   type PipelineStatus,
-} from "@aliturki/stackberth-common/schemas";
+} from "stackberth-common/schemas";
 
 function formatDuration(ms: number): string {
   if (ms < 0) return "0ms";

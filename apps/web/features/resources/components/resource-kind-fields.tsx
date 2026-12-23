@@ -1,14 +1,14 @@
 "use client";
 
+import { Eye, EyeOff, RefreshCw } from "lucide-react";
+import { useState } from "react";
+import { Controller, type FieldError } from "react-hook-form";
 import {
   type createManagedServiceInputSchema,
   NETWORK_SCOPES,
   type ProviderCredential,
-} from "@aliturki/stackberth-common/schemas";
-import { generateStrongPassword } from "@aliturki/stackberth-common/utils/password";
-import { Eye, EyeOff, RefreshCw } from "lucide-react";
-import { useState } from "react";
-import { Controller, type FieldError } from "react-hook-form";
+} from "stackberth-common/schemas";
+import { generateStrongPassword } from "stackberth-common/utils/password";
 import { FormField } from "@/components/forms/form-field";
 import { FormSelect } from "@/components/forms/form-select";
 import { usePlatformName } from "@/components/tenant/tenant-brand-provider";

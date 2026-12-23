@@ -1,5 +1,5 @@
-import type { PlatformRole } from "@aliturki/stackberth-common/constants";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { PlatformRole } from "stackberth-common/constants";
 import { adminUsersApi, adminUsersKeys } from "../api";
 
 export function useAdminUsers() {

@@ -5,15 +5,9 @@
 // branches we don't watch, repos that no service is wired to). Silence
 // is a successful no-op, not an error.
 
-import {
-  DEPLOY_TRIGGER,
-  type OrgId,
-} from "@aliturki/stackberth-common/schemas";
-import type { GithubWebhookEventRow } from "@aliturki/stackberth-db";
-import {
-  serviceDeploysRepository,
-  servicesRepository,
-} from "@aliturki/stackberth-db";
+import type { GithubWebhookEventRow } from "@stackberth/db";
+import { serviceDeploysRepository, servicesRepository } from "@stackberth/db";
+import { DEPLOY_TRIGGER, type OrgId } from "stackberth-common/schemas";
 import { buildOrchestratorService } from "../build-orchestrator.service";
 
 type PushPayload = {

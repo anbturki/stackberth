@@ -8,8 +8,8 @@
 // second loses the insert race but reads the winning row on the
 // follow-up SELECT.
 
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
 import { eq } from "drizzle-orm";
+import type { OrgId } from "stackberth-common/schemas";
 import { getDb } from "../client";
 import { generateDekRaw, unwrapDek, wrapDek } from "../envelope";
 import { organizationSecretDek } from "../schema/organization-secret-dek";

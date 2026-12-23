@@ -1,8 +1,5 @@
-import { auth } from "@aliturki/stackberth-auth";
-import {
-  mcpIssuer,
-  mcpResource,
-} from "@aliturki/stackberth-auth/public-origin";
+import { auth } from "@stackberth/auth";
+import { mcpIssuer, mcpResource } from "@stackberth/auth/public-origin";
 
 const SMOKE_CLIENT_ID = "smoke-client";
 const ONE_HOUR_SECONDS = 3_600;

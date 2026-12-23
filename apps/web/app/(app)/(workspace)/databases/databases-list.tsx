@@ -1,4 +1,4 @@
-import type { ManagedService } from "@aliturki/stackberth-common/schemas";
+import type { ManagedService } from "stackberth-common/schemas";
 import { DatabaseRow } from "./database-row";
 
 // The org-scoped list endpoint enriches each managed service with its owning

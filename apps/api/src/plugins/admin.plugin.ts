@@ -3,9 +3,9 @@
 // it). Handlers destructure `{ session, user, orgId }` from context.
 // Short-circuits 401 (no session) / 400 (no active org) / 403 (not admin).
 
-import { auth as betterAuth } from "@aliturki/stackberth-auth";
-import { PLATFORM_ADMIN_ROLE } from "@aliturki/stackberth-common/constants";
+import { auth as betterAuth } from "@stackberth/auth";
 import { Elysia } from "elysia";
+import { PLATFORM_ADMIN_ROLE } from "stackberth-common/constants";
 
 export const adminPlugin = new Elysia({ name: "admin-plugin" }).macro(
   "requirePlatformAdmin",

@@ -1,8 +1,8 @@
-import { pickConfig } from "@aliturki/stackberth-common/config";
+import { pickConfig } from "stackberth-common/config";
 import {
   SERVICE_CUSTOM_DOMAIN_DCV_METHODS,
   type ServiceCustomDomainDcvMethod,
-} from "@aliturki/stackberth-common/constants";
+} from "stackberth-common/constants";
 import type { CloudflareClient } from "./client";
 
 const config = pickConfig(["SERVICE_CUSTOM_DOMAIN_DCV_METHOD"]);

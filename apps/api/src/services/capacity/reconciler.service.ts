@@ -11,20 +11,20 @@
 // dryRun stops before any mutation so a caller can preview the plan.
 
 import {
-  CAPACITY_AUTOSIZE_MODE,
-  HOST_CLUSTER_BOOTSTRAP_STATE,
-} from "@aliturki/stackberth-common/constants";
-import type { OrgId } from "@aliturki/stackberth-common/schemas";
-import { k8s } from "@aliturki/stackberth-core/clients";
-import {
-  NAMESPACE_ORG_LABEL,
-  SERVICE_OWNERSHIP_LABEL,
-} from "@aliturki/stackberth-core/manifest";
-import {
   type HostClusterRow,
   hostClustersRepository,
   servicesRepository,
-} from "@aliturki/stackberth-db";
+} from "@stackberth/db";
+import {
+  CAPACITY_AUTOSIZE_MODE,
+  HOST_CLUSTER_BOOTSTRAP_STATE,
+} from "stackberth-common/constants";
+import type { OrgId } from "stackberth-common/schemas";
+import { k8s } from "stackberth-core/clients";
+import {
+  NAMESPACE_ORG_LABEL,
+  SERVICE_OWNERSHIP_LABEL,
+} from "stackberth-core/manifest";
 import { errorMessage } from "../../lib/errors";
 import type { HostClusterK8sClient } from "../../lib/host-cluster-registry";
 import { getHostClusterRegistry } from "../../lib/host-cluster-registry";

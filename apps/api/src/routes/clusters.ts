@@ -1,10 +1,10 @@
+import { clustersRepository } from "@stackberth/db";
+import { Elysia } from "elysia";
 import {
   createClusterInputSchema,
   POD_LOG_SCOPE,
   updateClusterTierInputSchema,
-} from "@aliturki/stackberth-common/schemas";
-import { clustersRepository } from "@aliturki/stackberth-db";
-import { Elysia } from "elysia";
+} from "stackberth-common/schemas";
 import * as z from "zod";
 import { NotFoundError } from "../lib/errors";
 import { serializeCluster } from "../lib/serialize";

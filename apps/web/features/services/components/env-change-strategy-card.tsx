@@ -1,8 +1,8 @@
 "use client";
 
-import type { ServiceEnvChangeStrategy } from "@aliturki/stackberth-common/schemas";
 import { useState } from "react";
 import { toast } from "sonner";
+import type { ServiceEnvChangeStrategy } from "stackberth-common/schemas";
 import { SectionHeader } from "@/components/page/section";
 import { Label } from "@/components/ui/label";
 import {

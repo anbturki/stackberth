@@ -1,5 +1,5 @@
-import { METER_KIND } from "@aliturki/stackberth-common/constants";
-import { usageRepository } from "@aliturki/stackberth-db";
+import { usageRepository } from "@stackberth/db";
+import { METER_KIND } from "stackberth-common/constants";
 import type { MeterSource } from "./types";
 
 const SECONDS_PER_MINUTE = 60;

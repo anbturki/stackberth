@@ -1,8 +1,5 @@
-import * as tenantSvc from "@aliturki/stackberth-auth/tenant";
-import {
-  getPostgresClient,
-  TENANT_NOTIFY_CHANNEL,
-} from "@aliturki/stackberth-db";
+import * as tenantSvc from "@stackberth/auth/tenant";
+import { getPostgresClient, TENANT_NOTIFY_CHANNEL } from "@stackberth/db";
 
 let listenerStarted = false;
 

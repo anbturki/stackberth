@@ -6,7 +6,8 @@
 // surfaced verbatim) once per window; the pause decision is handed back to the
 // reconcile, which owns the scale-to-zero action.
 
-import type { MeterKind } from "@aliturki/stackberth-common/constants";
+import { type SpendCapRow, spendCapsRepository } from "@stackberth/db";
+import type { MeterKind } from "stackberth-common/constants";
 import {
   evaluateSpendCap,
   type OrgId,
@@ -14,8 +15,7 @@ import {
   type SpendCapInput,
   type SpendCapView,
   toSpendCapView,
-} from "@aliturki/stackberth-common/schemas";
-import { type SpendCapRow, spendCapsRepository } from "@aliturki/stackberth-db";
+} from "stackberth-common/schemas";
 
 // A cap's evaluation plus the identity the reconcile needs to act (mark the
 // alert as sent, pause the meter's workloads).
