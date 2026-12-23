@@ -25,6 +25,6 @@ const result = createServiceInputSchema.safeParse({
 
 The package is ESM only.
 
-[Guide and examples](https://anbturki.github.io/stackberth/docs/packages/common)
+[Guide and examples](https://stackberth.aliturki.com/docs/packages/common)
 
 Apache-2.0

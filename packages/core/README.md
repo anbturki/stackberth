@@ -35,6 +35,6 @@ await apply(client, {
 
 The package is ESM only. Use Bun for `/k8s`: on Node.js, clusters with a private CA or client certificates do not work.
 
-[Guide and examples](https://anbturki.github.io/stackberth/docs/packages/core)
+[Guide and examples](https://stackberth.aliturki.com/docs/packages/core)
 
 Apache-2.0

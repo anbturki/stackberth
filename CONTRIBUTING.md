@@ -12,7 +12,7 @@ scripts/setup.sh
 bun run dev
 ```
 
-The console runs on http://localhost:3600. The [development guide](https://anbturki.github.io/stackberth/docs/development) explains how to create an admin and sign in.
+The console runs on http://localhost:3600. The [development guide](https://stackberth.aliturki.com/docs/development) explains how to create an admin and sign in.
 
 ## Before you open a pull request
 

@@ -51,7 +51,7 @@ Then open the printed link on your own computer.
 
 Settings and generated keys are in `~/.stackberth/.env`. Back that file up: stored secrets cannot be read without its keys. The database is in the Docker volume `stackberth_postgres-data`.
 
-Read the [documentation](https://anbturki.github.io/stackberth/) for servers, apps, backups and security.
+Read the [documentation](https://stackberth.aliturki.com/) for servers, apps, backups and security.
 
 ## Licence
 

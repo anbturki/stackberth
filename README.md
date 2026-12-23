@@ -4,7 +4,7 @@ Stackberth is a self-hosted, multi-tenant app platform. It deploys apps and data
 
 **Status: 0.1.** Expect breaking changes. Some parts are incomplete: for example, Postgres databases are not backed up yet. Each documentation page lists its limits. You need your own Debian or Ubuntu machines to deploy apps.
 
-[Documentation](https://anbturki.github.io/stackberth/)
+[Documentation](https://stackberth.aliturki.com/)
 
 ## Features
 
@@ -28,7 +28,7 @@ npx stackberth
 
 A setup page opens in your browser. It asks a few questions, installs everything and takes you to sign-in. With Bun, run `bunx stackberth`.
 
-A trial on your own computer shows you the console. To deploy apps, [set up a server](https://anbturki.github.io/stackberth/docs/self-host) and [connect a cluster](https://anbturki.github.io/stackberth/docs/clusters).
+A trial on your own computer shows you the console. To deploy apps, [set up a server](https://stackberth.aliturki.com/docs/self-host) and [connect a cluster](https://stackberth.aliturki.com/docs/clusters).
 
 ## Repository layout
 
@@ -55,8 +55,8 @@ A trial on your own computer shows you the console. To deploy apps, [set up a se
 
 ## More
 
-- [Configuration](https://anbturki.github.io/stackberth/docs/reference/configuration)
-- [Security model and its limits](https://anbturki.github.io/stackberth/docs/security)
+- [Configuration](https://stackberth.aliturki.com/docs/reference/configuration)
+- [Security model and its limits](https://stackberth.aliturki.com/docs/security)
 - [Contributing](CONTRIBUTING.md)
 - [Report a vulnerability](SECURITY.md)
 
