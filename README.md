@@ -47,9 +47,9 @@ A trial on your own computer shows you the console. To deploy apps, [set up a se
 
 ## Packages
 
-| Package                                          | Use                                                                  |
-| ------------------------------------------------ | -------------------------------------------------------------------- |
-| [`stackberth`](packages/stackberth)              | Installs and runs Stackberth                                         |
+| Package                                | Use                                                                  |
+| -------------------------------------- | -------------------------------------------------------------------- |
+| [`stackberth`](packages/stackberth)    | Installs and runs Stackberth                                         |
 | [`stackberth-core`](packages/core)     | Clients for Kubernetes, Cloudflare, Tailscale, GitHub and registries |
 | [`stackberth-common`](packages/common) | Shared schemas, constants and configuration                          |
 
