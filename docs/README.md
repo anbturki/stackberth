@@ -9,9 +9,9 @@ bun run typecheck
 bun run build       # writes out/
 ```
 
-| Variable         | Default                 | Use                                                    |
-| ---------------- | ----------------------- | ------------------------------------------------------ |
-| `DOCS_BASE_PATH` | empty                   | Path prefix, for example `/stackberth`                 |
-| `DOCS_ORIGIN`    | `http://localhost:3605` | Origin used in link previews                           |
+| Variable         | Default                 | Use                                    |
+| ---------------- | ----------------------- | -------------------------------------- |
+| `DOCS_BASE_PATH` | empty                   | Path prefix, for example `/stackberth` |
+| `DOCS_ORIGIN`    | `http://localhost:3605` | Origin used in link previews           |
 
 This package has its own `bun.lock` and is not part of the root workspace.
