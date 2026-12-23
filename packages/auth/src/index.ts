@@ -2,7 +2,6 @@ import { config } from "@aliturki/stackberth-common/config";
 import {
   COOKIE_PREFIX,
   MCP_CONSENT_PATH,
-  MCP_SCOPE_VALUES,
   OAUTH_ADVERTISED_SCOPES,
   OTP_ALLOWED_ATTEMPTS,
   OTP_EXPIRES_IN_SECONDS,
@@ -12,6 +11,7 @@ import {
   getDb,
   mcpWorkspaceSelectionRepository,
 } from "@aliturki/stackberth-db";
+import { mcp } from "@better-auth/mcp";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError } from "better-auth/api";
@@ -20,12 +20,13 @@ import {
   bearer,
   deviceAuthorization,
   emailOTP,
-  mcp,
+  jwt,
   oAuthProxy,
   openAPI,
   organization,
 } from "better-auth/plugins";
 import { buildAllowedHosts, buildTrustedOrigins } from "./config/hosts";
+import { mcpIssuer, mcpResource, publicOrigin } from "./config/public-origin";
 import { BASE_URL_FALLBACK, readAuthSecret } from "./config/secret";
 import { sendOtpEmail } from "./email/sender";
 import { sessionCreateBefore } from "./hooks/database-hooks";
@@ -46,12 +47,6 @@ const googleProviders =
 
 const allowedHosts = await buildAllowedHosts();
 const trustedOrigins = await buildTrustedOrigins();
-
-// Public origin the MCP OAuth flow redirects to (sign-in) and binds tokens
-// against (the /mcp resource). Prod = the public console host; dev falls back
-// to the api bind URL. The resource value is the RFC 8707 canonical URI the
-// authorization server issues audience-bound tokens for.
-const publicOrigin = config.STACKBERTH_PUBLIC_ORIGIN ?? BASE_URL_FALLBACK;
 
 export const auth = betterAuth({
   baseURL: {
@@ -96,7 +91,12 @@ export const auth = betterAuth({
     },
   },
   hooks: { before: tenantBeforeHook },
+  // Would hand any signed-in browser a signed token; only MCP needs the keys.
+  disabledPaths: ["/token"],
   advanced: {
+    // The web service passes the public host in x-forwarded-host. allowedHosts
+    // still decides which hosts are accepted.
+    trustedProxyHeaders: true,
     cookiePrefix: COOKIE_PREFIX,
     // Browsers may drop Secure cookies on a plain-http localhost trial.
     useSecureCookies: publicOrigin.startsWith("https://"),
@@ -194,31 +194,21 @@ export const auth = betterAuth({
       // on its schema field). Empty {} keeps default field names.
       schema: {},
     }),
-    // MCP authorization server (OAuth 2.1): discovery metadata, PKCE authorize,
-    // token + refresh, and Dynamic Client Registration so any compliant agent
-    // self-registers. The plugin always prepends the OIDC base scopes; we add
-    // the three stackberth capability scopes. Tokens are opaque + DB-backed and
-    // audience-bound to `resource`. The resource server (/mcp) validates them
-    // via withMcpAuth. loginPage is set again inside oidcConfig only to satisfy
-    // the required OIDCOptions field; the plugin overrides it with the top-level
-    // value.
+    jwt({
+      jwt: { issuer: mcpIssuer },
+      disableSettingJwtHeader: true,
+    }),
     mcp({
       loginPage: `${publicOrigin}/sign-in`,
-      resource: `${publicOrigin}/mcp`,
-      oidcConfig: {
-        loginPage: `${publicOrigin}/sign-in`,
-        consentPage: `${publicOrigin}${MCP_CONSENT_PATH}`,
-        requirePKCE: true,
-        allowPlainCodeChallengeMethod: false,
-        allowDynamicClientRegistration: true,
-        scopes: [...MCP_SCOPE_VALUES],
-        // The plugin builds the RFC 9728 protected-resource metadata's
-        // scopes_supported from this verbatim (it does not merge in the
-        // capability scopes), so advertise the full base + stackberth set. The
-        // RFC 8414 authorization-server metadata hardcodes the base scopes with
-        // no override hook; tokens still issue the stackberth scopes regardless.
-        metadata: { scopes_supported: [...OAUTH_ADVERTISED_SCOPES] },
-      },
+      consentPage: `${publicOrigin}${MCP_CONSENT_PATH}`,
+      resource: mcpResource,
+      scopes: [...OAUTH_ADVERTISED_SCOPES],
+      grantTypes: ["authorization_code", "refresh_token"],
+      // MCP apps in use today register themselves instead of publishing a
+      // client metadata document.
+      allowDynamicClientRegistration: true,
+      allowUnauthenticatedClientRegistration: true,
+      clientRegistrationDefaultApplicationType: "infer",
     }),
   ],
 });

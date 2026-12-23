@@ -1,18 +1,23 @@
 export type SearchParams = Record<string, string | string[] | undefined>;
 
 const HOME_PATH = "/";
-const AUTHORIZE_PATH = "/api/auth/mcp/authorize";
+const AUTHORIZE_PATH = "/api/auth/oauth2/authorize";
 const PLACEHOLDER_ORIGIN = "http://localhost";
+
+// Repeated names stay repeated: the signature on an OAuth query covers them all.
+export function toQueryString(searchParams: SearchParams): string {
+  const query = new URLSearchParams();
+  for (const [key, value = []] of Object.entries(searchParams)) {
+    for (const item of [value].flat()) query.append(key, item);
+  }
+  return query.toString();
+}
 
 // Where to go after sign-in. An app asking for access arrives here with its
 // OAuth query, which must be replayed; other pages pass a same-origin `next`.
 export function continueTo(searchParams: SearchParams): string {
   if (typeof searchParams.client_id === "string") {
-    const query = new URLSearchParams();
-    for (const [key, value] of Object.entries(searchParams)) {
-      if (typeof value === "string") query.set(key, value);
-    }
-    return `${AUTHORIZE_PATH}?${query}`;
+    return `${AUTHORIZE_PATH}?${toQueryString(searchParams)}`;
   }
   const { next } = searchParams;
   if (typeof next !== "string" || !next.startsWith("/")) return HOME_PATH;

@@ -57,6 +57,20 @@
       "when": 1785207159221,
       "tag": "0007_shallow_stardust",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798020971105,
+      "tag": "0008_tired_lake",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798020974490,
+      "tag": "0009_high_grandmaster",
+      "breakpoints": true
     }
   ]
 }

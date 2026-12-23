@@ -43,5 +43,8 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/anbturki/stackberth.git"
+  },
+  "overrides": {
+    "@better-auth/utils": "0.5.1"
   }
 }

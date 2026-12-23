@@ -1,51 +1,64 @@
-import { OAUTH_ADVERTISED_SCOPES } from "@aliturki/stackberth-common/constants";
-import {
-  type OAuthAccessToken,
-  oAuthDiscoveryMetadata,
-  oAuthProtectedResourceMetadata,
-  withMcpAuth,
-} from "better-auth/plugins";
+import { createMcpProtectedRequestHandler } from "@better-auth/mcp";
+import { verifyOAuthQueryParams } from "@better-auth/oauth-provider";
+import { createDpopReplayStore } from "better-auth/oauth2";
+import { z } from "zod";
+import { mcpIssuer, mcpResource } from "./config/public-origin";
 import { auth } from "./index";
 
-export type McpSession = OAuthAccessToken;
+const DEFAULT_API_PORT = "3601";
 
-export const mcpProtectedResourceMetadata =
-  oAuthProtectedResourceMetadata(auth);
+// The public address may not be reachable from inside the api container.
+const jwksUrl = `http://127.0.0.1:${process.env.PORT ?? DEFAULT_API_PORT}/api/auth/jwks`;
 
-const discovery = oAuthDiscoveryMetadata(auth);
+const accessTokenSchema = z
+  .object({ sub: z.string().min(1), scope: z.string().default("") })
+  .transform(({ sub, scope }) => ({ userId: sub, scopes: scope }));
 
-// Better Auth hardcodes scopes_supported to OIDC base; patch to include the
-// stackberth capability scopes from the same source of truth.
-export async function mcpDiscoveryMetadata(
-  request: Request,
-): Promise<Response> {
-  const res = await discovery(request);
-  const body = (await res.json()) as Record<string, unknown>;
-  body.scopes_supported = [...OAUTH_ADVERTISED_SCOPES];
-  return new Response(JSON.stringify(body), {
-    status: res.status,
-    headers: res.headers,
-  });
+const accountSchema = z.object({
+  banned: z.boolean().nullish(),
+  banExpires: z.date().nullish(),
+});
+
+export type McpSession = z.infer<typeof accessTokenSchema>;
+
+export function mcpProtectedResourceMetadata(): Promise<Response> {
+  return auth.handler(
+    new Request(`${mcpIssuer}/.well-known/oauth-protected-resource`),
+  );
 }
 
-// Better Auth's getMcpSession validates token existence but not expiry, so
-// enforce accessTokenExpiresAt here or an expired token would still authenticate.
-function mcpUnauthorized(request: Request): Response {
-  const challenge = `Bearer resource_metadata="${new URL(request.url).origin}/.well-known/oauth-protected-resource"`;
-  return Response.json(
-    {
-      jsonrpc: "2.0",
-      id: null,
-      error: { code: -32000, message: "Unauthorized: token expired" },
-    },
-    {
-      status: 401,
-      headers: {
-        "WWW-Authenticate": challenge,
-        "Access-Control-Expose-Headers": "WWW-Authenticate",
-      },
-    },
+export function mcpDiscoveryMetadata(): Promise<Response> {
+  return auth.handler(
+    new Request(`${mcpIssuer}/.well-known/oauth-authorization-server`),
   );
+}
+
+export async function isSignedConsentQuery(query: string): Promise<boolean> {
+  const { secret } = await auth.$context;
+  return verifyOAuthQueryParams(query, secret);
+}
+
+// A signed token outlives the account it was issued for, so look at the account
+// on every call.
+async function isActiveUser(userId: string): Promise<boolean> {
+  const { internalAdapter } = await auth.$context;
+  const account = accountSchema.safeParse(
+    await internalAdapter.findUserById(userId),
+  );
+  if (!account.success) return false;
+  const { banned, banExpires } = account.data;
+  if (!banned) return true;
+  return banExpires ? banExpires < new Date() : false;
+}
+
+function invalidToken(): Response {
+  const metadata = `${mcpIssuer}/.well-known/oauth-protected-resource/mcp`;
+  return new Response(null, {
+    status: 401,
+    headers: {
+      "WWW-Authenticate": `Bearer error="invalid_token", resource_metadata="${metadata}"`,
+    },
+  });
 }
 
 export function requireMcpAuth(
@@ -54,10 +67,22 @@ export function requireMcpAuth(
     session: McpSession,
   ) => Response | Promise<Response>,
 ): (request: Request) => Promise<Response> {
-  return withMcpAuth(auth, (request, session) => {
-    if (new Date(session.accessTokenExpiresAt).getTime() <= Date.now()) {
-      return mcpUnauthorized(request);
-    }
-    return handler(request, session);
-  });
+  return async (request) => {
+    const { internalAdapter } = await auth.$context;
+    const protectedHandler = createMcpProtectedRequestHandler(
+      {
+        issuer: mcpIssuer,
+        audience: mcpResource,
+        jwksUrl,
+        jwtVerifyOptions: { requiredClaims: ["azp"] },
+        dpop: { replayStore: createDpopReplayStore(internalAdapter) },
+      },
+      async (verified, claims) => {
+        const session = accessTokenSchema.parse(claims);
+        if (!(await isActiveUser(session.userId))) return invalidToken();
+        return handler(verified, session);
+      },
+    );
+    return protectedHandler(request);
+  };
 }

@@ -23,12 +23,12 @@ import {
   deviceCode,
   environment,
   hostCluster,
-  oauthAccessToken,
   organization,
   project,
   user,
 } from "@aliturki/stackberth-db/schema";
 import { eq } from "drizzle-orm";
+import { bearer, issueMcpToken } from "./lib/mcp-token";
 
 const BASE = process.env.CONSOLE_API_BASE_URL ?? "http://localhost:3601";
 
@@ -56,12 +56,6 @@ async function cleanup(): Promise<void> {
   await db.delete(environment).where(eq(environment.id, E));
   await db.delete(project).where(eq(project.id, P));
   await db.delete(organization).where(eq(organization.id, OA));
-  await db
-    .delete(oauthAccessToken)
-    .where(eq(oauthAccessToken.userId, ADMIN_UID));
-  await db
-    .delete(oauthAccessToken)
-    .where(eq(oauthAccessToken.userId, PLAIN_UID));
   await db.delete(user).where(eq(user.id, ADMIN_UID));
   await db.delete(user).where(eq(user.id, PLAIN_UID));
 }
@@ -76,55 +70,22 @@ async function seedUser(
     .onConflictDoNothing();
 }
 
-async function seedToken(
-  id: string,
-  token: string,
-  userId: string,
-  scopes: string,
-  now: Date,
-): Promise<void> {
-  await db
-    .insert(oauthAccessToken)
-    .values({
-      id,
-      accessToken: token,
-      refreshToken: `${token}-refresh`,
-      accessTokenExpiresAt: new Date(now.getTime() + 3_600_000),
-      refreshTokenExpiresAt: new Date(now.getTime() + 86_400_000),
-      clientId: null,
-      userId,
-      scopes,
-      createdAt: now,
-      updatedAt: now,
-    })
-    .onConflictDoNothing();
-}
-
 async function seed(): Promise<void> {
   const now = new Date();
   await seedUser(ADMIN_UID, PLATFORM_ADMIN_ROLE);
   await seedUser(PLAIN_UID, PLATFORM_USER_ROLE);
-  await seedToken(
-    "smoke-mcp-dw-admin-tokrow",
-    ADMIN_TOKEN,
-    ADMIN_UID,
-    MCP_SCOPES.admin,
-    now,
-  );
-  await seedToken(
-    "smoke-mcp-dw-write-admin-tokrow",
-    WRITE_ADMIN_TOKEN,
-    ADMIN_UID,
-    MCP_SCOPES.write,
-    now,
-  );
-  await seedToken(
-    "smoke-mcp-dw-admin-scope-plain-tokrow",
-    ADMIN_SCOPE_PLAIN_TOKEN,
-    PLAIN_UID,
-    MCP_SCOPES.admin,
-    now,
-  );
+  await issueMcpToken(ADMIN_TOKEN, {
+    userId: ADMIN_UID,
+    scopes: MCP_SCOPES.admin,
+  });
+  await issueMcpToken(WRITE_ADMIN_TOKEN, {
+    userId: ADMIN_UID,
+    scopes: MCP_SCOPES.write,
+  });
+  await issueMcpToken(ADMIN_SCOPE_PLAIN_TOKEN, {
+    userId: PLAIN_UID,
+    scopes: MCP_SCOPES.admin,
+  });
 
   await db
     .insert(organization)
@@ -220,7 +181,7 @@ async function call<T>(
   const res = await fetch(`${BASE}/mcp`, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${token}`,
+      Authorization: bearer(token),
       "Content-Type": "application/json",
       Accept: "application/json, text/event-stream",
     },
