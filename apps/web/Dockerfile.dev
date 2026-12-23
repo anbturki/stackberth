@@ -1,0 +1,25 @@
+FROM oven/bun:1.4.2-alpine
+
+WORKDIR /app
+
+# Install workspace deps first for layer caching.
+COPY package.json bun.lock turbo.json ./
+COPY apps/web/package.json ./apps/web/
+COPY apps/api/package.json ./apps/api/
+COPY packages/auth/package.json ./packages/auth/
+COPY packages/common/package.json ./packages/common/
+COPY packages/core/package.json ./packages/core/
+COPY packages/db/package.json ./packages/db/
+COPY packages/typescript-config/package.json ./packages/typescript-config/
+
+# bun install resolves patchedDependencies (package.json) and needs the
+# patch files present at install time.
+COPY patches ./patches/
+
+RUN bun install --frozen-lockfile
+
+COPY . .
+
+EXPOSE 3600
+
+CMD ["bun", "run", "--cwd", "apps/web", "dev"]

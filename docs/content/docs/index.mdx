@@ -1,0 +1,43 @@
+---
+title: Introduction
+description: A self-hosted, multi-tenant app platform on K3s.
+---
+
+Stackberth deploys your apps and databases to Kubernetes nodes that you own. You run the console with Docker Compose, connect one or more machines as a cluster, and deploy from GitHub, an uploaded archive or a container image.
+
+## What you get
+
+| Area | What it does |
+| --- | --- |
+| Apps | Builds a Dockerfile from GitHub or an upload, or runs an existing image |
+| Databases | Postgres (CloudNativePG), Valkey, and object storage on Cloudflare R2 |
+| Domains | An address for each public app, plus custom domains through Cloudflare |
+| Console | Deployments, logs, variables, usage and cluster administration |
+| MCP server | The same operations for MCP clients, with OAuth sign-in and scopes |
+| Tenants | Separate customers, each with its own cluster, sign-in host and branding |
+
+## What it needs
+
+| To do this | You need |
+| --- | --- |
+| Look at the console | Docker with Compose, and `openssl` |
+| Run it for other people | A domain, a TLS reverse proxy and a mail provider |
+| Deploy anything | At least one Debian or Ubuntu machine, and a Tailscale tailnet |
+| Give apps public addresses | A DNS zone on Cloudflare |
+| Build from source | S3-compatible storage for the image registry |
+| Deploy from GitHub | Your own GitHub App |
+
+## Status
+
+This is version 0.1. Expect breaking changes between releases.
+
+- Self-hosting needs your own Kubernetes nodes. The local trial shows the console but cannot deploy an app until you connect a cluster.
+- Some parts are incomplete. Each page lists its limits.
+- Tenants share nodes when they share a cluster. Read [Security](/docs/security) before you let people you do not trust deploy.
+
+## Next
+
+1. [Get started](/docs/get-started): run the console on your machine.
+2. [Self-host](/docs/self-host): run it on a server.
+3. [Clusters](/docs/clusters): connect the machines that run your apps.
+4. [Apps](/docs/apps): deploy.

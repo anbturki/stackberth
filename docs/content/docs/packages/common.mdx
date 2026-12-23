@@ -1,0 +1,63 @@
+---
+title: "@aliturki/stackberth-common"
+description: Shared constants, schemas and configuration.
+---
+
+The constants, Zod schemas and configuration that the api, the console and `@aliturki/stackberth-core` share.
+
+```bash
+bun add @aliturki/stackberth-common
+```
+
+It is ESM only.
+
+## Entry points
+
+| Import | Contents |
+| --- | --- |
+| `/schemas` | Zod schemas and types for the api's inputs and outputs |
+| `/constants` | Closed sets such as reach modes, scopes and limits |
+| `/config` | Reads and checks environment variables |
+| `/utils/slugify` | `slugify`, `slugWithSuffix` |
+| `/utils/password` | `generateStrongPassword` |
+| `/utils/color` | `hexToAccent` |
+
+## Check an input
+
+```ts
+import { createServiceInputSchema } from "@aliturki/stackberth-common/schemas";
+
+const result = createServiceInputSchema.safeParse({
+  displayName: "Web",
+  builder: "image",
+  imageRef: "nginx:1.29",
+});
+
+if (!result.success) {
+  throw result.error;
+}
+```
+
+## Read some configuration
+
+`pickConfig` checks only the variables you name, and only when you read them. You can use it without the settings of the whole platform.
+
+```ts
+import { pickConfig } from "@aliturki/stackberth-common/config";
+
+const config = pickConfig(["PORT", "MAX_CONCURRENT_BUILDS"]);
+
+const port: number = config.PORT;
+```
+
+`config` and `loadConfig` check every variable, and throw when a required one is missing. [Configuration](/docs/reference/configuration) lists them.
+
+## Utilities
+
+```ts
+import { generateStrongPassword } from "@aliturki/stackberth-common/utils/password";
+import { slugify } from "@aliturki/stackberth-common/utils/slugify";
+
+slugify("My App!", "app"); // "my-app"
+generateStrongPassword(); // 32 characters
+```

@@ -1,0 +1,92 @@
+# Development stack with hot reload: web on 3600, api on 3601, Postgres on 3602.
+
+name: stackberth-dev
+
+x-dev-env: &dev-env
+  NODE_ENV: development
+  DATABASE_URL: postgres://stackberth:stackberth@postgres:5432/stackberth
+  BETTER_AUTH_URL: http://localhost:3601
+  STACKBERTH_PUBLIC_ORIGIN: ${STACKBERTH_PUBLIC_ORIGIN:-http://localhost:3600}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    command: ["postgres", "-c", "max_connections=300"]
+    environment:
+      POSTGRES_USER: stackberth
+      POSTGRES_PASSWORD: stackberth
+      POSTGRES_DB: stackberth
+    ports:
+      - "127.0.0.1:3602:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stackberth -d stackberth"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile.dev
+    working_dir: /app/packages/db
+    command: ["bunx", "drizzle-kit", "migrate"]
+    env_file: .env
+    environment: *dev-env
+    volumes:
+      - ./packages/db/src:/app/packages/db/src
+      - ./packages/db/drizzle:/app/packages/db/drizzle
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile.dev
+    env_file: .env
+    environment:
+      <<: *dev-env
+      PORT: "3601"
+    ports:
+      - "127.0.0.1:3601:3601"
+    volumes:
+      - ./apps/api/src:/app/apps/api/src
+      - ./apps/api/scripts:/app/apps/api/scripts
+      - ./apps/api/smoke:/app/apps/api/smoke
+      - ./packages/auth/src:/app/packages/auth/src
+      - ./packages/core/src:/app/packages/core/src
+      - ./packages/db/src:/app/packages/db/src
+      - ./packages/common/config:/app/packages/common/config
+      - ./packages/common/constants:/app/packages/common/constants
+      - ./packages/common/schemas:/app/packages/common/schemas
+      - ./packages/common/utils:/app/packages/common/utils
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile.dev
+    environment:
+      <<: *dev-env
+      API_URL: http://api:3601
+      PLATFORM_ROOT_DOMAIN: ${PLATFORM_ROOT_DOMAIN:-localhost}
+      NEXT_TELEMETRY_DISABLED: "1"
+      WATCHPACK_POLLING: "true"
+    ports:
+      - "127.0.0.1:3600:3600"
+    volumes:
+      - ./apps/web/app:/app/apps/web/app
+      - ./apps/web/components:/app/apps/web/components
+      - ./apps/web/features:/app/apps/web/features
+      - ./apps/web/hooks:/app/apps/web/hooks
+      - ./apps/web/lib:/app/apps/web/lib
+      - ./apps/web/public:/app/apps/web/public
+    depends_on:
+      - api
+
+volumes:
+  postgres-data:

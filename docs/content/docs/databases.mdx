@@ -1,0 +1,70 @@
+---
+title: Databases
+description: Run Postgres, Valkey and object storage next to your apps.
+---
+
+Open **Databases** and choose **New database**, or use MCP `create_managed_service`.
+
+| Kind | Runs on | Default variable |
+| --- | --- | --- |
+| Postgres | Your cluster, with CloudNativePG | `DATABASE_URL` |
+| Valkey | Your cluster | `REDIS_URL` |
+| Object store | Cloudflare R2 | Names that start with `S3_` |
+
+The connection details are added to the project's apps as variables. You can change the name and choose which apps receive it.
+
+## Postgres
+
+| Setting | Values | Default |
+| --- | --- | --- |
+| Version | 14 to 18 | 16 |
+| Instances | 1 to 3 | 1 |
+| Storage | Up to 500Gi | 10Gi |
+| Extensions | `pgvector`, `pg_stat_statements`, `pg_trgm`, `uuid-ossp`, `citext`, `hstore` | `pg_stat_statements` |
+| Network scope | Project, workspace or public | Project |
+
+- Choose extensions when you create the database. You cannot add them later.
+- Two or more instances give you standbys. Put them on separate nodes to survive a node failure.
+- Public scope creates a Kubernetes `LoadBalancer` service. It works only if your cluster has something that provides load balancers.
+
+## Valkey
+
+Valkey 8 runs as one instance with 1Gi of storage by default. It has no standby, and only apps in the same project can reach it.
+
+Deleting it also deletes its storage.
+
+## Object storage
+
+Each object store is an R2 bucket with its own access key. Your apps receive:
+
+- `S3_ENDPOINT`
+- `S3_BUCKET`
+- `S3_ACCESS_KEY_ID`
+- `S3_SECRET_ACCESS_KEY`
+- `S3_REGION`
+
+The platform needs `CF_ACCOUNT_ID`, `CF_ACCOUNT_API_TOKEN` and `CF_R2_BUCKET_WRITE_PERMISSION_GROUP_ID`. You can also use a Cloudflare credential saved in the workspace.
+
+## Rotate a password
+
+Postgres only. Use the rotate action on the database page, or MCP `rotate_managed_service_password`.
+
+1. The console sets a new random password and waits for the database to accept it.
+2. It updates the variable in the connected apps.
+3. Each app follows its [variable strategy](/docs/apps#variables). Apps set to manual keep the old password until you redeploy them.
+
+If a rotation fails, you can start it again.
+
+## Backups
+
+| Kind | Backup |
+| --- | --- |
+| Postgres | **None.** The retention setting is saved but not used yet |
+| Valkey | A snapshot every 6 hours, only if the four `R2_VALKEY_BACKUPS_*` variables are set. Old snapshots are not deleted |
+| Object store | None |
+
+<Callout type="warn">
+  Back up Postgres yourself, for example with a scheduled `pg_dump` from an app in the same project.
+</Callout>
+
+There is no restore action in the console.

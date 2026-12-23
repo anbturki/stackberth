@@ -1,0 +1,167 @@
+.hero {
+  --sea-depth: 150px;
+  --quay-depth: 72px;
+  position: relative;
+  overflow: clip;
+}
+
+.moon {
+  position: absolute;
+  right: 34%;
+  bottom: 300px;
+  width: 64px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--paper);
+  opacity: var(--night-light);
+}
+
+.hills {
+  position: absolute;
+  bottom: var(--sea-depth);
+  width: 100%;
+  height: 150px;
+}
+
+.sea {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: var(--sea-depth);
+  background: var(--sea);
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 56px;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid > :last-child {
+  grid-area: 1 / 2 / 3 / 3;
+}
+
+.words {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  padding-block: 112px 36px;
+}
+
+.words h1 {
+  font-size: clamp(42px, 5.2vw, 78px);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.words p {
+  max-width: 27em;
+  font-size: 20px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  font-weight: 700;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.links a:first-child {
+  padding-inline: 24px;
+  background: var(--ink);
+  color: var(--sky);
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration-thickness: 3px;
+}
+
+.ship {
+  align-self: end;
+  margin-inline: calc(var(--gutter) * -0.7) -8px;
+  padding-bottom: var(--sea-depth);
+}
+
+/* 27.8% of the drawing is hull below the deck line, which sits on the horizon. */
+.shipDrawing {
+  display: block;
+  width: 100%;
+  translate: 0 27.8%;
+  animation: bob 6s ease-in-out infinite alternate;
+}
+
+.nightLight {
+  opacity: var(--night-light);
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(-3px);
+  }
+  to {
+    transform: translateY(4px);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    --sea-depth: 110px;
+    --quay-depth: 44px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .grid > :last-child {
+    grid-area: auto;
+    margin-inline: -8px;
+  }
+  .words {
+    padding-block: 24px 32px;
+  }
+  .words p {
+    font-size: 18px;
+  }
+  .ship {
+    position: absolute;
+    bottom: 0;
+    left: -210px;
+    width: 440px;
+    margin: 0;
+  }
+  .moon {
+    right: 22%;
+    bottom: 180px;
+    width: 44px;
+  }
+  .hills {
+    height: 90px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shipDrawing {
+    animation: none;
+  }
+}

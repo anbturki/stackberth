@@ -1,0 +1,1 @@
+ALTER TABLE "host_cluster" ADD COLUMN "apiserver_reach_mode" text DEFAULT 'tailscale-proxy' NOT NULL;

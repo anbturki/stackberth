@@ -1,0 +1,55 @@
+{
+  "name": "@stackberth/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3600",
+    "build": "next build",
+    "start": "next start -p 3600",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aliturki/stackberth-common": "workspace:*",
+    "@stackberth/api": "workspace:*",
+    "@elysiajs/eden": "^1.4.9",
+    "@hookform/resolvers": "^5.9.2",
+    "@tanstack/react-query": "^5.108.9",
+    "better-auth": "1.6.35",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "date-fns": "^4.4.0",
+    "hast-util-to-jsx-runtime": "^2.3.7",
+    "lucide-react": "^1.96.0",
+    "next": "16.5.3",
+    "next-themes": "^0.4.6",
+    "radix-ui": "^1.9.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-hook-form": "^7.94.0",
+    "shadcn": "^4.24.1",
+    "shiki": "^4.8.2",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
+    "tw-animate-css": "^1.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@stackberth/typescript-config": "workspace:*",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  },
+  "ignoreScripts": [
+    "sharp",
+    "unrs-resolver"
+  ],
+  "trustedDependencies": [
+    "sharp",
+    "unrs-resolver"
+  ],
+  "license": "Apache-2.0"
+}

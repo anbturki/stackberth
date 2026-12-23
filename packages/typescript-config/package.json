@@ -1,0 +1,11 @@
+{
+  "name": "@stackberth/typescript-config",
+  "private": true,
+  "exports": {
+    "./base.json": "./base.json",
+    "./nextjs.json": "./nextjs.json",
+    "./elysia.json": "./elysia.json",
+    "./library.json": "./library.json"
+  },
+  "license": "Apache-2.0"
+}

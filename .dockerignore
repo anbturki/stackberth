@@ -1,0 +1,12 @@
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/out
+**/.env
+**/.env.*
+!**/.env.example
+.git
+docs
+release
+examples

@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import { CargoShip } from "@/components/home/cargo-ship";
+import { CommandDoors } from "@/components/home/command-doors";
+import { Hero } from "@/components/home/hero";
+import { InstallStory } from "@/components/home/install-story";
+import { Limits } from "@/components/home/limits";
+import limits from "@/components/home/limits.module.css";
+import { Section } from "@/components/home/section";
+
+export const metadata: Metadata = {
+  description:
+    "An open source platform that runs your apps and databases on your own servers. Install it with one command.",
+};
+
+export default function HomePage() {
+  return (
+    <>
+      <Hero />
+      <Section
+        id="install"
+        surface="sea"
+        title="One command, four lifts"
+        intro="The command opens a setup page on your own machine. You answer a few questions there, and it does the lifting."
+      >
+        <InstallStory />
+      </Section>
+      <Section
+        surface="quay"
+        title="Six more, for the days after"
+        intro={
+          <>
+            Your settings stay in <code>~/.stackberth</code>. Run{" "}
+            <code>npx stackberth</code> again to change them.
+          </>
+        }
+      >
+        <CommandDoors />
+      </Section>
+      <Section
+        id="features"
+        surface="sky"
+        title="What comes aboard"
+        intro="All of this is in version 0.1. The docs list the limits of each part."
+      >
+        <CargoShip />
+      </Section>
+      <div className={limits.hazard} />
+      <Section
+        surface="sea"
+        title="Before you cast off"
+        intro="Stackberth is new. Know these limits before you depend on it."
+      >
+        <Limits />
+      </Section>
+    </>
+  );
+}

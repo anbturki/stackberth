@@ -1,0 +1,85 @@
+---
+title: Development
+description: Run the code with hot reload, check it and change the database.
+---
+
+You need Bun 1.3 or later, Docker with Compose, and `openssl`.
+
+## Run it
+
+```bash
+bun install
+scripts/setup.sh
+bun run dev
+```
+
+| Service | Address |
+| --- | --- |
+| Web | `http://localhost:3600` |
+| Api | `http://localhost:3601` |
+| Api reference | `http://localhost:3601/docs` |
+| Postgres | `localhost:3602`, user, password and database `stackberth` |
+
+`bun run dev` runs `compose.dev.yaml`, which has its own database. Source changes reload. After you change dependencies, start it again.
+
+Create the admin, then read the sign-in code from the log:
+
+```bash
+docker compose -f compose.dev.yaml exec api bun scripts/seed-platform.ts --email you@example.com
+docker compose -f compose.dev.yaml logs api | grep OTP
+```
+
+To install a cluster from a development console, set `STACKBERTH_PUBLIC_ORIGIN` to an address the nodes can reach.
+
+## Check a change
+
+| Command | What it does |
+| --- | --- |
+| `bun run typecheck` | Checks types in every package |
+| `bun run lint` | Runs Biome |
+| `bun run lint:fix` | Runs Biome and fixes what it can |
+| `bun run test` | Runs the tests |
+| `bun run build` | Builds every package |
+
+## Smoke scripts
+
+```bash
+bun run smoke
+```
+
+This runs the scripts in `apps/api/smoke` inside the running development api. Some call real providers and create real resources, such as Cloudflare DNS records. A script is skipped when its settings are missing. Use test accounts.
+
+## Change the database
+
+1. Edit the schema in `packages/db/src/schema`.
+2. Create the migration:
+
+   ```bash
+   bun run db:generate
+   ```
+
+3. Start the stack again. The `migrate` service applies it.
+
+Do not edit files in `packages/db/drizzle` by hand. After a change to the Better Auth plugins, run `bun run auth:generate` first.
+
+## Work on these docs
+
+```bash
+cd docs
+bun install
+bun run dev
+```
+
+The site opens on `http://localhost:3605`. Pages are in `docs/content/docs`.
+
+## Releases
+
+The npm packages use Changesets. Add one when you change `packages/stackberth`, `apps/setup`, `packages/common` or `packages/core`:
+
+```bash
+bunx changeset
+```
+
+Choose the packages and the size of the change, write one line for users, and include the new file in your pull request.
+
+`bun run release:pack` builds both packages into `release/`, in the form that is published.

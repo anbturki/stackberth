@@ -1,0 +1,4 @@
+{
+  "extends": "@stackberth/typescript-config/elysia.json",
+  "include": ["src", "worker-configuration.d.ts"]
+}

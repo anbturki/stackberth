@@ -1,0 +1,153 @@
+---
+title: Clusters
+description: Connect the machines that run your apps.
+---
+
+A host cluster is a K3s cluster that runs one tenant's builds, apps and databases. You create it in the console, then run one command on each machine.
+
+## Node requirements
+
+| Item | Requirement |
+| --- | --- |
+| System | Debian or Ubuntu with systemd. Ubuntu 22.04 or later is recommended |
+| Kernel | 5.10 or later |
+| CPU type | amd64 or arm64 |
+| Size | 2 vCPU and 2 GB of memory at minimum, 4 GB or more for real use |
+| Builds | One build may use up to 6 GiB. Lower `BUILD_MEMORY_LIMIT` for smaller nodes |
+| Access | Root, through `sudo` |
+| Between nodes | All TCP and UDP traffic allowed |
+| Outbound | HTTPS to the console, `get.k3s.io`, `quay.io`, `github.com`, Tailscale and the Helm repositories |
+| Inbound | Ports 80 and 443, only for the public IP reach mode |
+
+Use machines with no other workload. The installer sets up K3s and its networking for the whole machine.
+
+The repository has a Terraform example for AWS in [`examples/terraform-aws-node`](https://github.com/anbturki/stackberth/tree/main/examples/terraform-aws-node).
+
+## Two reach settings
+
+These settings are separate. One is for your users' traffic, the other for the console.
+
+**Traffic to apps**, set per cluster:
+
+| Value | How it works |
+| --- | --- |
+| Public IP | DNS points to the nodes. Traefik listens on ports 80 and 443 |
+| Cloudflare Tunnel | Nodes connect out to Cloudflare. No open inbound ports. Needed for custom domains on apps |
+
+**Console to the Kubernetes API**, set with `APISERVER_REACH_MODE` for new clusters:
+
+| Value | How it works | Also needs |
+| --- | --- | --- |
+| `tailscale-proxy` (default) | The Tailscale operator's API server proxy | The console on your tailnet |
+| `cf-tunnel-access` | A Cloudflare Tunnel behind an Access policy | App traffic set to Cloudflare Tunnel, and the Cloudflare tunnel settings |
+
+Changing `APISERVER_REACH_MODE` does not move clusters that already exist.
+
+<Callout>
+  Both modes need Tailscale. Nodes always join a tailnet and use it to talk to each other.
+</Callout>
+
+## Prepare Tailscale
+
+1. Create an OAuth client with read and write access to `auth_keys`, `oauth_keys` and `policy_file`. Give it a tag.
+2. Run `npx stackberth` and add **Your servers, through Tailscale**, or set these yourself:
+
+   ```bash
+   TAILSCALE_OAUTH_CLIENT_ID=
+   TAILSCALE_OAUTH_CLIENT_SECRET=
+   TAILSCALE_TAILNET=
+   TAILSCALE_MAGIC_DNS_SUFFIX=
+   ```
+
+3. For `tailscale-proxy`, enable HTTPS certificates in the tailnet.
+4. For `tailscale-proxy`, define the tags and let the console use the proxy. In this example `tag:stackberth-bootstrap` is the tag of your OAuth client:
+
+   ```json
+   {
+     "tagOwners": {
+       "tag:stackberth-bootstrap": ["autogroup:admin"],
+       "tag:stackberth-console": ["autogroup:admin"],
+       "tag:k8s-operator": ["autogroup:admin", "tag:stackberth-bootstrap"],
+       "tag:k8s": ["autogroup:admin", "tag:k8s-operator", "tag:stackberth-bootstrap"]
+     },
+     "grants": [
+       {
+         "src": ["tag:stackberth-console"],
+         "dst": ["tag:k8s-operator"],
+         "ip": ["tcp:443"],
+         "app": {
+           "tailscale.com/cap/kubernetes": [
+             { "impersonate": { "groups": ["system:masters"] } }
+           ]
+         }
+       }
+     ]
+   }
+   ```
+
+   Merge this into your policy. The Tailscale guide to [API server proxy access](https://tailscale.com/docs/kubernetes-operator/api-server-access/auth-and-rbac) explains the grant.
+
+<Callout type="warn">
+  The console edits the tailnet policy file to add a tag for each cluster. Comments in the file are lost.
+</Callout>
+
+## Create the cluster
+
+1. Open **Admin > Host clusters** and create a host. Choose the tenant, name, provider, region and reach mode.
+2. For the public IP mode, enter the nodes' public addresses.
+3. Run the bootstrap step on the cluster's page. It creates the Tailscale access and, for tunnel mode, the tunnel.
+4. Copy the install command and run it on the first machine:
+
+   ```bash
+   curl -fsSL https://cloud.example.com/i/HOST_ID | sudo bash
+   ```
+
+5. The script prints a user code. Open the link it shows, or enter the code at `/device`, and approve it as a platform admin. The code works for 15 minutes.
+6. Wait until the cluster page shows the control plane as complete.
+
+The state goes from `pending` to `ready` to `active`. A failed bootstrap shows its error and a retry button.
+
+`STACKBERTH_PUBLIC_ORIGIN` must be set, or the install links return an error. `compose.yaml` sets it from `.env`.
+
+## Add nodes
+
+Copy the worker command from the cluster page and run it on each extra machine. Approve its code in the same way.
+
+```bash
+curl -fsSL https://cloud.example.com/j/HOST_ID | sudo bash
+```
+
+The machine's hostname becomes the node name, so it must be a valid DNS label.
+
+## What the installer adds
+
+| Component | Version | Purpose |
+| --- | --- | --- |
+| Tailscale | Current package | Private network between nodes. Also turns on Tailscale SSH |
+| K3s | v1.34.7+k3s1 | Kubernetes, without its default network, proxy, ingress and metrics |
+| Cilium | 1.19.5 | Pod network, network policies and kube-proxy replacement |
+| Traefik | Chart 41.0.0 | Ingress on ports 80 and 443, redirects HTTP to HTTPS |
+| Tailscale operator | 1.98.4 | API access, `tailscale-proxy` only |
+| cloudflared | 2026.6.1 | API access, `cf-tunnel-access` only |
+| systemd timer | - | Checks the node's public address every 5 minutes |
+
+The installer then creates a service account named `stackberth-console` with cluster-admin rights and sends its access to the console.
+
+After that, the console installs cert-manager, metrics-server, CloudNativePG and the zot image registry. You can add these from the cluster page:
+
+| Addon | Purpose |
+| --- | --- |
+| KEDA, then KEDA HTTP | Scale apps to zero |
+| kube-green | Sleep schedules for environments |
+
+## Fix a problem
+
+- The scripts are safe to run again. Running the install command again also refreshes the stored cluster access.
+- Logs are in `/var/log/stackberth-install.log` and `/var/log/stackberth-join.log`.
+- The **doctor** panel on the cluster page checks settings, reach and addons, and can repair many of them.
+
+## Limits
+
+- A tenant uses one active host cluster.
+- You cannot bring your own image registry yet.
+- You cannot connect an existing Kubernetes cluster. The installer creates a new K3s cluster.

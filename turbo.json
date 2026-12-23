@@ -1,0 +1,24 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "ui": "tui",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"]
+    },
+    "test": {
+      "dependsOn": ["^typecheck"]
+    },
+    "@stackberth/setup#build": {
+      "outputs": ["dist/**"]
+    },
+    "stackberth#build": {
+      "dependsOn": ["@stackberth/setup#build"],
+      "outputs": ["dist/**", "assets/**", "page/**"]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "index",
+    "get-started",
+    "self-host",
+    "---Use---",
+    "clusters",
+    "apps",
+    "databases",
+    "mcp",
+    "---Understand---",
+    "architecture",
+    "security",
+    "---Details---",
+    "reference",
+    "packages",
+    "development"
+  ]
+}

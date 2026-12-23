@@ -1,0 +1,16 @@
+{
+  "name": "Stackberth",
+  "short_name": "Stackberth",
+  "description": "Deploy and manage your apps on Stackberth",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#16121f",
+  "theme_color": "#16121f",
+  "icons": [
+    {
+      "src": "/logo-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

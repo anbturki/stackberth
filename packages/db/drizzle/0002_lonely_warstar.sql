@@ -1,0 +1,1 @@
+ALTER TABLE "limit_increase_request" ADD COLUMN "requested_limit" double precision;

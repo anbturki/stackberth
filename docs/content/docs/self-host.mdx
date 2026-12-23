@@ -1,0 +1,112 @@
+---
+title: Self-host
+description: Run the console on a server for other people.
+---
+
+## Before you start
+
+- A Linux server with Docker and Compose, and Node.js 20.12 or later (or Bun).
+- A domain, for example `cloud.example.com`, that points to the server.
+- A mail provider: Amazon SES or Cloudflare Email, with your sending domain verified.
+- Ports 80 and 443 open, or your own reverse proxy.
+
+## 1. Run the setup
+
+On the server:
+
+```bash
+npx stackberth --port 4000
+```
+
+The setup page listens on the server itself, so forward its port. Run this on your own computer, then open the link that the first command printed:
+
+```bash
+ssh -L 4000:127.0.0.1:4000 you@your-server
+```
+
+## 2. Answer the questions
+
+| Step | What to choose |
+| --- | --- |
+| Location | **A domain**, and your domain name |
+| HTTPS | **Set up HTTPS for me** gets a certificate and renews it. With your own proxy, send the domain to `127.0.0.1:3600` |
+| Your account | The first administrator |
+| Email | The provider that sends sign-in codes |
+| Connections | Tailscale, app addresses, build storage, GitHub and Google. All optional, and you can add them later |
+
+The page installs Stackberth, starts it and shows its address. Open it and sign in: the code arrives by email.
+
+To change a setting later, run `npx stackberth` again. Settings that the page does not cover are in `~/.stackberth/.env`: see [Configuration](/docs/reference/configuration). After you edit that file, run `npx stackberth start`.
+
+## 3. Decide who can sign up
+
+New people get no workspace by default. To let anyone who signs in create one, open **Admin > Tenants**, edit the tenant and turn on **Self-serve signup**.
+
+The console has no screen for inviting a person to a workspace yet.
+
+## Connect to clusters over Tailscale
+
+With the default `APISERVER_REACH_MODE=tailscale-proxy`, the api must be on your tailnet. Add **Your servers, through Tailscale** in the setup. It needs:
+
+- an auth key that may use `tag:stackberth-console`
+- an OAuth client, your tailnet name and its DNS name: see [Clusters](/docs/clusters)
+
+The server needs `/dev/net/tun`.
+
+## Back up
+
+Keep these together and store them away from the server:
+
+| What | Why |
+| --- | --- |
+| `~/.stackberth/.env` | It holds the two keys below and your settings |
+| The Postgres database | It holds all console data, including encrypted secrets |
+| `STACKBERTH_CREDENTIALS_ENC_KEY` | Decrypts provider credentials and cluster access |
+| `SECRETS_KEK_BASE64` | Decrypts workspace secrets, such as app variables |
+
+<Callout type="warn">
+  Without both keys, a database backup cannot give you back the stored secrets.
+</Callout>
+
+```bash
+docker exec stackberth-postgres-1 pg_dump -U stackberth -d stackberth -Fc > stackberth.dump
+```
+
+The database is in the Docker volume `stackberth_postgres-data`. This backup covers the console only. App databases live in your clusters: see [Databases](/docs/databases).
+
+## Upgrade
+
+1. Back up the database.
+2. Update:
+
+   ```bash
+   npx stackberth@latest update
+   ```
+
+Database migrations run on each start, and the api starts only after they succeed. If it does not start, look at `npx stackberth logs`.
+
+There are no down migrations. To go back, restore the backup and run the earlier version, for example `npx stackberth@0.1.0 update`.
+
+## Run it from the source code
+
+Use this to change the code, or to manage Compose yourself.
+
+```bash
+git clone https://github.com/anbturki/stackberth.git
+cd stackberth
+scripts/setup.sh --domain cloud.example.com
+```
+
+This writes `.env` with new secrets. Set a mail provider in it: see [Configuration](/docs/reference/configuration). Then build, start and create the admin:
+
+```bash
+docker compose up -d --build
+docker compose exec api bun scripts/seed-platform.ts --email you@example.com
+```
+
+| Extra file | Adds |
+| --- | --- |
+| `compose.https.yaml` | A proxy with automatic HTTPS |
+| `compose.tailscale.yaml` | The api on your tailnet. Set `TS_AUTHKEY` first |
+
+Pass every file you use with `-f` in each command, for example `docker compose -f compose.yaml -f compose.https.yaml up -d`.

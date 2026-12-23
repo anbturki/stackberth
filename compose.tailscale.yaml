@@ -1,0 +1,34 @@
+# Overlay that puts the api on your tailnet, so the console can reach cluster
+# API servers with APISERVER_REACH_MODE=tailscale-proxy.
+
+services:
+  tailscale:
+    image: tailscale/tailscale:v1.98.4
+    hostname: stackberth-console
+    environment:
+      TS_AUTHKEY: ${TS_AUTHKEY:?set TS_AUTHKEY in .env}
+      TS_EXTRA_ARGS: --advertise-tags=tag:stackberth-console
+      TS_STATE_DIR: /var/lib/tailscale
+      # The Kubernetes client has no proxy support, so it needs a real interface.
+      TS_USERSPACE: "false"
+      # Accepting tailnet DNS would drop Docker's resolver and break `postgres`.
+      TS_ACCEPT_DNS: "false"
+    volumes:
+      - tailscale-state:/var/lib/tailscale
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - net_admin
+    networks:
+      default:
+        aliases:
+          - api
+    restart: unless-stopped
+
+  api:
+    network_mode: "service:tailscale"
+    depends_on:
+      tailscale:
+        condition: service_started
+
+volumes:
+  tailscale-state:

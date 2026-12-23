@@ -1,0 +1,1 @@
+preload = ["./src/preload/k8s-fetch-tls.ts"]

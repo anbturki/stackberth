@@ -1,0 +1,5 @@
+{
+  "extends": "@stackberth/typescript-config/library.json",
+  "compilerOptions": { "types": ["node", "bun"] },
+  "include": ["src", "tsdown.config.ts", "setup-server.test.ts"]
+}

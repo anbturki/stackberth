@@ -1,0 +1,27 @@
+# Overlay that serves the console on its domain with an automatic certificate.
+# The domain must point to this machine, with ports 80 and 443 open.
+
+services:
+  proxy:
+    image: caddy:2-alpine
+    command:
+      [
+        "caddy",
+        "reverse-proxy",
+        "--from",
+        "${PLATFORM_ROOT_DOMAIN}",
+        "--to",
+        "web:3600",
+      ]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - proxy-data:/data
+    depends_on:
+      - web
+    restart: unless-stopped
+
+volumes:
+  proxy-data:

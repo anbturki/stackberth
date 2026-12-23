@@ -1,0 +1,59 @@
+---
+title: Security
+description: How tenants are separated, and where that stops.
+---
+
+## The short version
+
+Workspaces in one tenant share nodes. They are separated by Kubernetes namespaces, container restrictions, network policies and quotas. **This is not virtual machine isolation.** All containers on a node share one Linux kernel, and a kernel or container runtime flaw could let one workload reach another.
+
+| Who deploys | Advice |
+| --- | --- |
+| Your own team | Suitable |
+| Customers you know | Use a tenant, and so a cluster, for each customer |
+| Anonymous people running any code | Not recommended |
+
+## What separates workloads
+
+| Layer | What it does |
+| --- | --- |
+| Cluster | A tenant deploys only to its own host cluster |
+| Namespace | One for each project |
+| Quota | Limits CPU, memory, pods and storage for each namespace |
+| Network policy | Blocks traffic by default, then allows a short list |
+| Container settings | No privilege escalation, all Linux capabilities dropped, default seccomp profile |
+| Secrets | Encrypted in the console database, with a separate key for each workspace's variables |
+
+## Network rules
+
+New projects deny traffic by default.
+
+| Direction | Allowed |
+| --- | --- |
+| In | The same namespace, and the ingress |
+| Out | DNS |
+| Out | Public internet on ports 80, 443, 5432 and 6379. Private address ranges are blocked |
+| Out | The same workspace's namespaces, on database ports |
+
+## Known limits
+
+- Images may run as root inside the container. The platform does not force a non-root user, because many images need root.
+- Scale to zero, builds and addons run shared components in the cluster.
+- Builds run in the tenant's cluster, on the same nodes as its apps.
+- The console has cluster-admin rights on every connected cluster. Someone who controls the console controls the clusters.
+- The node installer runs the official K3s, Helm and Tailscale install scripts over HTTPS without checking a checksum.
+- A platform admin can manage every tenant.
+- Sign-in uses email codes, or Google if you set it up. Access to a mailbox is access to the account.
+
+## Protect your install
+
+1. Use a real mail provider. Never set `ALLOW_CONSOLE_MAIL=true` on a shared server.
+2. Keep `.env` private. The setup creates it readable only by its owner.
+3. Store the two encryption keys separately from database backups.
+4. Keep port 3600 on `127.0.0.1` and serve the console over HTTPS.
+5. Restrict who can use `tag:stackberth-console` in your tailnet. That tag gives cluster access.
+6. Keep nodes updated. The installer does not update the system for you.
+
+## Report a problem
+
+Use **Report a vulnerability** on the [Security tab](https://github.com/anbturki/stackberth/security) of the repository. Do not open a public issue.

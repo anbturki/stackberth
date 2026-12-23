@@ -1,0 +1,105 @@
+---
+title: Architecture
+description: The parts of the system and how a deployment runs.
+---
+
+## Overview
+
+```txt
++-----------------------+
+| Browser or MCP client |
++-----------+-----------+
+            | HTTPS
+            v
++-----------------------+
+| TLS reverse proxy     |
++-----------+-----------+
+            |
+            v
++-----------------------+
+| web :3600             |
++-----------+-----------+
+            | /api, /mcp
+            v
++-----------------------+   SQL   +-----------------------+
+| api :3601             +-------->| Postgres              |
++-----------+-----------+         +-----------------------+
+            | Kubernetes API, over Tailscale
+            | or Cloudflare Tunnel with Access
+            v
++---------------------------------------------------------+
+| Host cluster (K3s)                                      |
+|                                                         |
+|  +---------------+  push  +----------------+            |
+|  | BuildKit jobs +------->| Registry (zot) |            |
+|  +---------------+        +-------+--------+            |
+|                                   | pull                |
+|                                   v                     |
+|  +---------------+        +----------------+            |
+|  | Traefik       +------->| App pods       |            |
+|  +---------------+        +-------+--------+            |
+|                                   |                     |
+|                                   v                     |
+|                           +------------------+          |
+|                           | Postgres, Valkey |          |
+|                           +------------------+          |
++---------------------------------------------------------+
+```
+
+## Code
+
+| Path | Contents |
+| --- | --- |
+| `apps/web` | Next.js console. Also serves the node install scripts |
+| `apps/api` | Elysia api, MCP server, build worker and reconcilers |
+| `apps/setup` | Setup page of the `stackberth` command |
+| `packages/stackberth` | The command that installs and runs the console |
+| `packages/core` | Provider clients and Kubernetes manifest builders. No database access |
+| `packages/common` | Constants, Zod schemas and configuration |
+| `packages/db` | Drizzle schema, migrations, repositories and encryption |
+| `packages/auth` | Better Auth setup: email codes, Google, organizations, OAuth for MCP |
+
+## Tenancy
+
+```txt
+tenant > workspace > project > environment > service
+```
+
+| Level | Meaning |
+| --- | --- |
+| Tenant | A customer of the platform, with its own host name, branding and cluster |
+| Workspace | A group of people and their projects. The code calls it an organization |
+| Project | Apps and databases that belong together |
+| Environment | Production, plus any you add |
+| Service | One app |
+
+The first tenant, the platform tenant, is built in. The api finds the tenant from the request's host name. Unknown hosts use the platform tenant.
+
+## Data
+
+Postgres holds all state: users, workspaces, projects, services, builds, deployments, clusters, addons, usage limits and encrypted secrets. The api follows builds and rollouts in the clusters and saves their status.
+
+## How a request runs
+
+1. The browser calls the web service.
+2. The web service passes `/api`, `/mcp` and `/.well-known` requests to the api, with the original host name.
+3. The api checks the session, the tenant and the workspace.
+4. The api reads or writes Postgres, and calls the cluster when needed.
+
+## How a deployment runs
+
+1. A push, an upload or a manual action adds a build to the queue in Postgres.
+2. The build worker checks the queue every 2 seconds. A Postgres lock allows only one active worker, even with several api instances.
+3. The worker starts a rootless BuildKit job in the tenant's cluster, in the `stackberth-builds` namespace.
+4. The job fetches the source, builds the Dockerfile and pushes the image to the cluster's registry.
+5. The api prepares the project's namespace: quota, limits, network policies and registry access.
+6. The api applies the app's manifests with server-side apply.
+7. A watcher follows the rollout and updates the deployment's status.
+
+An image app starts at step 5. One build runs at a time across the platform. Raise this with `MAX_CONCURRENT_BUILDS`.
+
+## Background work
+
+The api runs its reconcilers in the same process. Some follow-up jobs, such as watching a new cluster, can run on [Duraton](/docs/reference/configuration#durable-work), a durable execution engine.
+
+This is optional. Without it, those jobs run in the api process and a restart loses the ones in progress.

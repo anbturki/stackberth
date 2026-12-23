@@ -1,0 +1,56 @@
+{
+  "name": "@aliturki/stackberth-core",
+  "version": "0.1.0",
+  "description": "Typed clients and manifest builders for running apps on Kubernetes: Cloudflare, Tailscale, Helm, GitHub Apps, registries, Postgres and Valkey.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Ali Turki",
+  "homepage": "https://anbturki.github.io/stackberth/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anbturki/stackberth.git",
+    "directory": "packages/core"
+  },
+  "bugs": "https://github.com/anbturki/stackberth/issues",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./clients": "./src/clients/index.ts",
+    "./argocd": "./src/clients/argocd/index.ts",
+    "./cloudflare": "./src/clients/cloudflare/index.ts",
+    "./email": "./src/clients/email/index.ts",
+    "./github": "./src/clients/github/index.ts",
+    "./helm": "./src/clients/helm/index.ts",
+    "./k8s": "./src/clients/k8s/index.ts",
+    "./longhorn": "./src/clients/longhorn/index.ts",
+    "./registry": "./src/clients/registry/index.ts",
+    "./source-store": "./src/clients/source-store/index.ts",
+    "./tailscale": "./src/clients/tailscale/index.ts",
+    "./intent": "./src/intent/index.ts",
+    "./manifest": "./src/manifest/index.ts"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@aliturki/stackberth-common": "workspace:*",
+    "@aws-sdk/client-s3": "^3.1196.0",
+    "@aws-sdk/s3-request-presigner": "^3.1196.0",
+    "@kubernetes/client-node": "^1.4.0",
+    "@octokit/auth-app": "^8.3.1",
+    "@octokit/request-error": "^7.1.2",
+    "@octokit/rest": "^22.0.1",
+    "jose": "^6.3.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@stackberth/typescript-config": "workspace:*",
+    "@types/bun": "^1.5.0",
+    "tsdown": "^0.23.11",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,176 @@
+---
+title: "@aliturki/stackberth-core"
+description: Provider clients and Kubernetes manifest builders.
+---
+
+Typed clients and manifest builders. The package does not use a database and keeps no state. You pass in the credentials.
+
+```bash
+bun add @aliturki/stackberth-core
+```
+
+It is ESM only.
+
+<Callout>
+  Use Bun for the Kubernetes client. It passes TLS settings to `fetch` in a form that only Bun supports. On Node.js, a cluster with a private CA or client certificates does not work.
+</Callout>
+
+## Entry points
+
+| Import | Contents |
+| --- | --- |
+| `/cloudflare` | DNS, tunnels, Access, custom hostnames, R2 buckets, tokens |
+| `/k8s` | Kubeconfig loading, server-side apply, watches, logs, build jobs |
+| `/manifest` | Builders for Deployments, Services, Ingresses, policies, Postgres and Valkey |
+| `/registry` | Tokens for a container registry |
+| `/github` | GitHub App installations, repositories, commit statuses |
+| `/tailscale` | Auth keys, devices, OAuth clients, policy file |
+| `/helm` | Install and remove charts with a job in the cluster |
+| `/email` | Cloudflare Email |
+| `/source-store` | Presigned uploads to S3-compatible storage |
+| `/argocd`, `/longhorn` | Small helpers for those tools |
+| `/clients` | All clients as namespaces |
+| `/intent` | Virtual cluster creation |
+
+`/github` reads the `GITHUB_APP_*` environment variables.
+
+## Cloudflare
+
+```ts
+import {
+  createCloudflareClient,
+  createDnsRecord,
+  listDnsRecordsByName,
+} from "@aliturki/stackberth-core/cloudflare";
+
+const client = createCloudflareClient(apiToken);
+const existing = await listDnsRecordsByName(client, zoneId, "app.example.com");
+
+if (existing.length === 0) {
+  await createDnsRecord(client, zoneId, {
+    type: "A",
+    name: "app.example.com",
+    content: "203.0.113.10",
+    proxied: false,
+  });
+}
+```
+
+A failed call throws `CloudflareHttpError` or `CloudflareApiFailureError`.
+
+## Kubernetes apply
+
+```ts
+import {
+  apply,
+  createK8sClient,
+  deleteObject,
+  ensureNamespace,
+  getObject,
+  loadKubeconfigFromFile,
+} from "@aliturki/stackberth-core/k8s";
+
+const client = createK8sClient(loadKubeconfigFromFile("./kubeconfig.yaml"));
+
+await ensureNamespace(client, "demo");
+await apply(
+  client,
+  {
+    apiVersion: "v1",
+    kind: "ConfigMap",
+    metadata: { name: "settings", namespace: "demo" },
+    data: { LOG_LEVEL: "info" },
+  },
+  { fieldManager: "my-tool" },
+);
+
+const settings = {
+  apiVersion: "v1",
+  kind: "ConfigMap",
+  name: "settings",
+  namespace: "demo",
+};
+await getObject(client, settings);
+await deleteObject(client, settings);
+```
+
+- `apply` uses server-side apply, so you can repeat it.
+- It takes over fields owned by other managers. Pass `force: false` to get a conflict error instead.
+- `getObject` returns `null`, and `deleteObject` returns `{ deleted: false }`, when the object does not exist.
+
+## Manifests
+
+```ts
+import { NETWORK_SCOPES } from "@aliturki/stackberth-common/schemas";
+import {
+  applyServiceManifests,
+  type ServiceManifestInput,
+  synthesizeDeployment,
+  synthesizeService,
+} from "@aliturki/stackberth-core/manifest";
+
+const input: ServiceManifestInput = {
+  serviceId: "svc_1",
+  serviceSlug: "web",
+  organizationId: "org_1",
+  organizationSlug: "acme",
+  namespace: "demo",
+  networkScope: NETWORK_SCOPES.PUBLIC,
+  imageRef: "nginx:1.29",
+  port: 80,
+  replicas: 2,
+  env: { LOG_LEVEL: "info" },
+  ingress: {
+    enabled: true,
+    host: "web.example.com",
+    ingressClassName: "traefik",
+  },
+};
+
+const deployment = synthesizeDeployment(input);
+const service = synthesizeService(input);
+
+await applyServiceManifests(client, input);
+```
+
+The `synthesize` functions return plain objects and make no calls. `applyServiceManifests` creates the namespace, applies everything, and removes its own objects that you no longer need. The container drops all Linux capabilities, so an image that needs one does not start.
+
+The Ingress asks cert-manager for a certificate, unless you set `ingress.wildcardCovered`.
+
+## Registry tokens
+
+Tokens follow the Docker registry token format and are signed with Ed25519.
+
+```ts
+import { generateKeyPairSync } from "node:crypto";
+import {
+  dockerConfigJsonForRegistry,
+  issueRegistryToken,
+  verifyRegistryToken,
+} from "@aliturki/stackberth-core/registry";
+
+const { privateKey, publicKey } = generateKeyPairSync("ed25519");
+const issuer = "https://registry-auth.example.com";
+const audience = "registry.example.com";
+
+const { token } = await issueRegistryToken(
+  {
+    subject: "build-42",
+    access: [
+      { type: "repository", name: "acme/web", actions: ["push", "pull"] },
+    ],
+    ttlSeconds: 600,
+  },
+  { signingKey: privateKey, issuer, audience },
+);
+
+const { access } = await verifyRegistryToken(token, {
+  verifyingKey: publicKey,
+  issuer,
+  audience,
+});
+
+const dockerConfig = dockerConfigJsonForRegistry("registry.example.com", token);
+```
+
+A token lasts 24 hours at most. `dockerConfigJsonForRegistry` returns the content for a Docker `config.json` or an image pull secret.

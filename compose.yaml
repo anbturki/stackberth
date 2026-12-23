@@ -1,0 +1,79 @@
+# Self-hosted Stackberth. Run scripts/setup.sh first.
+#
+#   docker compose up -d
+#
+# To reach clusters over Tailscale, add the overlay:
+#   docker compose -f compose.yaml -f compose.tailscale.yaml up -d
+
+name: stackberth
+
+x-api: &api
+  image: ghcr.io/anbturki/stackberth-api:${STACKBERTH_VERSION:-latest}
+  build:
+    context: .
+    dockerfile: apps/api/Dockerfile
+  env_file: .env
+  environment: &api-env
+    DATABASE_URL: postgres://stackberth:${POSTGRES_PASSWORD:?run scripts/setup.sh first}@postgres:5432/stackberth
+    BETTER_AUTH_URL: ${STACKBERTH_PUBLIC_ORIGIN:?run scripts/setup.sh first}
+    BETTER_AUTH_TRUSTED_ORIGINS: ${STACKBERTH_PUBLIC_ORIGIN}
+    WEB_PUBLIC_URL: ${STACKBERTH_PUBLIC_ORIGIN}
+    PORT: "3601"
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    # The api opens many reconciler connections while it starts.
+    command: ["postgres", "-c", "max_connections=300"]
+    environment:
+      POSTGRES_USER: stackberth
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: stackberth
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stackberth -d stackberth"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  migrate:
+    <<: *api
+    working_dir: /app/packages/db
+    command: ["bunx", "drizzle-kit", "migrate"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *api
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3601/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  web:
+    image: ghcr.io/anbturki/stackberth-web:${STACKBERTH_VERSION:-latest}
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      API_URL: http://api:3601
+      PLATFORM_ROOT_DOMAIN: ${PLATFORM_ROOT_DOMAIN}
+      STACKBERTH_PUBLIC_ORIGIN: ${STACKBERTH_PUBLIC_ORIGIN}
+    # Local only: put a TLS-terminating reverse proxy in front for public use.
+    ports:
+      - "127.0.0.1:3600:3600"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres-data:

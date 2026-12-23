@@ -1,0 +1,64 @@
+---
+title: MCP
+description: Connect an MCP client to your platform.
+---
+
+The MCP server is part of the api. Its address is your console address plus `/mcp`:
+
+```txt
+https://cloud.example.com/mcp
+```
+
+It uses the Streamable HTTP transport.
+
+## Connect
+
+1. Add the address to your MCP client as a remote HTTP server.
+2. The client opens a browser. Sign in to the console.
+3. The consent screen shows the client's name, where it will return, and the access it asks for. Choose a workspace, then allow or deny.
+
+You do not need to create a client ID. Clients register themselves, and sign-in uses OAuth with PKCE. Check the return address on the consent screen: a client chooses its own name.
+
+## Scopes
+
+| Scope | Allows |
+| --- | --- |
+| `stackberth:read` | List and read, including logs |
+| `stackberth:write` | Read, plus create, change, deploy and delete. Can read database passwords |
+| `stackberth:admin` | Everything, plus platform administration |
+
+The admin scope works only for a user who is also a platform admin.
+
+## Workspaces
+
+Tools act on one active workspace.
+
+| Tool | Use |
+| --- | --- |
+| `whoami` | Show the user, scopes and workspace |
+| `list_workspaces` | List workspaces you belong to |
+| `select_workspace` | Change the active workspace |
+
+The choice is saved for your user, so it applies to all your MCP clients.
+
+## Tools
+
+| Group | Examples |
+| --- | --- |
+| Projects and environments | `list_projects`, `create_project`, `create_environment` |
+| Services | `create_service`, `update_service`, `restart_service`, `probe_service` |
+| Deployments | `deploy_service`, `redeploy_service`, `rollback_service`, `get_build_logs` |
+| Logs and status | `get_service_logs`, `get_service_metrics`, `get_service_status` |
+| Variables | `list_env_vars`, `set_env_vars`, `bulk_paste_env_vars` |
+| Domains | `attach_custom_domain`, `get_custom_domain`, `remove_custom_domain` |
+| Databases | `create_managed_service`, `get_managed_service_credentials`, `rotate_managed_service_password` |
+| GitHub and source | `list_github_repos`, `get_github_install_url`, `list_source_files` |
+| Templates | `list_templates`, `install_template`, `upgrade_template_instance` |
+| Usage and limits | `get_usage`, `set_spend_cap`, `request_limit_increase` |
+| Host clusters (admin) | `create_host_cluster`, `doctor_host_cluster`, `install_addon` |
+| Tenants (admin) | `create_tenant`, `update_tenant`, `sync_tenant_domain` |
+| Help | `search_docs` |
+
+`create_cluster`, `list_clusters` and the related tools manage virtual clusters. Apps do not deploy to them, so you do not need these tools.
+
+Your client shows every tool with its full description and input.

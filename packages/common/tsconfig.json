@@ -1,0 +1,4 @@
+{
+  "extends": "@stackberth/typescript-config/library.json",
+  "include": ["."]
+}

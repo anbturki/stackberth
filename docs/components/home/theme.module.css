@@ -1,0 +1,121 @@
+.harbour {
+  --sky: #bfe2ea;
+  --hills: #93c4d0;
+  --sea: #0f5563;
+  --wave: #1b6d7c;
+  --ink: #0b2630;
+  --steel: #e2401f;
+  --steel-shade: #a92a10;
+  --quay: #d9d4c8;
+  --quay-shade: #b4ad9d;
+  --paper: #f6f3ea;
+  --paper-shade: #e2ddce;
+  --paper-ink: #0b2630;
+  --yellow: #f4b72f;
+  --hull: #12303b;
+  --cargo-red: #e2401f;
+  --cargo-teal: #127f86;
+  --cargo-violet: #5b45c9;
+  --red: #c5320f;
+  --teal: #127f86;
+  --violet: #5b45c9;
+  --brown: #8a5a00;
+  --navy: #12303b;
+  --on-sea: #f1f7f5;
+  --night-light: 0;
+  --focus: #5b45c9;
+  --gutter: clamp(20px, 5vw, 72px);
+  background: var(--sky);
+  color: var(--ink);
+  font-family: var(--font-archivo), Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+:global(.dark) .harbour {
+  --sky: #0a1b2a;
+  --hills: #12303f;
+  --sea: #062530;
+  --wave: #0e3b48;
+  --ink: #eaf4f3;
+  --steel: #f0532f;
+  --steel-shade: #8f2610;
+  --quay: #2b3a40;
+  --quay-shade: #1c292e;
+  --paper: #f6e6bd;
+  --paper-shade: #e3d2a4;
+  --hull: #030f16;
+  --cargo-red: #f0532f;
+  --cargo-teal: #1a8b91;
+  --cargo-violet: #7a66e6;
+  --night-light: 1;
+  --focus: #f4b72f;
+}
+
+.harbour :is(a, button, input, summary):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.section {
+  padding: clamp(64px, 8vw, 120px)
+    max(var(--gutter), calc((100% - 1440px) / 2 + var(--gutter)));
+}
+
+.sea {
+  --focus: #f4b72f;
+  background: var(--sea);
+  color: var(--on-sea);
+}
+
+.quay {
+  background: var(--quay);
+}
+
+.sky {
+  background: var(--sky);
+  padding-bottom: 0;
+}
+
+.lead {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+  gap: 20px 60px;
+  align-items: end;
+  margin-bottom: 56px;
+}
+
+.lead p {
+  max-width: 34em;
+  font-size: 18px;
+}
+
+.lead h2 {
+  font-size: clamp(32px, 4vw, 56px);
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.red {
+  background-color: var(--red);
+}
+.teal {
+  background-color: var(--teal);
+}
+.violet {
+  background-color: var(--violet);
+}
+.brown {
+  background-color: var(--brown);
+}
+.navy {
+  background-color: var(--navy);
+}
+
+.harbour code {
+  font-family: var(--font-jetbrains), Menlo, monospace;
+}

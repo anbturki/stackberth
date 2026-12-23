@@ -1,0 +1,175 @@
+---
+title: Configuration
+description: Every environment variable, by group.
+---
+
+`npx stackberth` writes the required values to `~/.stackberth/.env`, and `scripts/setup.sh` does the same for a copy of the source code. After you change the file, run `npx stackberth start` (or `docker compose up -d`) to apply it.
+
+**Set by** tells you who provides a required value: the setup, or `compose.yaml`, which builds it from other values. Leave the `compose.yaml` ones out of `.env`.
+
+## Required
+
+| Name | Set by | What it does |
+| --- | --- | --- |
+| `PLATFORM_ROOT_DOMAIN` | Setup | Domain of the console. Default `localhost`. Sign-in trusts this host and the hosts under it |
+| `STACKBERTH_PUBLIC_ORIGIN` | Setup | Full public address, such as `https://cloud.example.com`. Nodes must be able to reach it |
+| `POSTGRES_PASSWORD` | Setup | Password of the console database |
+| `BETTER_AUTH_SECRET` | Setup | Signs sessions. At least 32 characters |
+| `STACKBERTH_CREDENTIALS_ENC_KEY` | Setup | Encrypts provider credentials and cluster access. 32 bytes in base64 |
+| `SECRETS_KEK_BASE64` | Setup | Encrypts the keys that protect workspace secrets. 32 bytes in base64 |
+| `DATABASE_URL` | `compose.yaml` | Postgres connection string |
+| `BETTER_AUTH_URL` | `compose.yaml` | Base address for sign-in. Uses the public origin |
+
+## Compose and services
+
+| Name | Default | What it does |
+| --- | --- | --- |
+| `STACKBERTH_VERSION` | `latest` | Image tag to run. `npx stackberth` sets its own version |
+| `STACKBERTH_HTTPS` | - | Written by `npx stackberth`: `automatic` adds the HTTPS proxy, `own-proxy` leaves it out |
+| `NODE_ENV` | `development` | The images run in `production` |
+| `PORT` | `3601` | Api port |
+| `API_URL` | `http://localhost:3601` | Where the web service finds the api. Compose sets it |
+| `WEB_PUBLIC_URL` | `http://localhost:3600` | Console address in links the api creates. Compose sets it |
+| `CORS_ORIGIN` | `http://localhost:3600` | Origins that may call the api directly, separated by commas |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | `http://localhost:3600` | Origins trusted for sign-in, separated by commas. Compose sets it |
+| `BETTER_AUTH_EXTRA_ALLOWED_HOSTS` | - | More host names accepted for sign-in, separated by commas |
+
+## Sign-in and mail
+
+| Name | Default | What it does |
+| --- | --- | --- |
+| `MAIL_PROVIDER` | `console` | `console`, `ses` or `cloudflare` |
+| `ALLOW_CONSOLE_MAIL` | `false` | Allows `console` in production. Without it, the api refuses to start with `MAIL_PROVIDER=console`. For a local trial only |
+| `EMAIL_FROM` | `no-reply@` plus the root domain | Sender address |
+| `EMAIL_REPLY_TO` | - | Reply address |
+| `SES_REGION` | - | Needed for `ses` |
+| `SES_ACCESS_KEY_ID` | - | Needed for `ses` |
+| `SES_SECRET_ACCESS_KEY` | - | Needed for `ses` |
+| `CLOUDFLARE_EMAIL_API_TOKEN` | - | Needed for `cloudflare`, with `CF_ACCOUNT_ID` |
+| `GOOGLE_CLIENT_ID` | - | Turns on Google sign-in. Set both Google values |
+| `GOOGLE_CLIENT_SECRET` | - | See above |
+
+Google's redirect address is your public origin plus `/api/auth/callback/google`.
+
+## Reaching clusters
+
+| Name | Default | What it does |
+| --- | --- | --- |
+| `APISERVER_REACH_MODE` | `tailscale-proxy` | `tailscale-proxy` or `cf-tunnel-access`. Applies to new clusters |
+| `TS_AUTHKEY` | - | Auth key for the container in `compose.tailscale.yaml` |
+| `TAILSCALE_OAUTH_CLIENT_ID` | - | OAuth client with `auth_keys`, `oauth_keys` and `policy_file` access |
+| `TAILSCALE_OAUTH_CLIENT_SECRET` | - | Its secret |
+| `TAILSCALE_TAILNET` | - | Tailnet name from the Tailscale admin settings |
+| `TAILSCALE_MAGIC_DNS_SUFFIX` | - | Such as `tail1234.ts.net` |
+
+The four `TAILSCALE_*` values are needed to add a cluster in either mode.
+
+## GitHub
+
+See [Apps](/docs/apps#set-up-the-github-app). Set all six to deploy from GitHub.
+
+| Name | What it does |
+| --- | --- |
+| `GITHUB_APP_ID` | App ID |
+| `GITHUB_APP_SLUG` | Name in the App's public link |
+| `GITHUB_APP_PRIVATE_KEY_BASE64` | The private key PEM file in base64 |
+| `GITHUB_APP_WEBHOOK_SECRET` | Checks webhook signatures |
+| `GITHUB_APP_CLIENT_ID` | Checks who connects an installation |
+| `GITHUB_APP_CLIENT_SECRET` | Its secret |
+
+## Builds
+
+| Name | Default | What it does |
+| --- | --- | --- |
+| `MAX_CONCURRENT_BUILDS` | `1` | Builds that run at once across the platform |
+| `BUILD_MEMORY_REQUEST` | `1Gi` | Memory reserved for a build |
+| `BUILD_MEMORY_LIMIT` | `6Gi` | Most memory a build can use. A node must have this much free |
+| `BUILD_NAMESPACE` | `stackberth-builds` | Namespace for build jobs |
+| `BUILD_PRIORITY_CLASS` | `stackberth-build` | Priority class for builds. Empty turns it off |
+| `BUILDKIT_IMAGE` | `moby/buildkit:v0.30.0-rootless` | Image that runs the build |
+| `GIT_CLONE_IMAGE` | `alpine/git:v2.52.0` | Image that clones the repository |
+| `FETCH_SOURCE_IMAGE` | `alpine/git:v2.52.0` | Image that unpacks uploads |
+| `REGISTRY_JWT_ISSUER` | `stackberth-console` | Issuer in registry tokens |
+| `REGISTRY_JWT_AUDIENCE` | `stackberth-registry` | Audience in registry tokens |
+
+## Storage
+
+Any S3-compatible service works. Set each group together.
+
+| Name | Default | What it does |
+| --- | --- | --- |
+| `REGISTRY_STORAGE_ENDPOINT` | - | Where the clusters' image registry keeps its data |
+| `REGISTRY_STORAGE_BUCKET` | - | Bucket |
+| `REGISTRY_STORAGE_ACCESS_KEY_ID` | - | Access key |
+| `REGISTRY_STORAGE_SECRET_ACCESS_KEY` | - | Secret key |
+| `REGISTRY_STORAGE_REGION` | `auto` | Region |
+| `SOURCE_ARCHIVE_ENDPOINT` | - | Where uploaded source goes. Browsers and nodes must reach it |
+| `SOURCE_ARCHIVE_BUCKET` | - | Bucket |
+| `SOURCE_ARCHIVE_ACCESS_KEY_ID` | - | Access key |
+| `SOURCE_ARCHIVE_SECRET_ACCESS_KEY` | - | Secret key |
+| `SOURCE_ARCHIVE_REGION` | `auto` | Region |
+| `SOURCE_ARCHIVE_MAX_BYTES` | `2147483648` | Largest upload, in bytes |
+| `SOURCE_ARCHIVE_ORPHAN_TTL_HOURS` | `24` | Hours to keep an upload that no app uses |
+| `R2_VALKEY_BACKUPS_ENDPOINT` | - | Where Valkey snapshots go. No backups without all four |
+| `R2_VALKEY_BACKUPS_BUCKET` | - | Bucket |
+| `R2_VALKEY_BACKUPS_ACCESS_KEY_ID` | - | Access key |
+| `R2_VALKEY_BACKUPS_SECRET_ACCESS_KEY` | - | Secret key |
+
+Browsers upload straight to the source bucket, so allow your console origin in its CORS rules.
+
+## App domains
+
+| Name | Default | What it does |
+| --- | --- | --- |
+| `TENANT_APP_ZONE` | `PLATFORM_ROOT_DOMAIN` | Domain that app addresses are created under |
+| `TENANT_APP_ZONE_ID` | - | Its Cloudflare zone ID. Without it, no app DNS records are created |
+| `CLOUDFLARE_API_TOKEN` | - | Token with DNS edit and zone read on the app zone. Also copied to clusters for certificates |
+| `PLATFORM_ACME_EMAIL` | `acme@` plus the root domain | Contact for Let's Encrypt |
+| `SERVICE_CUSTOM_DOMAIN_CNAME_TARGET` | - | Host that customers point their domain to |
+| `SERVICE_CUSTOM_DOMAIN_DCV_METHOD` | `delegated` | Certificate check: `delegated` (one CNAME, renews itself) or `txt` |
+| `SERVICE_CUSTOM_DOMAIN_MAX_PER_TENANT` | `10` | Custom domains per tenant |
+
+## Cloudflare account
+
+| Name | What it does |
+| --- | --- |
+| `CF_ACCOUNT_ID` | Account for R2 buckets and Cloudflare Email |
+| `CF_ACCOUNT_API_TOKEN` | Account token. For object stores: R2 storage write, bucket item write and account API token write. For tunnels: Cloudflare Tunnel write |
+| `CF_R2_BUCKET_WRITE_PERMISSION_GROUP_ID` | ID of the permission "Workers R2 Storage Bucket Item Write" |
+| `CF_TUNNEL_ACCOUNT_ID` | Account for tunnels. Must own the app zone. Defaults to `CF_ACCOUNT_ID` |
+| `CF_TUNNEL_API_TOKEN` | Token for tunnels. Defaults to `CF_ACCOUNT_API_TOKEN` |
+
+## Tenant sites
+
+These give each tenant its own console address.
+
+| Name | What it does |
+| --- | --- |
+| `TENANT_SUBDOMAIN_ZONE` | Domain for tenant console addresses |
+| `TENANT_SUBDOMAIN_ZONE_ID` | Its Cloudflare zone ID |
+| `TENANT_SUBDOMAIN_CNAME_TARGET` | Host that those addresses point to |
+| `CLOUDFLARE_ZONE_ID` | Zone used for a tenant's own console domain. Also needs `CLOUDFLARE_API_TOKEN` |
+
+## Durable work
+
+Optional. Set the address and the key to run some background jobs on Duraton. Otherwise they run inside the api.
+
+| Name | Default | What it does |
+| --- | --- | --- |
+| `DURATON_ENGINE_URL` | - | Engine address |
+| `DURATON_API_KEY` | - | Engine key |
+| `DURATON_APP` | `stackberth-console` | Name this install registers with |
+
+## Special cases
+
+Most installs never set these.
+
+| Name | What it does |
+| --- | --- |
+| `VCLUSTER_TEMPLATES_REPO_URL` | Git repository of virtual cluster templates. Needed only to create a virtual cluster, which apps do not use |
+| `VCLUSTER_DEV_SERVER_OVERRIDE` | Development only: another address for virtual clusters |
+| `STACKBERTH_HOST_KUBECONFIG_PATH` | Path to a kubeconfig for the virtual cluster host |
+| `STACKBERTH_HOST_KUBECONFIG_BASE64` | The same, as base64 |
+| `DEV_ORIGIN` | Development only: an extra origin for the web server |
+| `NEXT_PUBLIC_STACKBERTH_PUBLIC_ORIGIN` | Development only: address shown in install commands. The default is the address in your browser |
+| `SEED_ADMIN_EMAIL`, `SEED_ADMIN_NAME`, `SEED_TENANT_CUSTOM_DOMAIN` | Used by `scripts/seed-platform.ts` when you leave out the matching option. `npx stackberth` saves the first one |

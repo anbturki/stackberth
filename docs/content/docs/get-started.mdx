@@ -1,0 +1,51 @@
+---
+title: Get started
+description: Run the console on your own machine with one command.
+---
+
+You need Docker with Compose, and Node.js 20.12 or later (or Bun).
+
+```bash
+npx stackberth
+```
+
+With Bun, run `bunx stackberth`.
+
+## What happens
+
+1. The command checks Docker and opens a setup page in your browser. The page runs on your own machine, and only the link printed in your terminal opens it.
+2. Choose **Just this computer** and enter your name and email address.
+3. The page downloads Stackberth, starts it and creates your admin account.
+4. Press **Open Stackberth** and sign in with the same email address. No email is sent: the 8-digit code appears on the setup page. It works for 5 minutes and allows 3 attempts.
+
+The console runs at `http://localhost:3600`. If you closed the setup page, get the latest code with `npx stackberth code`.
+
+<Callout type="warn">
+  A trial on one computer writes sign-in codes to a log. Anyone who can read
+  that log can sign in, so do not let other people use it.
+</Callout>
+
+You can look around, but not deploy an app yet: that needs a [cluster](/docs/clusters), and its nodes must be able to reach the console. Use a [server install](/docs/self-host) for that.
+
+## Commands
+
+| Command | Does |
+| --- | --- |
+| `npx stackberth` | Install, or change the settings |
+| `npx stackberth status` | Show what is running |
+| `npx stackberth logs` | Follow the logs |
+| `npx stackberth stop` | Stop, and keep the data |
+| `npx stackberth start` | Start again |
+| `npx stackberth@latest update` | Move to the newest version |
+
+The settings are in `~/.stackberth`. Choose another place with `--dir`.
+
+## Remove it
+
+This deletes the database and all settings, and cannot be undone:
+
+```bash
+npx stackberth stop
+docker volume rm stackberth_postgres-data
+rm -r ~/.stackberth
+```

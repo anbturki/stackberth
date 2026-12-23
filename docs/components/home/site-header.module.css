@@ -1,0 +1,82 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 14px var(--gutter);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  font-weight: 600;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.nav .theme {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.nav .theme svg {
+  color: var(--ink);
+  background: none;
+  width: 30px;
+  height: 44px;
+  padding: 5px;
+}
+
+/* One icon at a time: the theme this button switches to. */
+.nav .theme svg:last-child,
+:global(.dark) .nav .theme svg:first-child {
+  display: block;
+}
+
+.nav .theme svg:first-child,
+:global(.dark) .nav .theme svg:last-child {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .brand {
+    font-size: 18px;
+    gap: 8px;
+  }
+  .nav {
+    gap: 10px;
+    font-size: 16px;
+  }
+}

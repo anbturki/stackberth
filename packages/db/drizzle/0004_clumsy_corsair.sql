@@ -1,0 +1,1 @@
+ALTER TABLE "service" ADD COLUMN "paused" boolean DEFAULT false NOT NULL;

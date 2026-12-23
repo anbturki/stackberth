@@ -1,0 +1,41 @@
+{
+  "name": "@stackberth/api",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "build": "bun build src/index.ts --target=bun --outdir=dist",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "smoke": "bun smoke/run.ts"
+  },
+  "dependencies": {
+    "@aliturki/stackberth-auth": "workspace:*",
+    "@aliturki/stackberth-common": "workspace:*",
+    "@aliturki/stackberth-core": "workspace:*",
+    "@aliturki/stackberth-db": "workspace:*",
+    "@duraton/sdk": "0.1.0-beta.17",
+    "@elysiajs/cors": "^1.4.3",
+    "@elysiajs/openapi": "^1.4.17",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@paralleldrive/cuid2": "^3.3.0",
+    "drizzle-orm": "^0.45.4",
+    "elysia": "^1.4.34",
+    "fflate": "^0.8.4",
+    "hjson": "^3.2.2",
+    "ignore": "^7.0.18"
+  },
+  "devDependencies": {
+    "@stackberth/typescript-config": "workspace:*",
+    "@elysiajs/eden": "^1.4.9",
+    "@types/bun": "^1.5.0",
+    "@types/hjson": "^2.4.6",
+    "typescript": "^5.9.3"
+  },
+  "license": "Apache-2.0"
+}

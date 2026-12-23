@@ -1,0 +1,165 @@
+.crane {
+  --leg: 26px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-inline: calc(var(--leg) + 20px);
+}
+
+.boom {
+  position: absolute;
+  top: 0;
+  left: -100vw;
+  width: 300vw;
+  height: 54px;
+}
+
+.leg {
+  position: absolute;
+  top: 52px;
+  bottom: var(--quay-depth);
+  left: 0;
+  width: var(--leg);
+  background: linear-gradient(
+    90deg,
+    var(--steel) 65%,
+    var(--steel-shade) 65%
+  );
+}
+
+.leg + .leg {
+  left: auto;
+  right: 0;
+}
+
+.braces {
+  position: absolute;
+  top: 54px;
+  left: calc(var(--leg) / 2);
+  width: calc(100% - var(--leg));
+  height: 34%;
+}
+
+.lowering {
+  position: relative;
+  padding-top: 26px;
+  animation: lower 1.4s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+
+.hoist {
+  transform-origin: 50% 20px;
+  animation: sway 7s ease-in-out infinite alternate;
+}
+
+/* The command must hold still while someone is using it. */
+.hoist:hover,
+.hoist:focus-within {
+  animation-play-state: paused;
+}
+
+.trolley {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 210px;
+  margin-inline: auto;
+  padding-block: 9px;
+  background: var(--ink);
+  color: var(--sky);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cables {
+  display: block;
+  width: 78%;
+  height: 130px;
+  margin-inline: auto;
+}
+
+.spreader {
+  height: 20px;
+  margin-inline: 5%;
+  background: linear-gradient(var(--yellow) 65%, #c18f1f 65%);
+}
+
+.yard {
+  position: relative;
+  margin-top: auto;
+  padding-top: 96px;
+}
+
+.stock {
+  position: relative;
+  display: block;
+  width: 72%;
+  margin-left: 21%;
+}
+
+.rope {
+  position: absolute;
+  bottom: var(--quay-depth);
+  left: calc(var(--leg) * -1 - 80px);
+  width: 150px;
+}
+
+.quay {
+  position: relative;
+  height: var(--quay-depth);
+  margin-inline: calc(var(--leg) * -1 - 44px) -100vw;
+  border-top: 8px solid var(--yellow);
+  background: linear-gradient(
+    90deg,
+    var(--quay-shade) 20px,
+    var(--quay) 20px
+  );
+}
+
+@keyframes lower {
+  from {
+    transform: translateY(-90px);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-0.7deg);
+  }
+  to {
+    transform: rotate(0.7deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .crane {
+    --leg: 14px;
+    padding-inline: calc(var(--leg) + 8px);
+  }
+  .trolley {
+    width: 150px;
+  }
+  .cables {
+    height: 74px;
+  }
+  .yard {
+    padding-top: 170px;
+  }
+  .stock {
+    width: 48%;
+    margin-left: 46%;
+  }
+  .rope {
+    display: none;
+  }
+  .quay {
+    margin-left: -100vw;
+    background: var(--quay);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lowering,
+  .hoist {
+    animation: none;
+  }
+}

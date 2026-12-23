@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --color-ok: var(--ok);
+    --color-ok-bg: var(--ok-bg);
+    --color-warn: var(--warn);
+    --color-warn-bg: var(--warn-bg);
+    --color-err: var(--err);
+    --color-err-bg: var(--err-bg);
+    --font-sans: 'Geist Variable', sans-serif;
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --accent-h: 290;
+  --accent-c: 0.225;
+  --radius: 0;
+  --background: oklch(0.992 0 0);
+  --foreground: oklch(0.205 0.004 285);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.205 0.004 285);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.205 0.004 285);
+  --primary: oklch(0.555 var(--accent-c) var(--accent-h));
+  --primary-foreground: oklch(0.99 0.01 var(--accent-h));
+  --secondary: oklch(0.968 0.001 285);
+  --secondary-foreground: oklch(0.205 0.004 285);
+  --muted: oklch(0.968 0.001 285);
+  --muted-foreground: oklch(0.505 0.005 285);
+  --accent: oklch(0.956 0.002 285);
+  --accent-foreground: oklch(0.205 0.004 285);
+  --destructive: oklch(0.55 0.215 25);
+  --border: oklch(0.912 0.003 285);
+  --input: oklch(0.86 0.004 285);
+  --ring: oklch(0.555 var(--accent-c) var(--accent-h));
+  --ok: oklch(0.53 0.14 156);
+  --ok-bg: oklch(0.95 0.045 156);
+  --warn: oklch(0.58 0.13 65);
+  --warn-bg: oklch(0.95 0.05 65);
+  --err: oklch(0.55 0.215 25);
+  --err-bg: oklch(0.95 0.045 25);
+}
+
+.dark {
+  --background: oklch(0.165 0.005 285);
+  --foreground: oklch(0.945 0.003 285);
+  --card: oklch(0.195 0.005 285);
+  --card-foreground: oklch(0.945 0.003 285);
+  --popover: oklch(0.235 0.006 285);
+  --popover-foreground: oklch(0.945 0.003 285);
+  --primary: oklch(0.66 var(--accent-c) var(--accent-h));
+  --primary-foreground: oklch(0.16 0.02 var(--accent-h));
+  --secondary: oklch(0.185 0.005 285);
+  --secondary-foreground: oklch(0.945 0.003 285);
+  --muted: oklch(0.185 0.005 285);
+  --muted-foreground: oklch(0.66 0.006 285);
+  --accent: oklch(0.255 0.007 285);
+  --accent-foreground: oklch(0.945 0.003 285);
+  --destructive: oklch(0.72 0.18 25);
+  --border: oklch(0.275 0.007 285);
+  --input: oklch(0.345 0.008 285);
+  --ring: oklch(0.66 var(--accent-c) var(--accent-h));
+  --ok: oklch(0.74 0.15 156);
+  --ok-bg: oklch(0.30 0.06 156);
+  --warn: oklch(0.78 0.13 70);
+  --warn-bg: oklch(0.31 0.06 70);
+  --err: oklch(0.72 0.18 25);
+  --err-bg: oklch(0.31 0.08 25);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+[data-slot="input"]:is(:focus-visible, [aria-invalid="true"]),
+[data-slot="textarea"]:is(:focus-visible, [aria-invalid="true"]) {
+  box-shadow: none;
+}
