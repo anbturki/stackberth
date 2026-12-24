@@ -12,6 +12,13 @@ export const gitConfig = {
 
 export const basePath = process.env.NEXT_PUBLIC_DOCS_BASE_PATH ?? "";
 
+export const SITE_ORIGIN = "https://stackberth.aliturki.com";
+
+/** Public address of a path, in the form the server answers with 200: no trailing slash. */
+export function siteUrl(path: string) {
+  return `${SITE_ORIGIN}${basePath}${path}`;
+}
+
 const getImageUrl = createGetUrl(docsImageRoute);
 
 export function getPageImageUrl(page: { slugs: string[]; locale?: string }) {

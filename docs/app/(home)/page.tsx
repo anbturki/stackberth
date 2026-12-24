@@ -6,15 +6,23 @@ import { InstallStory } from "@/components/home/install-story";
 import { Limits } from "@/components/home/limits";
 import limits from "@/components/home/limits.module.css";
 import { Section } from "@/components/home/section";
+import { JsonLd } from "@/components/json-ld";
+import { HOME_DESCRIPTION, HOME_SHARE_IMAGE, HOME_TITLE } from "@/lib/home";
+import { pageMetadata } from "@/lib/metadata";
+import { homeJsonLd } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  description:
-    "An open source platform that runs your apps and databases on your own servers. Install it with one command.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  path: "/",
+  image: HOME_SHARE_IMAGE,
+  type: "website",
+});
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={homeJsonLd()} />
       <Hero />
       <Section
         id="install"

@@ -9,9 +9,12 @@ import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Masthead } from "@/components/docs/masthead";
+import { JsonLd } from "@/components/json-ld";
 import { getMDXComponents } from "@/components/mdx";
-import { basePath, getPageImageUrl, gitConfig } from "@/lib/shared";
+import { pageMetadata } from "@/lib/metadata";
+import { appName, basePath, getPageImageUrl, gitConfig } from "@/lib/shared";
 import { source } from "@/lib/source";
+import { docsJsonLd } from "@/lib/structured-data";
 
 // The masthead starts at the top edge, so the page's own top padding goes.
 const PAGE_CLASS =
@@ -36,6 +39,7 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
       breadcrumb={{ enabled: false }}
       className={PAGE_CLASS}
     >
+      <JsonLd data={docsJsonLd(page)} />
       <Masthead
         title={page.data.title}
         description={page.data.description}
@@ -70,11 +74,12 @@ export async function generateMetadata(
   const page = source.getPage(params.slug);
   if (!page) notFound();
 
-  return {
-    title: page.data.title,
-    description: page.data.description,
-    openGraph: {
-      images: getPageImageUrl(page).url,
-    },
-  };
+  const { title, description } = page.data;
+  return pageMetadata({
+    title: `${title} | ${appName}`,
+    description,
+    path: page.url,
+    image: { path: getPageImageUrl(page).url, alt: `${title}: ${description}` },
+    type: "article",
+  });
 }

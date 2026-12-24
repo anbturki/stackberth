@@ -1,7 +1,7 @@
 import { llms, loader } from "fumadocs-core/source";
 import { metaSchema, pageSchema } from "fumadocs-core/source/schema";
 import { defineDocs } from "fumadocs-mdx/macro";
-import { basePath, docsRoute } from "./shared";
+import { docsRoute, siteUrl } from "./shared";
 
 const docs = defineDocs({
   dir: "content/docs",
@@ -26,6 +26,6 @@ ${await page.data.getText("processed")}`,
   // link to the files under `/llms.mdx`
   renderUrl: (item) =>
     /^\/.*\.(md|txt)$/.test(item.url)
-      ? `${basePath}/llms.mdx${item.url}`
-      : `${basePath}${item.url}`,
+      ? siteUrl(`/llms.mdx${item.url}`)
+      : siteUrl(item.url),
 });

@@ -7,11 +7,13 @@ bun install
 bun run dev         # http://localhost:3605
 bun run typecheck
 bun run build       # writes out/
+bun run share-card  # draws public/og/home.png from out/, needs Google Chrome
 ```
 
-| Variable         | Default                 | Use                                    |
-| ---------------- | ----------------------- | -------------------------------------- |
-| `DOCS_BASE_PATH` | empty                   | Path prefix, for example `/stackberth` |
-| `DOCS_ORIGIN`    | `http://localhost:3605` | Origin used in link previews           |
+| Variable         | Default | Use                                    |
+| ---------------- | ------- | -------------------------------------- |
+| `DOCS_BASE_PATH` | empty   | Path prefix, for example `/stackberth` |
+
+The public address is `SITE_ORIGIN` in `lib/shared.ts`. A change of address also needs the route in `wrangler.jsonc` and the environment URL in `.github/workflows/docs.yml`.
 
 This package has its own `bun.lock` and is not part of the root workspace.

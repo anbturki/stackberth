@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev -p 3605",
     "build": "next build",
+    "share-card": "bun scripts/share-card.ts",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
