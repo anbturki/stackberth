@@ -1,10 +1,18 @@
 import { spawn } from "node:child_process";
+import { realpath } from "node:fs/promises";
 import { createInterface } from "node:readline";
-import { usesAutomaticHttps, usesTailscale } from "./environment.js";
-import { COMPOSE_FILE, type Env, type Installation } from "./installation.js";
+import { COMPOSE_FILE } from "./compose-files.js";
+import { projectOf, usesAutomaticHttps, usesTailscale } from "./environment.js";
+import type { Env, Installation } from "./installation.js";
 
-const PROJECT = process.env.COMPOSE_PROJECT_NAME ?? "stackberth";
-const DATA_VOLUME = `${PROJECT}_postgres-data`;
+const LABEL = {
+  project: "com.docker.compose.project",
+  directory: "com.docker.compose.project.working_dir",
+  network: "com.docker.compose.network",
+  volume: "com.docker.compose.volume",
+} as const;
+const OWN_NETWORKS = ["default"];
+const OWN_VOLUMES = ["postgres-data", "tailscale-state", "proxy-data"];
 const API_SERVICE = "api";
 const KEPT_OUTPUT_LINES = 40;
 
@@ -12,6 +20,7 @@ export class DockerError extends Error {}
 
 type RunOptions = {
   cwd?: string;
+  env?: NodeJS.ProcessEnv;
   onLine?: (line: string) => void;
   signal?: AbortSignal;
 };
@@ -20,6 +29,7 @@ function run(args: readonly string[], options: RunOptions = {}) {
   return new Promise<string>((resolve, reject) => {
     const child = spawn("docker", args, {
       cwd: options.cwd,
+      env: options.env,
       signal: options.signal,
       stdio: ["ignore", "pipe", "pipe"],
     });
@@ -42,9 +52,11 @@ function run(args: readonly string[], options: RunOptions = {}) {
   });
 }
 
-function runAttached(args: readonly string[], cwd: string) {
+type AttachedOptions = Required<Pick<RunOptions, "cwd" | "env">>;
+
+function runAttached(args: readonly string[], { cwd, env }: AttachedOptions) {
   return new Promise<number>((resolve, reject) => {
-    const child = spawn("docker", args, { cwd, stdio: "inherit" });
+    const child = spawn("docker", args, { cwd, env, stdio: "inherit" });
     child.on("error", reject);
     child.on("close", (code) => resolve(code ?? 1));
   });
@@ -67,9 +79,86 @@ export async function assertDockerReady(): Promise<void> {
   }
 }
 
-export async function hasStoredData(): Promise<boolean> {
-  const volumes = await run(["volume", "ls", "--format", "{{.Name}}"]);
-  return volumes.split("\n").includes(DATA_VOLUME);
+async function list(args: readonly string[]): Promise<string[]> {
+  const output = await run(args);
+  return output.split("\n").filter(Boolean);
+}
+
+function namesOfOwn(rows: readonly string[], own: readonly string[]) {
+  return rows.flatMap((row) => {
+    const [name = "", key = ""] = row.split("\t");
+    return own.includes(key) ? [name] : [];
+  });
+}
+
+export async function hasStoredData(project: string): Promise<boolean> {
+  const volumes = await list(["volume", "ls", "--format", "{{.Name}}"]);
+  return volumes.includes(`${project}_postgres-data`);
+}
+
+export type Container = { id: string; name: string; directory: string };
+export type ProjectResources = {
+  containers: Container[];
+  networks: string[];
+  volumes: string[];
+};
+
+export async function findResources(
+  project: string,
+): Promise<ProjectResources> {
+  const filter = ["--filter", `label=${LABEL.project}=${project}`];
+  const format = `{{.ID}}\t{{.Names}}\t{{.Label "${LABEL.directory}"}}`;
+  const named = (label: string) => `{{.Name}}\t{{.Label "${label}"}}`;
+  const [rows, networks, volumes] = await Promise.all([
+    list(["ps", "--all", "--no-trunc", ...filter, "--format", format]),
+    list(["network", "ls", ...filter, "--format", named(LABEL.network)]),
+    list(["volume", "ls", ...filter, "--format", named(LABEL.volume)]),
+  ]);
+  const containers = rows.map((row) => {
+    const [id = "", name = "", directory = ""] = row.split("\t");
+    return { id, name, directory };
+  });
+  return {
+    containers,
+    networks: namesOfOwn(networks, OWN_NETWORKS),
+    volumes: namesOfOwn(volumes, OWN_VOLUMES),
+  };
+}
+
+const realPathOf = (path: string) => realpath(path).catch(() => path);
+
+export async function foreignDirectory(
+  { containers }: ProjectResources,
+  directory: string,
+): Promise<string | undefined> {
+  const own = await realPathOf(directory);
+  for (const container of containers) {
+    if ((await realPathOf(container.directory)) !== own) {
+      return container.directory;
+    }
+  }
+  return undefined;
+}
+
+export async function removeResources({
+  containers,
+  networks,
+  volumes,
+}: ProjectResources): Promise<void> {
+  const ids = containers.map(({ id }) => id);
+  if (ids.length > 0) {
+    await run(["stop", ...ids]);
+    await run(["rm", ...ids]);
+  }
+  if (networks.length > 0) await run(["network", "rm", ...networks]);
+  if (volumes.length > 0) await run(["volume", "rm", ...volumes]);
+}
+
+// Compose prefers the shell over .env, so a stray variable would win.
+function withoutSettings(env: Env): NodeJS.ProcessEnv {
+  return Object.fromEntries(
+    Object.entries(process.env).filter(([name]) => !(name in env)),
+  );
 }
 
 function composeFiles(env: Env): string[] {
@@ -94,8 +183,11 @@ export function openStack(
   signal?: AbortSignal,
 ): Stack {
   const cwd = installation.directory;
+  const context = { cwd, env: withoutSettings(env) };
   const compose = (...args: string[]) => [
     "compose",
+    "--project-name",
+    projectOf(env),
     ...composeFiles(env),
     ...args,
   ];
@@ -103,7 +195,7 @@ export function openStack(
   return {
     async pull(onLine) {
       await run(compose("--progress", "plain", "pull", "--policy", "missing"), {
-        cwd,
+        ...context,
         onLine,
         signal,
       });
@@ -119,7 +211,7 @@ export function openStack(
           "--remove-orphans",
           "--wait",
         ),
-        { cwd, onLine, signal },
+        { ...context, onLine, signal },
       );
     },
     async createAdmin({ name, email }) {
@@ -135,7 +227,7 @@ export function openStack(
           "--name",
           name,
         ),
-        { cwd },
+        context,
       );
     },
     followApiLog(onLine) {
@@ -148,13 +240,14 @@ export function openStack(
           "0",
           API_SERVICE,
         ),
-        { cwd, onLine, signal },
+        { ...context, onLine, signal },
       ).catch(() => undefined);
     },
     recentApiLog: () =>
-      run(compose("logs", "--no-log-prefix", "--since", "15m", API_SERVICE), {
-        cwd,
-      }),
-    attached: (args) => runAttached(compose(...args), cwd),
+      run(
+        compose("logs", "--no-log-prefix", "--since", "15m", API_SERVICE),
+        context,
+      ),
+    attached: (args) => runAttached(compose(...args), context),
   };
 }

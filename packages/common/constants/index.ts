@@ -243,12 +243,20 @@ export const APISERVER_REACH_MODE_LABELS: {
 //   cloudflare - Cloudflare Email Service over its REST API. Chosen over the
 //                Workers binding because the api runs in a Container, not a
 //                Worker, so no binding is reachable from it.
-export const MAIL_PROVIDERS = ["console", "ses", "cloudflare"] as const;
+//   smtp       - Any mail server.
+export const MAIL_PROVIDERS = ["console", "ses", "cloudflare", "smtp"] as const;
 export type MailProvider = (typeof MAIL_PROVIDERS)[number];
 export const MAIL_PROVIDER = Object.fromEntries(
   MAIL_PROVIDERS.map((m) => [m, m]),
 ) as { readonly [M in MailProvider]: M };
 export const MAIL_PROVIDER_DEFAULT: MailProvider = "console";
+
+//   starttls - connect in plain text, then refuse to go on without TLS.
+//   tls      - TLS from the first byte.
+//   none     - never encrypted; a login is not allowed.
+export const SMTP_SECURITY_MODES = ["starttls", "tls", "none"] as const;
+export type SmtpSecurity = (typeof SMTP_SECURITY_MODES)[number];
+export const SMTP_SECURITY_DEFAULT: SmtpSecurity = "starttls";
 
 // Per-cluster gate for the KRR right-sizing tick. `off` = the tick
 // skips the cluster; `recommend` = scan + log the proposed changes without

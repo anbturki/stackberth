@@ -1,6 +1,6 @@
 import { cp, rm } from "node:fs/promises";
 import { defineConfig } from "tsdown";
-import { COMPOSE_FILE } from "./src/installation.ts";
+import { COMPOSE_FILE } from "./src/compose-files.ts";
 
 const REPOSITORY = "../..";
 

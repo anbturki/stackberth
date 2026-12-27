@@ -1,20 +1,16 @@
+import { useState } from "react";
 import type { HttpsMode, Placement } from "stackberth/settings";
 import { FieldLegend, FieldSet } from "@/components/ui/field";
 import { Choice } from "./choice";
-import { TextField } from "./field-list";
-import type { FieldSpec } from "./fields";
+import { FieldList, TextField } from "./field-list";
+import { APP_FIELDS, type FieldOption, type FieldSpec } from "./fields";
 import type { StepProps } from "./step-props";
 
-const PLACEMENT_OPTIONS: readonly {
-  value: Placement;
-  label: string;
-  description: string;
-}[] = [
+const placementOptions = (port: string): readonly FieldOption<Placement>[] => [
   {
     value: "local",
     label: "Just this computer",
-    description:
-      "To look around. Runs at localhost:3600. Other servers cannot reach it, so you cannot run apps yet.",
+    description: `To look around. Runs at localhost:${port}. Other servers cannot reach it, so you cannot run apps yet.`,
   },
   {
     value: "domain",
@@ -24,11 +20,7 @@ const PLACEMENT_OPTIONS: readonly {
   },
 ];
 
-const HTTPS_OPTIONS: readonly {
-  value: HttpsMode;
-  label: string;
-  description: string;
-}[] = [
+const httpsOptions = (port: string): readonly FieldOption<HttpsMode>[] => [
   {
     value: "automatic",
     label: "Set up HTTPS for me",
@@ -37,7 +29,7 @@ const HTTPS_OPTIONS: readonly {
   {
     value: "own-proxy",
     label: "I have my own proxy",
-    description: "Send the domain to 127.0.0.1:3600 on this machine.",
+    description: `Send the domain to 127.0.0.1:${port} on this machine.`,
   },
 ];
 
@@ -49,12 +41,15 @@ const DOMAIN_FIELD: FieldSpec = {
 };
 
 export function LocationStep({ draft, errors, onChange }: StepProps) {
+  const [isAppOpen, setIsAppOpen] = useState(false);
+  const port = draft.app.port ?? "";
+  const hasAppError = APP_FIELDS.some(({ name }) => errors[`app.${name}`]);
   return (
     <>
       <Choice
         label="Location"
         value={draft.placement}
-        options={PLACEMENT_OPTIONS}
+        options={placementOptions(port)}
         onChange={(placement) => onChange({ placement })}
       />
       {draft.placement === "domain" && (
@@ -70,12 +65,29 @@ export function LocationStep({ draft, errors, onChange }: StepProps) {
             <Choice
               label="HTTPS"
               value={draft.https}
-              options={HTTPS_OPTIONS}
+              options={httpsOptions(port)}
               onChange={(https) => onChange({ https })}
             />
           </FieldSet>
         </>
       )}
+      <details
+        open={isAppOpen || hasAppError}
+        onToggle={(event) => setIsAppOpen(event.currentTarget.open)}
+      >
+        <summary className="cursor-pointer text-sm font-medium">
+          Name, port and image source
+        </summary>
+        <div className="pt-5">
+          <FieldList
+            fields={APP_FIELDS}
+            values={draft.app}
+            errors={errors}
+            errorPrefix="app."
+            onChange={(app) => onChange({ app })}
+          />
+        </div>
+      </details>
     </>
   );
 }

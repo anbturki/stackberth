@@ -1,5 +1,6 @@
 import { MAIL_PROVIDERS } from "stackberth/settings";
 import { Button } from "@/components/ui/button";
+import { CheckNotice } from "./check-notice";
 import { Choice } from "./choice";
 import { FieldList } from "./field-list";
 import { MAIL_OPTIONS } from "./fields";
@@ -11,7 +12,7 @@ const PROVIDER_OPTIONS = MAIL_PROVIDERS.map((value) => ({
   description: MAIL_OPTIONS[value].description,
 }));
 
-export function EmailStep({ draft, errors, onChange }: StepProps) {
+export function EmailStep({ draft, errors, notices, onChange }: StepProps) {
   const provider = draft.mailProvider;
   if (draft.mailChange === "keep") {
     return (
@@ -46,6 +47,7 @@ export function EmailStep({ draft, errors, onChange }: StepProps) {
           onChange({ mail: { ...draft.mail, [provider]: values } })
         }
       />
+      <CheckNotice message={notices.mail} />
     </>
   );
 }

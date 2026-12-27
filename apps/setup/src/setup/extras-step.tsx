@@ -4,6 +4,7 @@ import {
   type Integration,
 } from "stackberth/settings";
 import { Button } from "@/components/ui/button";
+import { CheckNotice } from "./check-notice";
 import type { Draft, Errors, Values } from "./draft";
 import { FieldList } from "./field-list";
 import { INTEGRATION_OPTIONS } from "./fields";
@@ -15,7 +16,7 @@ const STATUS: Record<Change, string | null> = {
   set: null,
 };
 
-export function ExtrasStep({ draft, errors, onChange }: StepProps) {
+export function ExtrasStep({ draft, errors, notices, onChange }: StepProps) {
   const update = (
     name: Integration,
     entry: Draft["integrations"][Integration],
@@ -32,6 +33,7 @@ export function ExtrasStep({ draft, errors, onChange }: StepProps) {
             change={entry.change}
             values={entry.values}
             errors={errors}
+            notice={notices[name]}
             onChange={(change) => update(name, { ...entry, change })}
             onValues={(values) => update(name, { ...entry, values })}
           />
@@ -46,6 +48,7 @@ type ExtraItemProps = {
   change: Change;
   values: Values;
   errors: Errors;
+  notice: string | undefined;
   onChange: (change: Change) => void;
   onValues: (values: Values) => void;
 };
@@ -55,6 +58,7 @@ function ExtraItem({
   change,
   values,
   errors,
+  notice,
   onChange,
   onValues,
 }: ExtraItemProps) {
@@ -101,6 +105,7 @@ function ExtraItem({
           onChange={onValues}
         />
       )}
+      <CheckNotice message={notice} />
     </li>
   );
 }

@@ -7,7 +7,7 @@ description: Run the console on a server for other people.
 
 - A Linux server with Docker and Compose, and Node.js 20.12 or later (or Bun).
 - A domain, for example `cloud.example.com`, that points to the server.
-- A mail provider: Amazon SES or Cloudflare Email, with your sending domain verified.
+- A way to send email: any mail server that accepts SMTP, Amazon SES or Cloudflare Email, with your sending domain verified.
 - Ports 80 and 443 open, or your own reverse proxy.
 
 ## 1. Run the setup
@@ -29,10 +29,34 @@ ssh -L 4000:127.0.0.1:4000 you@your-server
 | Step | What to choose |
 | --- | --- |
 | Location | **A domain**, and your domain name |
-| HTTPS | **Set up HTTPS for me** gets a certificate and renews it. With your own proxy, send the domain to `127.0.0.1:3600` |
+| Name, port and image source | Optional. The name people see, the port on the server (3600), and your own registry if you keep copies of the images |
+| HTTPS | **Set up HTTPS for me** gets a certificate and renews it. With your own proxy, send the domain to `127.0.0.1:3600`, or to the port you chose |
 | Your account | The first administrator |
 | Email | The provider that sends sign-in codes |
 | Connections | Tailscale, app addresses, build storage, GitHub and Google. All optional, and you can add them later |
+
+The setup checks each new key with its service before it saves or starts anything. The checks only read: they send no email and create nothing.
+
+| Result | What happens |
+| --- | --- |
+| The service refuses a key | A message appears at the field, and the install waits until you correct it |
+| The service cannot be reached | Try again, or choose **Continue without the check** |
+| Something cannot be checked | The install page lists it under **Not checked** |
+
+| Connection | Checked | Not checked |
+| --- | --- | --- |
+| SMTP | Server, encryption, certificate and login | Whether you may send from your address |
+| Amazon SES | Access key, secret and region | Whether you may send from your address |
+| Cloudflare Email | Token | Whether you may send from your address and account |
+| Tailscale | OAuth client, its access and the tailnet name | Auth key and DNS name |
+| App addresses | Token, zone ID, domain, and that the token can read DNS records | Whether the token may change them |
+| Build storage | Endpoint, keys, region and both buckets | Whether the keys may write |
+| GitHub | App ID, private key, name, client ID and secret | Webhook secret |
+| Google | Client ID and secret | Redirect address |
+
+The check finds the region of the build storage and saves it. Storage without regions keeps `auto`.
+
+For SMTP, enter an address that other machines can use. `localhost` means the container itself. For a mail server on the same machine, Docker Desktop has the name `host.docker.internal`: the setup cannot check that name, so choose **Continue without the check**.
 
 <Diagram
   name="self-host"
@@ -49,6 +73,67 @@ To change a setting later, run `npx stackberth` again. Settings that the page do
 New people get no workspace by default. To let anyone who signs in create one, open **Admin > Tenants**, edit the tenant and turn on **Self-serve signup**.
 
 The console has no screen for inviting a person to a workspace yet.
+
+## Set up without the page
+
+Everything the page asks can also come from a file, options and environment variables. The same rules and checks apply. Use this in a script or a server template.
+
+```json title="settings.json"
+{
+  "app": { "port": 3600, "name": "Example Cloud" },
+  "site": { "domain": "cloud.example.com", "https": "automatic" },
+  "admin": { "name": "Ada", "email": "ada@example.com" },
+  "mail": {
+    "provider": "smtp",
+    "from": "no-reply@example.com",
+    "host": "smtp.example.com",
+    "port": 587,
+    "security": "starttls",
+    "username": "ada"
+  }
+}
+```
+
+```bash
+chmod 600 settings.json
+STACKBERTH_SETUP_MAIL_PASSWORD="$SMTP_PASSWORD" npx stackberth --settings settings.json
+```
+
+Each setting has three names. An option wins over the environment, and the environment wins over the file.
+
+| Where | Name | Example |
+| --- | --- | --- |
+| File | `group.field` | `mail.accessKeyId` |
+| Environment | `STACKBERTH_SETUP_` and the name in capitals | `STACKBERTH_SETUP_MAIL_ACCESS_KEY_ID` |
+| Option | `--` and the name with dashes | `--mail-access-key-id` |
+
+| Group | Fields. Secrets are in bold |
+| --- | --- |
+| `app` | `port`, `name`, `imageSource` |
+| `site` | `placement` (`local` or `domain`), `domain`, `https` (`automatic` or `own-proxy`) |
+| `admin` | `name`, `email` |
+| `mail`, all | `provider`, `from`, `replyTo` |
+| `mail`, `smtp` | `host`, `port`, `security` (`starttls`, `tls` or `none`), `username`, **`password`** |
+| `mail`, `ses` | `region`, `accessKeyId`, **`secretAccessKey`** |
+| `mail`, `cloudflare` | `accountId`, **`apiToken`** |
+| `tailscale` | **`authKey`**, `oauthClientId`, **`oauthClientSecret`**, `tailnet`, `magicDnsSuffix` |
+| `appDomain` | `zone`, `zoneId`, **`apiToken`**, `certificateEmail` |
+| `builds` | `endpoint`, `accessKeyId`, **`secretAccessKey`**, `registryBucket`, `sourceBucket`, `region` |
+| `github` | `appId`, `slug`, `clientId`, **`clientSecret`**, **`webhookSecret`**, **`privateKey`** |
+| `google` | `clientId`, **`clientSecret`** |
+
+- Secrets are not accepted as options, because other people on the machine can read a command line. Use the environment, the file, or `--settings -` to read the file from stdin.
+- A group that you leave out stays as it is. To turn one off, write `"google": "off"` or `--off google`. When you change a group, give all its fields.
+- When a service cannot be reached, setup stops. To go on without its check, use `--continue-without mail,builds`, or `"continueWithout": ["mail"]` in the file. A refused key always stops setup.
+- Without a file or any option, add `--no-page` to read only the environment.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | Done |
+| `1` | Docker or the install failed |
+| `2` | A setting is missing or wrong |
+| `3` | A service refused a key. Nothing was saved |
+| `4` | A service could not be reached. Nothing was saved |
 
 ## Connect to clusters over Tailscale
 
@@ -78,7 +163,7 @@ Keep these together and store them away from the server:
 docker exec stackberth-postgres-1 pg_dump -U stackberth -d stackberth -Fc > stackberth.dump
 ```
 
-The database is in the Docker volume `stackberth_postgres-data`. This backup covers the console only. App databases live in your clusters: see [Databases](/docs/databases).
+The database is in the Docker volume `stackberth_postgres-data`. An installation with `--dir` has its own name in place of `stackberth`: see `COMPOSE_PROJECT_NAME` in its `.env`. This backup covers the console only. App databases live in your clusters: see [Databases](/docs/databases).
 
 ## Upgrade
 
@@ -91,7 +176,15 @@ The database is in the Docker volume `stackberth_postgres-data`. This backup cov
 
 Database migrations run on each start, and the api starts only after they succeed. If it does not start, look at `npx stackberth logs`.
 
-There are no down migrations. To go back, restore the backup and run the earlier version, for example `npx stackberth@0.1.0 update`.
+There are no down migrations. To go back, restore the backup and run the earlier version, for example `npx stackberth@0.1.2 update`. Versions before 0.2.0 do not know SMTP or another port, so change those back first.
+
+## Uninstall
+
+```bash
+npx stackberth uninstall
+```
+
+The command first lists what it will remove and what will stay, then asks. See [Remove it](/docs/get-started#remove-it).
 
 ## Run it from the source code
 

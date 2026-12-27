@@ -22,6 +22,7 @@ import {
 } from "@stackberth/db";
 import { user as userTable } from "@stackberth/db/schema";
 import { eq } from "drizzle-orm";
+import { config } from "stackberth-common/config";
 import {
   PLATFORM_ADMIN_ROLE,
   PLATFORM_BRAND_NAME,
@@ -54,16 +55,17 @@ function parseArgs(): Args {
 
 // The platform tenant lives at the fixed PLATFORM_TENANT_ID (isPlatformTenant
 // keys off it). This seed OWNS its existence: it creates the row if missing,
-// otherwise aligns its identity (slug/displayName/customDomain) to the Stackberth
-// Cloud brand. Keeping the seed as the source of truth (not a data migration)
-// means a schema-only migration baseline stays sufficient.
+// otherwise aligns its identity (slug/displayName/customDomain) to the settings.
+// Keeping the seed as the source of truth (not a data migration) means a
+// schema-only migration baseline stays sufficient.
 async function ensurePlatformTenant(customDomain: string | null) {
+  const displayName = config.STACKBERTH_PLATFORM_NAME ?? PLATFORM_BRAND_NAME;
   const existing = await tenantsRepository.getById(PLATFORM_TENANT_ID);
   if (!existing) {
     await tenantsRepository.create({
       id: PLATFORM_TENANT_ID,
       slug: PLATFORM_TENANT_SLUG,
-      displayName: PLATFORM_BRAND_NAME,
+      displayName,
       ...(customDomain ? { customDomain } : {}),
     });
     console.log(`[seed] platform tenant: created ${PLATFORM_TENANT_ID}`);
@@ -75,8 +77,7 @@ async function ensurePlatformTenant(customDomain: string | null) {
     customDomain?: string;
   } = {};
   if (existing.slug !== PLATFORM_TENANT_SLUG) patch.slug = PLATFORM_TENANT_SLUG;
-  if (existing.displayName !== PLATFORM_BRAND_NAME)
-    patch.displayName = PLATFORM_BRAND_NAME;
+  if (existing.displayName !== displayName) patch.displayName = displayName;
   if (customDomain && existing.customDomain !== customDomain)
     patch.customDomain = customDomain;
   if (Object.keys(patch).length > 0) {

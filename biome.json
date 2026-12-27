@@ -19,6 +19,7 @@
       "!**/build",
       "!packages/stackberth/page",
       "!release",
+      "!.changeset/*.md",
       "!**/.drizzle",
       "!**/drizzle/meta",
       "!**/*.css"

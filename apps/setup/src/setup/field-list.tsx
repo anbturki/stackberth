@@ -5,9 +5,12 @@ import {
   FieldError,
   FieldGroup,
   FieldLabel,
+  FieldLegend,
+  FieldSet,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Choice } from "./choice";
 import type { Errors, Values } from "./draft";
 import type { FieldSpec } from "./fields";
 
@@ -29,7 +32,7 @@ export function FieldList({
   return (
     <FieldGroup>
       {fields.map((field) => (
-        <TextField
+        <OneField
           key={field.name}
           field={field}
           value={values[field.name] ?? ""}
@@ -41,14 +44,31 @@ export function FieldList({
   );
 }
 
-type TextFieldProps = {
+type FieldProps = {
   field: FieldSpec;
   value: string;
   error: string | undefined;
   onChange: (value: string) => void;
 };
 
-export function TextField({ field, value, error, onChange }: TextFieldProps) {
+function OneField(props: FieldProps) {
+  const { field, value, error, onChange } = props;
+  if (!field.options) return <TextField {...props} />;
+  return (
+    <FieldSet>
+      <FieldLegend variant="label">{field.label}</FieldLegend>
+      <Choice
+        label={field.label}
+        value={value}
+        options={field.options}
+        onChange={onChange}
+      />
+      {error && <FieldError>{error}</FieldError>}
+    </FieldSet>
+  );
+}
+
+export function TextField({ field, value, error, onChange }: FieldProps) {
   const id = useId();
   const messageId = `${id}-message`;
   const shared = {

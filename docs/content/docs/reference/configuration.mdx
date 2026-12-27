@@ -25,12 +25,16 @@ description: Every environment variable, by group.
 | Name | Default | What it does |
 | --- | --- | --- |
 | `STACKBERTH_VERSION` | `latest` | Image tag to run. `npx stackberth` sets its own version |
+| `STACKBERTH_IMAGE_SOURCE` | `ghcr.io/anbturki` | Registry and path that hold the `stackberth-api` and `stackberth-web` images |
+| `STACKBERTH_PORT` | `3600` | Port of the console on this machine. Without a domain, change `STACKBERTH_PUBLIC_ORIGIN` with it. The setup does both |
+| `STACKBERTH_PLATFORM_NAME` | `Stackberth` | Name on the sign-in page and in emails. To change it, run the setup again |
+| `COMPOSE_PROJECT_NAME` | `stackberth` | Name before every container and volume. Set once by the setup: a new name starts with an empty database |
 | `STACKBERTH_HTTPS` | - | Written by `npx stackberth`: `automatic` adds the HTTPS proxy, `own-proxy` leaves it out |
 | `NODE_ENV` | `development` | The images run in `production` |
 | `PORT` | `3601` | Api port |
 | `API_URL` | `http://localhost:3601` | Where the web service finds the api. Compose sets it |
 | `WEB_PUBLIC_URL` | `http://localhost:3600` | Console address in links the api creates. Compose sets it |
-| `CORS_ORIGIN` | `http://localhost:3600` | Origins that may call the api directly, separated by commas |
+| `CORS_ORIGIN` | `http://localhost:3600` | Origins that may call the api directly, separated by commas. Compose uses the public origin |
 | `BETTER_AUTH_TRUSTED_ORIGINS` | `http://localhost:3600` | Origins trusted for sign-in, separated by commas. Compose sets it |
 | `BETTER_AUTH_EXTRA_ALLOWED_HOSTS` | - | More host names accepted for sign-in, separated by commas |
 
@@ -38,10 +42,15 @@ description: Every environment variable, by group.
 
 | Name | Default | What it does |
 | --- | --- | --- |
-| `MAIL_PROVIDER` | `console` | `console`, `ses` or `cloudflare` |
+| `MAIL_PROVIDER` | `console` | `console`, `smtp`, `ses` or `cloudflare` |
 | `ALLOW_CONSOLE_MAIL` | `false` | Allows `console` in production. Without it, the api refuses to start with `MAIL_PROVIDER=console`. For a local trial only |
 | `EMAIL_FROM` | `no-reply@` plus the root domain | Sender address |
 | `EMAIL_REPLY_TO` | - | Reply address |
+| `SMTP_HOST` | - | Needed for `smtp`. An address that the container can reach |
+| `SMTP_PORT` | `587` | Port of the mail server |
+| `SMTP_SECURITY` | `starttls` | `starttls` (sends nothing without encryption), `tls` (encrypted from the start, usual on port 465) or `none` |
+| `SMTP_USERNAME` | - | Login, if the server needs one. Not allowed with `none` |
+| `SMTP_PASSWORD` | - | Its password |
 | `SES_REGION` | - | Needed for `ses` |
 | `SES_ACCESS_KEY_ID` | - | Needed for `ses` |
 | `SES_SECRET_ACCESS_KEY` | - | Needed for `ses` |
@@ -102,12 +111,12 @@ Any S3-compatible service works. Set each group together.
 | `REGISTRY_STORAGE_BUCKET` | - | Bucket |
 | `REGISTRY_STORAGE_ACCESS_KEY_ID` | - | Access key |
 | `REGISTRY_STORAGE_SECRET_ACCESS_KEY` | - | Secret key |
-| `REGISTRY_STORAGE_REGION` | `auto` | Region |
+| `REGISTRY_STORAGE_REGION` | `auto` | Region. The setup finds and saves it |
 | `SOURCE_ARCHIVE_ENDPOINT` | - | Where uploaded source goes. Browsers and nodes must reach it |
 | `SOURCE_ARCHIVE_BUCKET` | - | Bucket |
 | `SOURCE_ARCHIVE_ACCESS_KEY_ID` | - | Access key |
 | `SOURCE_ARCHIVE_SECRET_ACCESS_KEY` | - | Secret key |
-| `SOURCE_ARCHIVE_REGION` | `auto` | Region |
+| `SOURCE_ARCHIVE_REGION` | `auto` | Region. The setup finds and saves it |
 | `SOURCE_ARCHIVE_MAX_BYTES` | `2147483648` | Largest upload, in bytes |
 | `SOURCE_ARCHIVE_ORPHAN_TTL_HOURS` | `24` | Hours to keep an upload that no app uses |
 | `R2_VALKEY_BACKUPS_ENDPOINT` | - | Where Valkey snapshots go. No backups without all four |

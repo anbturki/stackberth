@@ -1,5 +1,6 @@
 import { useEffect, useReducer } from "react";
 import type { InstallStep, SetupEvent } from "stackberth/settings";
+import { uncheckedIn } from "./checks";
 import { subscribe } from "./setup-api";
 
 const KEPT_LINES = 200;
@@ -7,6 +8,7 @@ const KEPT_LINES = 200;
 export type InstallProgress = {
   connected: boolean;
   step: InstallStep | null;
+  unchecked: string[];
   output: string[];
   failure: string | null;
   url: string | null;
@@ -18,6 +20,7 @@ type Action = SetupEvent | { type: "connection"; connected: boolean };
 const INITIAL: InstallProgress = {
   connected: true,
   step: null,
+  unchecked: [],
   output: [],
   failure: null,
   url: null,
@@ -28,10 +31,13 @@ function reduce(progress: InstallProgress, action: Action): InstallProgress {
   switch (action.type) {
     case "connection":
       return { ...progress, connected: action.connected };
+    case "checked":
+      return {
+        ...INITIAL,
+        connected: progress.connected,
+        unchecked: uncheckedIn(action.reports),
+      };
     case "step":
-      if (action.step === "configure") {
-        return { ...INITIAL, connected: progress.connected, step: action.step };
-      }
       return { ...progress, step: action.step };
     case "output":
       return {
