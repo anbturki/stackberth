@@ -44,6 +44,8 @@ bunx changeset
 
 Do not change the version in `package.json` yourself. A release tag must match the version of the `stackberth` package, because that command downloads the images with its own version.
 
+To release, merge the version change, push the tag, and wait until the release workflow has joined the images. Publish the npm packages after that: a command published earlier asks for images that do not exist yet.
+
 ## Security problems
 
 Do not open a public issue. Follow [SECURITY.md](SECURITY.md).

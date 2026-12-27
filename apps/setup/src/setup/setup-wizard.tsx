@@ -1,22 +1,42 @@
 import { useEffect, useRef, useState } from "react";
-import type { SetupState } from "stackberth/settings";
+import {
+  blocksInstall,
+  type CheckReport,
+  type CheckTarget,
+  detectedRegion,
+  type SetupState,
+} from "stackberth/settings";
 import { Button } from "@/components/ui/button";
 import { AccountStep } from "./account-step";
+import {
+  type Notices,
+  noticesIn,
+  refusalsIn,
+  stepOf,
+  targetsOf,
+} from "./checks";
 import {
   type Draft,
   draftFrom,
   type Errors,
+  toMailCheck,
   toSetupInput,
   validateStep,
+  withStorageRegion,
 } from "./draft";
 import { EmailStep } from "./email-step";
 import { ExtrasStep } from "./extras-step";
 import { InstallView } from "./install-view";
 import { LocationStep } from "./location-step";
-import { startInstall } from "./setup-api";
+import {
+  checkCredentials,
+  SettingsRefusedError,
+  startInstall,
+} from "./setup-api";
 import type { StepProps } from "./step-props";
 import { StepRail } from "./step-rail";
 import { type Step, stepsFor } from "./steps";
+import { useChecking } from "./use-checking";
 import {
   type InstallProgress,
   useInstallProgress,
@@ -65,6 +85,8 @@ function firstInvalidStep(steps: readonly Step[], target: Step, draft: Draft) {
 export function SetupWizard({ state }: { state: SetupState }) {
   const [draft, setDraft] = useState(() => draftFrom(state));
   const [errors, setErrors] = useState<Errors>({});
+  const [notices, setNotices] = useState<Notices>({});
+  const [continueWithout, setContinueWithout] = useState<CheckTarget[]>([]);
   const [requestError, setRequestError] = useState<string | null>(null);
   const { step: requested, goTo } = useStep();
   const progress = useInstallProgress();
@@ -77,34 +99,87 @@ export function SetupWizard({ state }: { state: SetupState }) {
   const step = isStarted && requested === "install" ? "install" : reachable;
   const isLastForm = steps[steps.indexOf(step) + 1] === "install";
 
+  const { isChecking, runCheck } = useChecking(step);
+
+  const clearFindings = () => {
+    setErrors({});
+    setNotices({});
+    setRequestError(null);
+  };
   const change = (changes: Partial<Draft>) => {
     setDraft((current) => ({ ...current, ...changes }));
-    setErrors({});
+    clearFindings();
+    setContinueWithout((targets) =>
+      targets.filter((target) => stepOf(target) !== step),
+    );
   };
-  const install = async () => {
-    setRequestError(null);
+  const showFindings = (reports: readonly CheckReport[]) => {
+    setErrors(refusalsIn(reports));
+    setNotices(noticesIn(reports));
+  };
+
+  const whileChecking = (action: (signal: AbortSignal) => Promise<void>) => {
+    clearFindings();
+    void runCheck(action, setRequestError);
+  };
+  const checkMail = () =>
+    whileChecking(async (signal) => {
+      const reports = await checkCredentials(toMailCheck(draft), signal);
+      if (reports.some((report) => blocksInstall(report, []))) {
+        showFindings(reports);
+        return;
+      }
+      goTo("extras");
+    });
+  const install = (skipped: CheckTarget[]) => {
     const incomplete = firstInvalidStep(steps, "install", draft);
     if (incomplete) {
       goTo(incomplete);
       return;
     }
-    try {
-      await startInstall(toSetupInput(draft));
-      goTo("install");
-    } catch (error) {
-      setRequestError(error instanceof Error ? error.message : String(error));
+    whileChecking(async (signal) => {
+      const input = { ...toSetupInput(draft), continueWithout: skipped };
+      try {
+        await startInstall(input, signal);
+        goTo("install");
+      } catch (error) {
+        if (!(error instanceof SettingsRefusedError)) throw error;
+        const blocking = error.reports.filter((report) =>
+          blocksInstall(report, skipped),
+        );
+        showFindings(blocking);
+        const region = detectedRegion(error.reports);
+        if (region) setDraft((current) => withStorageRegion(current, region));
+        const targets = blocking.map(({ target }) => stepOf(target));
+        goTo(targets.includes("email") ? "email" : "extras");
+      }
+    });
+  };
+  const goForward = (skipped: CheckTarget[]) => {
+    if (isLastForm) {
+      install(skipped);
+      return;
     }
+    goTo(steps[steps.indexOf(step) + 1]);
   };
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
     const found = validateStep(step, draft);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
-    if (isLastForm) {
-      void install();
+    if (step === "email" && draft.mailChange === "set") {
+      checkMail();
       return;
     }
-    goTo(steps[steps.indexOf(step) + 1]);
+    goForward(continueWithout);
+  };
+  const unreachable = targetsOf(step).filter((target) => notices[target]);
+  const canSkipCheck =
+    unreachable.length > 0 && Object.keys(errors).length === 0;
+  const skipCheck = () => {
+    const skipped = [...continueWithout, ...unreachable];
+    setContinueWithout(skipped);
+    goForward(skipped);
   };
 
   return (
@@ -124,9 +199,10 @@ export function SetupWizard({ state }: { state: SetupState }) {
               <Heading {...installHeading(progress)} />
               <InstallView
                 progress={progress}
-                isLocal={draft.placement === "local"}
+                showsCode={draft.placement === "local" && !state.mailProvider}
+                isChecking={isChecking}
                 onBack={() => goTo("location")}
-                onRetry={install}
+                onRetry={() => install(continueWithout)}
               />
             </>
           ) : (
@@ -134,6 +210,9 @@ export function SetupWizard({ state }: { state: SetupState }) {
               step={step}
               draft={draft}
               errors={errors}
+              notices={notices}
+              isChecking={isChecking}
+              onSkipCheck={canSkipCheck ? skipCheck : null}
               onChange={change}
               onSubmit={submit}
               submitLabel={isLastForm ? "Install" : "Continue"}
@@ -145,7 +224,7 @@ export function SetupWizard({ state }: { state: SetupState }) {
               {requestError}
             </p>
           )}
-          {!progress.connected && (
+          {!progress.connected && !progress.url && (
             <p role="alert" className="text-sm text-err">
               The setup command in your terminal has stopped. Run it again to
               continue.
@@ -185,6 +264,8 @@ function Heading({ title, intro }: { title: string; intro: string }) {
 type FormStepViewProps = StepProps & {
   step: FormStep;
   submitLabel: string;
+  isChecking: boolean;
+  onSkipCheck: (() => void) | null;
   onSubmit: (event: React.FormEvent) => void;
   onBack: (() => void) | null;
 };
@@ -192,6 +273,8 @@ type FormStepViewProps = StepProps & {
 function FormStepView({
   step,
   submitLabel,
+  isChecking,
+  onSkipCheck,
   onSubmit,
   onBack,
   ...props
@@ -213,14 +296,26 @@ function FormStepView({
       className="flex flex-col gap-8"
     >
       <Heading title={heading} intro={intro} />
-      <Body {...props} />
-      <div className="flex gap-2">
-        <Button type="submit">{submitLabel}</Button>
+      <div inert={isChecking} className="flex flex-col gap-8">
+        <Body {...props} />
+      </div>
+      <div className="flex items-center gap-2">
+        <Button type="submit" disabled={isChecking}>
+          {submitLabel}
+        </Button>
         {onBack && (
           <Button type="button" variant="ghost" onClick={onBack}>
             Back
           </Button>
         )}
+        {onSkipCheck && (
+          <Button type="button" variant="outline" onClick={onSkipCheck}>
+            Continue without the check
+          </Button>
+        )}
+        <p role="status" className="text-sm text-muted-foreground">
+          {isChecking && "Checking your settings with each service"}
+        </p>
       </div>
     </form>
   );

@@ -6,20 +6,29 @@ import type { InstallProgress } from "./use-install-progress";
 
 type InstallViewProps = {
   progress: InstallProgress;
-  isLocal: boolean;
+  showsCode: boolean;
+  isChecking: boolean;
   onBack: () => void;
   onRetry: () => void;
 };
 
 export function InstallView({
   progress,
-  isLocal,
+  showsCode,
+  isChecking,
   onBack,
   onRetry,
 }: InstallViewProps) {
   if (progress.url) {
     return (
-      <Ready url={progress.url} code={progress.signInCode} isLocal={isLocal} />
+      <>
+        <Ready
+          url={progress.url}
+          code={progress.signInCode}
+          showsCode={showsCode}
+        />
+        <UncheckedList messages={progress.unchecked} />
+      </>
     );
   }
   return (
@@ -31,7 +40,7 @@ export function InstallView({
             {progress.failure}
           </pre>
           <div className="flex gap-2">
-            <Button type="button" onClick={onRetry}>
+            <Button type="button" disabled={isChecking} onClick={onRetry}>
               Try again
             </Button>
             <Button type="button" variant="outline" onClick={onBack}>
@@ -40,14 +49,29 @@ export function InstallView({
           </div>
         </div>
       )}
+      <UncheckedList messages={progress.unchecked} />
       <InstallOutput lines={progress.output} />
     </>
   );
 }
 
-type ReadyProps = { url: string; code: string | null; isLocal: boolean };
+function UncheckedList({ messages }: { messages: readonly string[] }) {
+  if (messages.length === 0) return null;
+  return (
+    <section className="flex flex-col gap-2 bg-muted p-4 text-sm">
+      <h2 className="font-medium">Not checked</h2>
+      <ul className="flex list-disc flex-col gap-1 pl-4 text-muted-foreground">
+        {messages.map((message) => (
+          <li key={message}>{message}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
-function Ready({ url, code, isLocal }: ReadyProps) {
+type ReadyProps = { url: string; code: string | null; showsCode: boolean };
+
+function Ready({ url, code, showsCode }: ReadyProps) {
   const [isFinished, setIsFinished] = useState(false);
   const finish = async () => {
     await finishSetup();
@@ -62,7 +86,7 @@ function Ready({ url, code, isLocal }: ReadyProps) {
         Stackberth is running at <span className="font-medium">{url}</span>.
         Open it and sign in with your email address.
       </p>
-      {isLocal ? <LocalCode code={code} /> : <EmailNotice />}
+      {showsCode ? <LocalCode code={code} /> : <EmailNotice />}
       <div className="flex gap-2">
         <Button asChild>
           <a href={url} target="_blank" rel="noreferrer">

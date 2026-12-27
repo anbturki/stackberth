@@ -1,4 +1,14 @@
-import type { Integration, MailProvider } from "stackberth/settings";
+import type {
+  Integration,
+  MailProvider,
+  SmtpSecurity,
+} from "stackberth/settings";
+
+export type FieldOption<T extends string = string> = {
+  value: T;
+  label: string;
+  description: string;
+};
 
 export type FieldSpec = {
   name: string;
@@ -6,7 +16,26 @@ export type FieldSpec = {
   hint?: string;
   placeholder?: string;
   kind?: "secret" | "multiline";
+  options?: readonly FieldOption[];
 };
+
+export const APP_FIELDS: readonly FieldSpec[] = [
+  {
+    name: "name",
+    label: "Name",
+    hint: "Shown on the sign-in page and in emails.",
+  },
+  {
+    name: "port",
+    label: "Port on this machine",
+    hint: "Choose another one if a program already uses it.",
+  },
+  {
+    name: "imageSource",
+    label: "Image source",
+    hint: "Change this only if you keep copies of the images in your own registry.",
+  },
+];
 
 export const ACCOUNT_FIELDS: readonly FieldSpec[] = [
   { name: "name", label: "Your name" },
@@ -25,10 +54,55 @@ const FROM_FIELD: FieldSpec = {
   placeholder: "no-reply@example.com",
 };
 
+const REPLY_TO_FIELD: FieldSpec = {
+  name: "replyTo",
+  label: "Replies go to (optional)",
+  placeholder: "help@example.com",
+};
+
+const SMTP_SECURITY_OPTIONS: readonly FieldOption<SmtpSecurity>[] = [
+  {
+    value: "starttls",
+    label: "STARTTLS",
+    description: "Usual on port 587. Stops if the server cannot encrypt.",
+  },
+  {
+    value: "tls",
+    label: "TLS",
+    description: "Encrypted from the start. Usual on port 465.",
+  },
+  {
+    value: "none",
+    label: "No encryption",
+    description: "Only for a server on your own network, without a login.",
+  },
+];
+
 export const MAIL_OPTIONS: Record<
   MailProvider,
   { label: string; description: string; fields: readonly FieldSpec[] }
 > = {
+  smtp: {
+    label: "Your mail server, through SMTP",
+    description: "Any provider that gives you an SMTP address.",
+    fields: [
+      FROM_FIELD,
+      {
+        name: "host",
+        label: "Server",
+        placeholder: "smtp.example.com",
+      },
+      { name: "port", label: "Port" },
+      {
+        name: "security",
+        label: "Encryption",
+        options: SMTP_SECURITY_OPTIONS,
+      },
+      { name: "username", label: "Username (optional)" },
+      { name: "password", label: "Password (optional)", kind: "secret" },
+      REPLY_TO_FIELD,
+    ],
+  },
   ses: {
     label: "Amazon SES",
     description: "An IAM user that may send email.",
@@ -37,6 +111,7 @@ export const MAIL_OPTIONS: Record<
       { name: "region", label: "Region", placeholder: "eu-west-1" },
       { name: "accessKeyId", label: "Access key ID" },
       { name: "secretAccessKey", label: "Secret access key", kind: "secret" },
+      REPLY_TO_FIELD,
     ],
   },
   cloudflare: {
@@ -46,6 +121,7 @@ export const MAIL_OPTIONS: Record<
       FROM_FIELD,
       { name: "accountId", label: "Account ID" },
       { name: "apiToken", label: "API token", kind: "secret" },
+      REPLY_TO_FIELD,
     ],
   },
 };
@@ -112,6 +188,12 @@ export const INTEGRATION_OPTIONS: Record<
       { name: "secretAccessKey", label: "Secret access key", kind: "secret" },
       { name: "registryBucket", label: "Bucket for built images" },
       { name: "sourceBucket", label: "Bucket for uploaded source code" },
+      {
+        name: "region",
+        label: "Region (optional)",
+        hint: "Leave this empty, and the check finds it.",
+        placeholder: "eu-west-1",
+      },
     ],
   },
   github: {

@@ -7,7 +7,7 @@
     "typescript": "^5.9.3"
   },
   "name": "stackberth",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Install and run Stackberth, a self-hosted app platform, with one command.",
   "type": "module",
   "license": "Apache-2.0",
@@ -36,6 +36,7 @@
   "dependencies": {
     "@clack/prompts": "1.9.0",
     "citty": "0.2.2",
+    "nodemailer": "10.6.8",
     "open": "11.0.4",
     "zod": "^4.6.7"
   }

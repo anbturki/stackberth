@@ -19,6 +19,9 @@
     "stackberth#build": {
       "dependsOn": ["@stackberth/setup#build"],
       "outputs": ["dist/**", "assets/**", "page/**"]
+    },
+    "stackberth#test": {
+      "dependsOn": ["build"]
     }
   }
 }

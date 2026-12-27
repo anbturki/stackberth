@@ -8,11 +8,19 @@ import {
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
+import { checkSettings } from "./checked-settings.js";
+import { checkCredentials, type Send } from "./credentials/index.js";
 import { DockerError } from "./docker.js";
-import { describeSetup, SetupRefusedError } from "./environment.js";
+import { describeSetup } from "./environment.js";
 import { install } from "./install.js";
 import type { Installation } from "./installation.js";
-import { type SetupEvent, setupSchema } from "./settings.js";
+import { SetupRefusedError } from "./refusal.js";
+import {
+  checkSchema,
+  type InstallRequest,
+  installSchema,
+  type SetupEvent,
+} from "./settings.js";
 
 const LOOPBACK = "127.0.0.1";
 const PAGE_DIRECTORY = fileURLToPath(new URL("../page/", import.meta.url));
@@ -44,6 +52,7 @@ type SetupServerOptions = {
   version: string;
   port: number;
   onEvent: (event: SetupEvent) => void;
+  send?: Send;
 };
 
 function sameSecret(given: string | undefined, expected: string): boolean {
@@ -110,7 +119,7 @@ function failureMessage(error: unknown): string {
 export async function startSetupServer(
   options: SetupServerOptions,
 ): Promise<SetupServer> {
-  const { installation, version, onEvent } = options;
+  const { installation, version, onEvent, send = fetch } = options;
   const token = randomBytes(32).toString("base64url");
   const stopping = new AbortController();
   const listeners = new Set<ServerResponse>();
@@ -141,11 +150,66 @@ export async function startSetupServer(
     response.on("close", () => listeners.delete(response));
   };
 
+  const stoppingOrClosed = (response: ServerResponse) => {
+    const closed = new AbortController();
+    response.once("close", () => closed.abort());
+    return AbortSignal.any([stopping.signal, closed.signal]);
+  };
+
+  const sendCheck = async (
+    request: IncomingMessage,
+    response: ServerResponse,
+  ) => {
+    const parsed = checkSchema.safeParse(await readJson(request));
+    if (!parsed.success) {
+      sendJson(response, 422, { message: z.prettifyError(parsed.error) });
+      return;
+    }
+    const signal = stoppingOrClosed(response);
+    const reports = await checkCredentials(parsed.data, { send, signal });
+    sendJson(response, 200, { reports });
+  };
+
+  const runInstall = async (
+    installRequest: InstallRequest,
+    response: ServerResponse,
+  ) => {
+    const signal = stoppingOrClosed(response);
+    const { input, reports, blocking } = await checkSettings(installRequest, {
+      send,
+      signal,
+    });
+    // The person left or reloaded the page, so nobody expects an install.
+    if (signal.aborted) return;
+    if (blocking.length > 0) {
+      sendJson(response, 422, {
+        message: "Some settings were not accepted. Nothing was saved.",
+        reports,
+      });
+      return;
+    }
+    events = [];
+    sendJson(response, 202, {});
+    emit({ type: "checked", reports });
+    try {
+      await install({
+        installation,
+        input,
+        version,
+        emit,
+        relaysCodes: true,
+        signal: stopping.signal,
+      });
+    } catch (error) {
+      emit({ type: "failed", message: failureMessage(error) });
+    }
+  };
+
   const startInstall = async (
     request: IncomingMessage,
     response: ServerResponse,
   ) => {
-    const parsed = setupSchema.safeParse(await readJson(request));
+    const parsed = installSchema.safeParse(await readJson(request));
     if (!parsed.success) {
       sendJson(response, 422, { message: z.prettifyError(parsed.error) });
       return;
@@ -155,18 +219,8 @@ export async function startSetupServer(
       return;
     }
     installing = true;
-    events = [];
-    sendJson(response, 202, {});
     try {
-      await install({
-        installation,
-        input: parsed.data,
-        version,
-        emit,
-        signal: stopping.signal,
-      });
-    } catch (error) {
-      emit({ type: "failed", message: failureMessage(error) });
+      await runInstall(parsed.data, response);
     } finally {
       installing = false;
     }
@@ -213,6 +267,9 @@ export async function startSetupServer(
         return;
       case "GET /setup/events":
         streamEvents(response);
+        return;
+      case "POST /setup/check":
+        await sendCheck(request, response);
         return;
       case "POST /setup/install":
         await startInstall(request, response);

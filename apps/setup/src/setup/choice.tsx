@@ -1,16 +1,11 @@
 import { useId } from "react";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-
-type Option<T extends string> = {
-  value: T;
-  label: string;
-  description: string;
-};
+import type { FieldOption } from "./fields";
 
 type ChoiceProps<T extends string> = {
   label: string;
   value: T;
-  options: readonly Option<T>[];
+  options: readonly FieldOption<T>[];
   onChange: (value: T) => void;
 };
 

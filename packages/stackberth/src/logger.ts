@@ -12,7 +12,12 @@ export type Logger = {
 const silent = () => undefined;
 
 export function createLogger({ quiet }: { quiet: boolean }): Logger {
-  const errors = { warn: log.warn, error: log.error, highlight: note };
+  const output = process.stderr;
+  const errors = {
+    warn: (message: string) => log.warn(message, { output }),
+    error: (message: string) => log.error(message, { output }),
+    highlight: note,
+  };
   if (quiet) return { ...errors, step: silent, info: silent, success: silent };
   return { ...errors, step: log.step, info: log.info, success: log.success };
 }

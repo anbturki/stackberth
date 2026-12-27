@@ -122,7 +122,32 @@ async function dispatch(input: {
     });
     return;
   }
+  if (config.MAIL_PROVIDER === MAIL_PROVIDER.smtp) {
+    await sendViaSmtp({ from, to: input.to, subject, html: input.html });
+    return;
+  }
   await sendViaSes({ from, to: input.to, subject, html: input.html });
+}
+
+async function sendViaSmtp(payload: {
+  from: string;
+  to: string;
+  subject: string;
+  html: string;
+}): Promise<void> {
+  if (!config.SMTP_HOST) {
+    throw new Error("SMTP_HOST required but MAIL_PROVIDER=smtp");
+  }
+  await email.sendSmtpEmail(
+    {
+      host: config.SMTP_HOST,
+      port: config.SMTP_PORT,
+      security: config.SMTP_SECURITY,
+      username: config.SMTP_USERNAME,
+      password: config.SMTP_PASSWORD,
+    },
+    { ...payload, replyTo: config.EMAIL_REPLY_TO },
+  );
 }
 
 async function sendViaCloudflare(payload: {

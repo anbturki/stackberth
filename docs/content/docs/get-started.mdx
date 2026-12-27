@@ -24,7 +24,7 @@ With Bun, run `bunx stackberth`.
   caption="What the command puts on your computer."
 />
 
-The console runs at `http://localhost:3600`. If you closed the setup page, get the latest code with `npx stackberth code`.
+The console runs at `http://localhost:3600`. If a program already uses that port, choose another one under **Name, port and image source** on the first page. If you closed the setup page, get the latest code with `npx stackberth code`.
 
 <Callout type="warn">
   A trial on one computer writes sign-in codes to a log. Anyone who can read
@@ -43,15 +43,30 @@ You can look around, but not deploy an app yet: that needs a [cluster](/docs/clu
 | `npx stackberth stop` | Stop, and keep the data |
 | `npx stackberth start` | Start again |
 | `npx stackberth@latest update` | Move to the newest version |
+| `npx stackberth uninstall` | Remove it, and keep the data |
 
-The settings are in `~/.stackberth`. Choose another place with `--dir`.
+The settings are in `~/.stackberth`. Choose another place with `--dir`: each folder is its own installation, with its own containers and data. Give each one its own port, and pass the same `--dir` to every command.
+
+To set up from a script, without the page, see [Set up without the page](/docs/self-host#set-up-without-the-page).
 
 ## Remove it
 
-This deletes the database and all settings, and cannot be undone:
+```bash
+npx stackberth uninstall
+```
+
+It lists what it will remove and what will stay, then asks. It removes only the containers, network and files of this installation.
+
+| Kept | Why |
+| --- | --- |
+| The database, in the Docker volume `stackberth_postgres-data` | Your data |
+| `~/.stackberth/.env` | The data cannot be read without its keys |
+| The downloaded images | Another installation may use them |
+
+Run `npx stackberth` to install again with the same data. To delete the data, the settings and the keys too, which cannot be undone:
 
 ```bash
-npx stackberth stop
-docker volume rm stackberth_postgres-data
-rm -r ~/.stackberth
+npx stackberth uninstall --delete-data
 ```
+
+In a script, add `--yes`. Without it, the command lists everything, removes nothing and exits with code 2.

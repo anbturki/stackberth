@@ -7,6 +7,8 @@ import {
   MAIL_PROVIDERS,
   PLATFORM_ROOT_DOMAIN,
   SERVICE_CUSTOM_DOMAIN_DCV_METHODS,
+  SMTP_SECURITY_DEFAULT,
+  SMTP_SECURITY_MODES,
 } from "../constants";
 
 // Single source of truth for env config. Both api and any other process that
@@ -54,8 +56,17 @@ const envSchema = z.object({
   SES_REGION: z.string().optional(),
   SES_ACCESS_KEY_ID: z.string().optional(),
   SES_SECRET_ACCESS_KEY: z.string().optional(),
+  SMTP_HOST: z.string().optional(),
+  SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),
+  SMTP_SECURITY: z.enum(SMTP_SECURITY_MODES).default(SMTP_SECURITY_DEFAULT),
+  SMTP_USERNAME: z.string().optional(),
+  SMTP_PASSWORD: z.string().optional(),
   EMAIL_FROM: z.string().optional(),
   EMAIL_REPLY_TO: z.string().optional(),
+
+  // Name on the sign-in page and in emails. scripts/seed-platform.ts writes it
+  // to the platform tenant.
+  STACKBERTH_PLATFORM_NAME: z.string().trim().min(1).optional(),
 
   // Public origin the console is reachable at from outside (CF Tunnel in dev,
   // the public hostname in prod). Distinct from BETTER_AUTH_URL (the api's
@@ -317,7 +328,7 @@ function assertMailIsSafe(env: EnvConfig): void {
   if (env.MAIL_PROVIDER !== MAIL_PROVIDER.console) return;
   if (env.ALLOW_CONSOLE_MAIL) return;
   throw new Error(
-    "MAIL_PROVIDER=console prints sign-in codes to the log. Set MAIL_PROVIDER to ses or cloudflare, or set ALLOW_CONSOLE_MAIL=true for a local trial.",
+    "MAIL_PROVIDER=console prints sign-in codes to the log. Set MAIL_PROVIDER to smtp, ses or cloudflare, or set ALLOW_CONSOLE_MAIL=true for a local trial.",
   );
 }
 
