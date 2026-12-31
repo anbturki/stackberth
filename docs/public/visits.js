@@ -12,11 +12,15 @@ if (["stackberth.aliturki.com"].includes(location.hostname)) {
     pageMissing: "404 seen",
   };
   const COPY_WAYS = { button: "button", selection: "selection" };
-  const INSTALL_COMMAND = /^[$\s]*(npx|bunx|npm (i|install|create)|bun (add|create)|pnpm (add|create|dlx)|yarn (add|create)|docker (run|compose)|uvx|uv tool install|pip install|curl|git clone)\s/;
+  const INSTALL_COMMAND =
+    /^[$\s]*(npx|bunx|npm (i|install|create)|bun (add|create)|pnpm (add|create|dlx)|yarn (add|create)|docker (run|compose)|uvx|uv tool install|pip install|curl|git clone)\s/;
   const DOCS_PATH = /(^|\/)docs(\/|$)/;
-  const AREAS = "[data-place], dialog, [role=dialog], header, footer, nav, aside, section[id], main";
-  const THEME_BUTTONS = "[data-theme-toggle], [data-theme-switch], [aria-label='Switch between light and dark']";
-  const SEARCH_RESULTS = "[role=option], [role=dialog] button[aria-selected], [data-search-results] li";
+  const AREAS =
+    "[data-place], dialog, [role=dialog], header, footer, nav, aside, section[id], main";
+  const THEME_BUTTONS =
+    "[data-theme-toggle], [data-theme-switch], [aria-label='Switch between light and dark']";
+  const SEARCH_RESULTS =
+    "[role=option], [role=dialog] button[aria-selected], [data-search-results] li";
   const SEARCH_SETTLED_MS = 1500;
   const SEARCH_INDEX_LOADED_MS = 4000;
   const THEME_APPLIED_MS = 300;
@@ -37,7 +41,9 @@ if (["stackberth.aliturki.com"].includes(location.hostname)) {
 
   let lastClicked = null;
   const reportCopy = (text, place, way) => {
-    const name = INSTALL_COMMAND.test(text) ? EVENTS.installCopied : EVENTS.codeCopied;
+    const name = INSTALL_COMMAND.test(text)
+      ? EVENTS.installCopied
+      : EVENTS.codeCopied;
     track(name, place, { way });
   };
   if (navigator.clipboard) {
@@ -58,14 +64,18 @@ if (["stackberth.aliturki.com"].includes(location.hostname)) {
     const start = selection?.anchorNode;
     const element = start instanceof Element ? start : start?.parentElement;
     const code = element?.closest("pre, code");
-    if (code) reportCopy(selection.toString(), placeOf(code), COPY_WAYS.selection);
+    if (code)
+      reportCopy(selection.toString(), placeOf(code), COPY_WAYS.selection);
   });
 
   const linkEvent = (link) => {
     if (link.hostname === "github.com") return EVENTS.githubOpened;
     if (link.hostname === "www.npmjs.com") return EVENTS.npmOpened;
-    const isToDocs = link.origin === location.origin && DOCS_PATH.test(link.pathname);
-    return isToDocs && !DOCS_PATH.test(location.pathname) ? EVENTS.docsOpened : null;
+    const isToDocs =
+      link.origin === location.origin && DOCS_PATH.test(link.pathname);
+    return isToDocs && !DOCS_PATH.test(location.pathname)
+      ? EVENTS.docsOpened
+      : null;
   };
 
   let searchTimer = null;
@@ -73,7 +83,9 @@ if (["stackberth.aliturki.com"].includes(location.hostname)) {
     if (searchTimer === null) return;
     clearTimeout(searchTimer);
     searchTimer = null;
-    track(EVENTS.searchUsed, "search", { results: document.querySelectorAll(SEARCH_RESULTS).length });
+    track(EVENTS.searchUsed, "search", {
+      results: document.querySelectorAll(SEARCH_RESULTS).length,
+    });
   };
   // The first search also downloads the index, so an empty list may only mean it is still loading.
   const onSearchSettled = () => {
@@ -81,15 +93,31 @@ if (["stackberth.aliturki.com"].includes(location.hostname)) {
     else searchTimer = setTimeout(reportSearch, SEARCH_INDEX_LOADED_MS);
   };
   document.addEventListener("input", (event) => {
-    if (!event.target.closest("dialog, [role=dialog]")?.querySelector("[role=combobox], [data-fd-search-dialog-input], [type=search]")) return;
+    if (
+      !event.target
+        .closest("dialog, [role=dialog]")
+        ?.querySelector(
+          "[role=combobox], [data-fd-search-dialog-input], [type=search]",
+        )
+    )
+      return;
     clearTimeout(searchTimer);
-    searchTimer = event.target.value.trim() === "" ? null : setTimeout(onSearchSettled, SEARCH_SETTLED_MS);
+    searchTimer =
+      event.target.value.trim() === ""
+        ? null
+        : setTimeout(onSearchSettled, SEARCH_SETTLED_MS);
   });
-  document.addEventListener("keydown", (event) => event.key === "Enter" && reportSearch(), { capture: true });
+  document.addEventListener(
+    "keydown",
+    (event) => event.key === "Enter" && reportSearch(),
+    { capture: true },
+  );
 
   const themeNow = () => {
     const root = document.documentElement;
-    return root.dataset.theme ?? (root.classList.contains("dark") ? "dark" : "light");
+    return (
+      root.dataset.theme ?? (root.classList.contains("dark") ? "dark" : "light")
+    );
   };
   const onClick = (event) => {
     if (!(event.target instanceof Element)) return;
@@ -99,7 +127,13 @@ if (["stackberth.aliturki.com"].includes(location.hostname)) {
     if (name) track(name, placeOf(link), { to: link.origin + link.pathname });
     if (event.target.closest(SEARCH_RESULTS)) reportSearch();
     if (event.target.closest(THEME_BUTTONS)) {
-      setTimeout(() => track(EVENTS.themeChanged, placeOf(lastClicked), { theme: themeNow() }), THEME_APPLIED_MS);
+      setTimeout(
+        () =>
+          track(EVENTS.themeChanged, placeOf(lastClicked), {
+            theme: themeNow(),
+          }),
+        THEME_APPLIED_MS,
+      );
     }
   };
   document.addEventListener("click", onClick, { capture: true });
@@ -127,7 +161,8 @@ if (["stackberth.aliturki.com"].includes(location.hostname)) {
       loaded: (posthog) => {
         posthog.register({ site: "stackberth" });
         client = posthog;
-        for (const [name, properties] of waiting.splice(0)) posthog.capture(name, properties);
+        for (const [name, properties] of waiting.splice(0))
+          posthog.capture(name, properties);
       },
     });
   document.head.append(script);
